@@ -1,0 +1,29 @@
+.layout__main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: var(--sidebar-rail-w);
+  transition: margin-left var(--menu-dur) var(--menu-ease);
+}
+
+/* Le footer reste en bas même sur une page courte */
+.layout__main main {
+  flex: 1;
+}
+
+.layout--open .layout__main {
+  margin-left: var(--sidebar-w);
+}
+
+@media (max-width: 900px) {
+  .layout__main,
+  .layout--open .layout__main {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout__main {
+    transition: none;
+  }
+}

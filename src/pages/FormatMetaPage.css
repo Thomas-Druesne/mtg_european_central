@@ -1,0 +1,329 @@
+.std-meta__header h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin-top: 10px;
+  background: var(--accent);
+}
+
+.std-meta__header h1 {
+  display: block;
+}
+
+.std-meta__filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.std-meta__filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.std-meta__filters select {
+  height: 38px;
+  padding: 0 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-transform: none;
+}
+
+.std-meta__filters select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.std-meta__count {
+  margin: 0 0 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.std-meta__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  margin-bottom: 16px;
+  padding: 0 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.std-meta__search:focus-within {
+  border-color: var(--accent);
+}
+
+.std-meta__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.std-meta__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Carte horizontale : rang | illustration | nom + couleurs | part | tendance | decks */
+.arch-card {
+  display: grid;
+  grid-template-columns: 32px 120px minmax(0, 1fr) 200px 110px 80px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px 10px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.arch-card:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.arch-card__rank {
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.arch-card__art {
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-dark), var(--bg-card));
+}
+
+.arch-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.arch-card__info h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.arch-card__colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.arch-card__colors img {
+  width: 16px;
+  height: 16px;
+}
+
+.arch-card__ref {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+
+.arch-card__share strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.arch-card__bar {
+  display: block;
+  height: 8px;
+  min-width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.arch-card__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.arch-card__trend.is-up {
+  color: #4caf50;
+}
+
+.arch-card__trend.is-down {
+  color: #ef5350;
+}
+
+.arch-card__decks {
+  text-align: right;
+  font-weight: 600;
+}
+
+.arch-card__decks small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .std-meta__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-card {
+    grid-template-columns: 24px 80px minmax(0, 1fr) 70px;
+    gap: 10px;
+  }
+
+  .arch-card__share {
+    grid-column: 3 / 4;
+  }
+
+  .arch-card__trend {
+    display: none;
+  }
+
+  .arch-card__decks {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+}
+
+/* Archétype cliquable : mène à la liste de ses decks */
+.arch-card--link {
+  color: inherit;
+}
+
+/* En-tête de la page d'un archétype */
+.arch-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.arch-head__art {
+  width: 160px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Liste des decks d'un archétype */
+.deck-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-rows button {
+  display: grid;
+  grid-template-columns: 24px 110px minmax(0, 1fr) minmax(0, 1.6fr) 90px 16px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: left;
+  font-size: 0.88rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.deck-rows button:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.deck-rows button:hover strong,
+.deck-rows button:hover .deck-rows__go {
+  color: var(--accent);
+}
+
+.deck-rows__date,
+.deck-rows__event {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-rows__rank {
+  text-align: right;
+  font-weight: 600;
+}
+
+.deck-rows__go {
+  color: var(--text-muted);
+}
+
+.crown {
+  display: block;
+}
+
+.crown--gold {
+  color: #f5c542;
+  fill: rgb(245 197 66 / 0.3);
+}
+
+.crown--silver {
+  color: #c9d1db;
+  fill: rgb(201 209 219 / 0.25);
+}
+
+.crown--bronze {
+  color: #cd7f32;
+  fill: rgb(205 127 50 / 0.25);
+}
+
+@media (max-width: 700px) {
+  .arch-head__art {
+    width: 96px;
+  }
+
+  .deck-rows button {
+    grid-template-columns: 20px 80px minmax(0, 1fr) 60px;
+  }
+
+  .deck-rows__event,
+  .deck-rows__go {
+    display: none;
+  }
+}

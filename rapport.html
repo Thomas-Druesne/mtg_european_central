@@ -1,0 +1,354 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport Analytics Soluval</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root { --green:#85b71b; --green-d:#6a9314; --green-l:#eef5df; --blue:#066aab; --blue-l:#e3eff7; --ink:#2f2c2c; --muted:#6b6b6b; --line:#e7e9e3; --bg:#f5f7f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Open Sans', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+
+  /* Couverture */
+  .cover { background: #fff; display: flex; }
+  .cover .left { flex: 1; padding: 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .logo { width: 78mm; }
+  .cover h1 { font-size: 40pt; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .cover h1 span { color: var(--green); }
+  .cover .sub { margin-top: 5mm; font-size: 12.5pt; color: var(--muted); max-width: 140mm; }
+  .cover ol { list-style: none; counter-reset: s; margin-top: 6mm; font-size: 10.5pt; max-width: 150mm; }
+  .cover ol li { counter-increment: s; padding: 1.5mm 0; border-bottom: 1px solid var(--line); }
+  .cover ol li::before { content: "0" counter(s); color: var(--green); font-weight: 700; margin-right: 4mm; }
+  .cover .meta { display: flex; gap: 10mm; font-size: 10pt; color: var(--muted); }
+  .cover .meta b { display: block; color: var(--ink); font-size: 11.5pt; }
+  .cover .right { width: 100mm; background: linear-gradient(160deg, var(--green) 0%, var(--green-d) 100%); position: relative; overflow: hidden; color: #fff; padding: 20mm 14mm; display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 8mm 6mm; }
+  .cover .right::before { content: ""; position: absolute; top: -40mm; right: -40mm; width: 120mm; height: 120mm; border-radius: 50%; background: rgba(255,255,255,.10); }
+  .cover .right::after { content: ""; position: absolute; top: 45mm; left: -22mm; width: 55mm; height: 55mm; border-radius: 50%; background: var(--blue); }
+  .cover .stat { position: relative; z-index: 1; }
+  .cover .stat b { font-size: 24pt; font-weight: 800; display: block; line-height: 1; }
+  .cover .stat span { font-size: 9pt; opacity: .92; }
+
+  /* Pages */
+  header { height: 18mm; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 14mm; border-bottom: 1mm solid var(--green); }
+  header img { height: 8mm; }
+  header .crumb { font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+  .content { padding: 6mm 14mm 0; display: flex; flex-direction: column; gap: 5mm; height: calc(210mm - 18mm - 11mm); }
+  .title { display: flex; align-items: baseline; gap: 5mm; }
+  .title .num { font-size: 26pt; font-weight: 800; color: var(--green); line-height: 1; }
+  .title h2 { font-size: 18pt; font-weight: 800; }
+  .title p { font-size: 9pt; color: var(--muted); margin-left: auto; max-width: 95mm; text-align: right; }
+  .row { display: flex; gap: 5mm; min-height: 0; flex-shrink: 0; }
+  .row.grow { flex-shrink: 1; }
+  .row.grow > .card.grow { display: flex; flex-direction: column; justify-content: center; }
+  .tight td { padding: .85mm 2.5mm; }
+  .card { background: #fff; border-radius: 3mm; padding: 4mm 5mm; box-shadow: 0 .6mm 2.5mm rgba(0,0,0,.06); min-width: 0; }
+  .card h3 { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3mm; }
+  .grow { flex: 1; }
+
+  .kpis { display: flex; gap: 5mm; }
+  .kpis.col { flex-direction: column; width: 62mm; flex-shrink: 0; gap: 4mm; }
+  .kpi { flex: 1; background: #fff; border-radius: 3mm; padding: 3.5mm 4.5mm; border-left: 1.2mm solid var(--green); box-shadow: 0 .6mm 2.5mm rgba(0,0,0,.06); }
+  .kpi.b { border-left-color: var(--blue); }
+  .kpi b { display: block; font-size: 17pt; font-weight: 800; line-height: 1.15; }
+  .kpi span { font-size: 8.3pt; color: var(--muted); }
+  .kpi.hl { background: var(--green); color: #fff; border-left-color: var(--green-d); }
+  .kpi.hl span { color: #fff; opacity: .9; }
+
+  /* Graphiques recadrés depuis GA4 */
+  .crop { position: relative; overflow: hidden; width: 100%; }
+  .crop img { position: absolute; display: block; }
+
+  /* Barres */
+  .bars { display: flex; flex-direction: column; gap: 2.4mm; }
+  .bar { display: grid; grid-template-columns: 40mm 1fr 15mm; align-items: center; gap: 3mm; font-size: 8.8pt; }
+  .bar .t { height: 4mm; background: var(--green-l); border-radius: 2mm; overflow: hidden; }
+  .bar .t i { display: block; height: 100%; background: var(--green); border-radius: 2mm; }
+  .bars.blue .bar .t { background: var(--blue-l); }
+  .bars.blue .bar .t i { background: var(--blue); }
+  .bar .v { text-align: right; font-weight: 700; }
+  .bar .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tableaux */
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  th { text-align: right; font-weight: 700; color: #fff; background: var(--blue); padding: 2mm 2.5mm; font-size: 7.8pt; }
+  th:first-child { text-align: left; border-radius: 2mm 0 0 0; }
+  th:last-child { border-radius: 0 2mm 0 0; }
+  td { text-align: right; padding: 1.7mm 2.5mm; border-bottom: 1px solid var(--line); }
+  td:first-child { text-align: left; font-weight: 600; }
+  td small { color: var(--muted); font-size: 7.4pt; margin-left: 1mm; }
+  tr.tot td { background: var(--green-l); font-weight: 800; border-bottom: none; }
+  tr.warn td:first-child { color: #c0392b; }
+  code { font-family: 'Open Sans', sans-serif; font-weight: 600; }
+
+  .note { font-size: 8.5pt; color: var(--ink); background: var(--blue-l); border-radius: 2.5mm; padding: 3mm 4mm; line-height: 1.45; }
+  .note b { color: var(--blue); }
+
+  footer { position: absolute; bottom: 0; left: 0; right: 0; height: 11mm; display: flex; align-items: center; justify-content: space-between; padding: 0 14mm; font-size: 7.8pt; color: var(--muted); }
+  footer .pg { background: var(--green); color: #fff; font-weight: 700; padding: .8mm 3mm; border-radius: 10mm; }
+</style>
+</head>
+<body>
+
+<!-- COUVERTURE -->
+<section class="page cover">
+  <div class="left">
+    <img class="logo" src="img/logo.png" alt="Soluval">
+    <div>
+      <h1>Rapport<br><span>Google Analytics</span></h1>
+      <p class="sub">Audience, acquisition et engagement du site soluval.fr depuis le 1<sup>er</sup> janvier 2026.</p>
+      <ol>
+        <li>Vue d'ensemble de l'acquisition</li>
+        <li>Acquisition d'utilisateurs</li>
+        <li>Acquisition de trafic</li>
+        <li>Engagement</li>
+        <li>Événements</li>
+        <li>Pages les plus consultées</li>
+      </ol>
+    </div>
+    <div class="meta">
+      <div><b>Période</b>Janvier → octobre 2026</div>
+      <div><b>Site</b>soluval.fr</div>
+      <div><b>Source</b>Google Analytics 4</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="stat"><b>7 544</b><span>utilisateurs</span></div>
+    <div class="stat"><b>12 055</b><span>sessions</span></div>
+    <div class="stat"><b>24 443</b><span>pages vues</span></div>
+    <div class="stat"><b>62,9 %</b><span>taux d'engagement</span></div>
+    <div class="stat"><b>36 s</b><span>engagement moyen</span></div>
+    <div class="stat"><b>69 %</b><span>via Google (SEO)</span></div>
+  </div>
+</section>
+
+<!-- 01 VUE D'ENSEMBLE -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content">
+    <div class="title"><span class="num">01</span><h2>Vue d'ensemble de l'acquisition</h2><p>D'où viennent les visiteurs du site et combien ils sont.</p></div>
+    <div class="kpis">
+      <div class="kpi hl"><b>7,5 k</b><span>Utilisateurs actifs</span></div>
+      <div class="kpi"><b>7,4 k</b><span>Nouveaux utilisateurs</span></div>
+      <div class="kpi b"><b>1 660</b><span>Utilisateurs connus (déjà venus)</span></div>
+      <div class="kpi b"><b>12 055</b><span>Sessions</span></div>
+    </div>
+    <div class="row grow">
+      <div class="card grow">
+        <h3 style="margin-bottom:auto">Utilisateurs actifs par jour, comparés au secteur</h3>
+        <div class="crop" data-src="img/6.png" data-c="40,180,560,245"></div>
+        <p style="font-size:8pt;color:var(--muted);margin-top:2mm">En bleu : Soluval · Zone turquoise : médiane du groupe « Pièces et accessoires pour véhicule ».</p><div style="margin-top:auto"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5mm;width:118mm">
+        <div class="card">
+          <h3>Nouveaux utilisateurs par canal</h3>
+          <div class="bars">
+            <div class="bar"><span class="l">Organic Search</span><span class="t"><i style="width:100%"></i></span><span class="v">5,1 k</span></div>
+            <div class="bar"><span class="l">Direct</span><span class="t"><i style="width:43%"></i></span><span class="v">2,2 k</span></div>
+            <div class="bar"><span class="l">Referral</span><span class="t"><i style="width:1.2%"></i></span><span class="v">62</span></div>
+            <div class="bar"><span class="l">Organic Social</span><span class="t"><i style="width:1.1%"></i></span><span class="v">56</span></div>
+            <div class="bar"><span class="l">AI Assistant</span><span class="t"><i style="width:.4%"></i></span><span class="v">2</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sessions par canal</h3>
+          <div class="bars blue">
+            <div class="bar"><span class="l">Organic Search</span><span class="t"><i style="width:100%"></i></span><span class="v">8,9 k</span></div>
+            <div class="bar"><span class="l">Direct</span><span class="t"><i style="width:31%"></i></span><span class="v">2,8 k</span></div>
+            <div class="bar"><span class="l">Referral</span><span class="t"><i style="width:.9%"></i></span><span class="v">78</span></div>
+            <div class="bar"><span class="l">Organic Social</span><span class="t"><i style="width:.7%"></i></span><span class="v">61</span></div>
+            <div class="bar"><span class="l">Unassigned</span><span class="t"><i style="width:.3%"></i></span><span class="v">13</span></div>
+            <div class="bar"><span class="l">AI Assistant</span><span class="t"><i style="width:.2%"></i></span><span class="v">2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">1 / 6</span></footer>
+</section>
+
+<!-- 02 ACQUISITION UTILISATEURS -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content">
+    <div class="title"><span class="num">02</span><h2>Acquisition d'utilisateurs</h2><p>Canal par lequel chaque utilisateur est arrivé la première fois.</p></div>
+    <div class="row">
+      <div class="card grow">
+        <h3>Utilisateurs par jour et par canal</h3>
+        <div class="crop" data-src="img/7.png" data-c="40,150,1235,345"></div>
+      </div>
+      <div class="kpis col">
+        <div class="kpi hl"><b>69,4 %</b><span>des utilisateurs viennent de Google (Organic Search)</span></div>
+        <div class="kpi"><b>29,1 %</b><span>arrivent en accès direct</span></div>
+        <div class="kpi b"><b>42 s</b><span>d'engagement moyen pour Organic Search, contre 21 s en Direct</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Canal (1<sup>re</sup> visite)</th><th>Utilisateurs</th><th>Nouveaux</th><th>Connus</th><th>Engagement moyen</th><th>Sessions engagées / util.</th><th>Événements</th></tr>
+        <tr><td>Organic Search</td><td>5 232<small>69,35 %</small></td><td>5 135</td><td>1 333</td><td>42 s</td><td>1,18</td><td>47 415</td></tr>
+        <tr><td>Direct</td><td>2 197<small>29,12 %</small></td><td>2 162</td><td>306</td><td>21 s</td><td>0,64</td><td>13 021</td></tr>
+        <tr><td>Referral</td><td>64<small>0,85 %</small></td><td>62</td><td>16</td><td>1 min 07 s</td><td>0,76</td><td>569</td></tr>
+        <tr><td>Organic Social</td><td>56<small>0,74 %</small></td><td>56</td><td>5</td><td>9 s</td><td>0,54</td><td>266</td></tr>
+        <tr><td>AI Assistant</td><td>2<small>0,03 %</small></td><td>2</td><td>0</td><td>4 min 51 s</td><td>1,00</td><td>23</td></tr>
+        <tr class="tot"><td>Total</td><td>7 544</td><td>7 417</td><td>1 660</td><td>36 s</td><td>1,01</td><td>61 294</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">2 / 6</span></footer>
+</section>
+
+<!-- 03 ACQUISITION TRAFIC -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content">
+    <div class="title"><span class="num">03</span><h2>Acquisition de trafic</h2><p>Canal de chaque session (visite), qu'il s'agisse d'un nouvel utilisateur ou non.</p></div>
+    <div class="row">
+      <div class="card grow">
+        <h3>Sessions par jour et par canal</h3>
+        <div class="crop" data-src="img/8.png" data-c="45,160,1235,345"></div>
+      </div>
+      <div class="kpis col">
+        <div class="kpi hl"><b>12 055</b><span>Sessions, dont 7 586 avec engagement</span></div>
+        <div class="kpi"><b>62,93 %</b><span>Taux d'engagement global</span></div>
+        <div class="kpi b"><b>69,6 % vs 47,5 %</b><span>Engagement Organic Search vs Direct</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Canal de la session</th><th>Sessions</th><th>Sessions engagées</th><th>Taux d'engagement</th><th>Durée moy. / session</th><th>Événements / session</th><th>Événements</th></tr>
+        <tr><td>Organic Search</td><td>8 932<small>74,09 %</small></td><td>6 214</td><td>69,57 %</td><td>25 s</td><td>5,39</td><td>48 108</td></tr>
+        <tr><td>Direct</td><td>2 809<small>23,30 %</small></td><td>1 334</td><td>47,49 %</td><td>14 s</td><td>4,42</td><td>12 428</td></tr>
+        <tr><td>Referral</td><td>78<small>0,65 %</small></td><td>35</td><td>44,87 %</td><td>41 s</td><td>5,59</td><td>436</td></tr>
+        <tr><td>Organic Social</td><td>61<small>0,51 %</small></td><td>30</td><td>49,18 %</td><td>9 s</td><td>4,36</td><td>266</td></tr>
+        <tr><td>Unassigned</td><td>13<small>0,11 %</small></td><td>0</td><td>0 %</td><td>25 s</td><td>2,54</td><td>33</td></tr>
+        <tr><td>AI Assistant</td><td>2<small>0,02 %</small></td><td>2</td><td>100 %</td><td>4 min 51 s</td><td>11,50</td><td>23</td></tr>
+        <tr class="tot"><td>Total</td><td>12 055</td><td>7 586</td><td>62,93 %</td><td>22 s</td><td>5,08</td><td>61 294</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">3 / 6</span></footer>
+</section>
+
+<!-- 04 ENGAGEMENT -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content">
+    <div class="title"><span class="num">04</span><h2>Vue d'ensemble de l'engagement</h2><p>Temps passé sur le site, pages vues et pages les plus consultées.</p></div>
+    <div class="kpis">
+      <div class="kpi hl"><b>36 s</b><span>Durée d'engagement moyenne / utilisateur</span></div>
+      <div class="kpi"><b>1,01</b><span>Session engagée / utilisateur</span></div>
+      <div class="kpi b"><b>24 k</b><span>Vues</span></div>
+      <div class="kpi b"><b>61 k</b><span>Événements</span></div>
+    </div>
+    <div class="row grow">
+      <div class="card grow">
+        <h3 style="margin-bottom:auto">Durée d'engagement moyenne par jour, comparée au secteur</h3>
+        <div class="crop" data-src="img/9.png" data-c="40,185,750,235"></div>
+        <p style="font-size:8pt;color:var(--muted);margin-top:2mm">En bleu : Soluval · Zone turquoise : médiane du groupe « Pièces et accessoires pour véhicule ».</p><div style="margin-top:auto"></div>
+      </div>
+      <div class="card" style="width:118mm">
+        <h3>Vues par titre de page</h3>
+        <div class="bars">
+          <div class="bar"><span class="l">Accueil</span><span class="t"><i style="width:100%"></i></span><span class="v">11 k</span></div>
+          <div class="bar"><span class="l">Nos pièces détachées</span><span class="t"><i style="width:74.5%"></i></span><span class="v">8,2 k</span></div>
+          <div class="bar"><span class="l">Véhicules d'occasion</span><span class="t"><i style="width:12.7%"></i></span><span class="v">1,4 k</span></div>
+          <div class="bar"><span class="l">Véhicules accidentés</span><span class="t"><i style="width:10.9%"></i></span><span class="v">1,2 k</span></div>
+          <div class="bar"><span class="l">Renseignements</span><span class="t"><i style="width:6.6%"></i></span><span class="v">723</span></div>
+          <div class="bar"><span class="l">Rachat / Reprise</span><span class="t"><i style="width:3.7%"></i></span><span class="v">412</span></div>
+          <div class="bar"><span class="l">Entretien et réparation</span><span class="t"><i style="width:3%"></i></span><span class="v">328</span></div>
+        </div>
+        <p class="note" style="margin-top:4mm"><b>À retenir :</b> l'accueil et les pièces détachées concentrent environ 80 % des vues du site.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">4 / 6</span></footer>
+</section>
+
+<!-- 05 EVENEMENTS -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content">
+    <div class="title"><span class="num">05</span><h2>Événements</h2><p>Actions enregistrées par Google Analytics sur le site.</p></div>
+    <div class="row">
+      <div class="card grow">
+        <h3>Événements par jour et par type</h3>
+        <div class="crop" data-src="img/10.png" data-c="45,160,1235,345"></div>
+      </div>
+      <div class="kpis col">
+        <div class="kpi hl"><b>61 294</b><span>Événements au total</span></div>
+        <div class="kpi"><b>8,14</b><span>Événements par utilisateur actif</span></div>
+        <div class="kpi b"><b>16 + 1</b><span>Clics suivis et clics sur un e-mail (mailto)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Événement</th><th>Nombre d'événements</th><th>Utilisateurs</th><th>Événements / utilisateur</th><th>Revenu</th></tr>
+        <tr><td><code>page_view</code> · page vue</td><td>24 443<small>39,88 %</small></td><td>7 537</td><td>3,25</td><td>0,00 $</td></tr>
+        <tr><td><code>user_engagement</code> · engagement</td><td>17 691<small>28,86 %</small></td><td>5 982</td><td>2,96</td><td>0,00 $</td></tr>
+        <tr><td><code>session_start</code> · début de session</td><td>11 726<small>19,13 %</small></td><td>7 535</td><td>1,56</td><td>0,00 $</td></tr>
+        <tr><td><code>first_visit</code> · première visite</td><td>7 417<small>12,10 %</small></td><td>7 395</td><td>1,00</td><td>0,00 $</td></tr>
+        <tr><td><code>click</code> · clic</td><td>16<small>0,03 %</small></td><td>16</td><td>1,00</td><td>0,00 $</td></tr>
+        <tr><td><code>mailto</code> · clic e-mail</td><td>1<small>&lt; 0,01 %</small></td><td>1</td><td>1,00</td><td>0,00 $</td></tr>
+        <tr class="tot"><td>Total</td><td>61 294</td><td>7 544</td><td>8,14</td><td>0,00 $</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">5 / 6</span></footer>
+</section>
+
+<!-- 06 PAGES -->
+<section class="page">
+  <header><img src="img/logo.png" alt="Soluval"><span class="crumb">Rapport Google Analytics · 2026</span></header>
+  <div class="content" style="gap:4mm">
+    <div class="title"><span class="num">06</span><h2>Pages les plus consultées</h2><p>Top 10 des 23 pages du site, classées par nombre de vues.</p></div>
+    <div class="row">
+      <div class="card grow">
+        <h3>Vues par jour et par page</h3>
+        <div class="crop" data-src="img/11.png" data-c="40,165,1235,305"></div>
+      </div>
+      <div class="kpis col" style="width:80mm">
+        <div class="kpi hl"><b>79,7 %</b><span>des vues sur l'accueil et les pièces auto d'occasion</span></div>
+        <div class="kpi"><b>41 s</b><span>Engagement le plus long : rachat / reprise automobile</span></div>
+        <div class="kpi b" style="border-left-color:#c0392b"><b>271</b><span>Vues de la page d'erreur 404</span></div>
+      </div>
+    </div>
+    <div class="card tight" style="padding-top:3mm;padding-bottom:3mm">
+      <table>
+        <tr><th>Page</th><th>Vues</th><th>Utilisateurs actifs</th><th>Vues / utilisateur</th><th>Engagement moyen</th><th>Événements</th></tr>
+        <tr><td>/ (accueil)</td><td>11 300<small>46,23 %</small></td><td>6 446</td><td>1,75</td><td>21 s</td><td>35 113</td></tr>
+        <tr><td>/vente-pieces-auto-occasion/</td><td>8 178<small>33,46 %</small></td><td>3 918</td><td>2,09</td><td>12 s</td><td>15 597</td></tr>
+        <tr><td>/ventes-vehicules-doccasion/</td><td>1 354<small>5,54 %</small></td><td>854</td><td>1,59</td><td>34 s</td><td>2 743</td></tr>
+        <tr><td>/nos-vehicules-accidentes/</td><td>1 237<small>5,06 %</small></td><td>737</td><td>1,68</td><td>17 s</td><td>2 544</td></tr>
+        <tr><td>/renseignements/</td><td>723<small>2,96 %</small></td><td>579</td><td>1,25</td><td>32 s</td><td>1 463</td></tr>
+        <tr><td>/rachat-reprise-automobile/</td><td>412<small>1,69 %</small></td><td>304</td><td>1,36</td><td>41 s</td><td>833</td></tr>
+        <tr><td>/entretien-et-reparation-de-vehicules/</td><td>328<small>1,34 %</small></td><td>263</td><td>1,25</td><td>20 s</td><td>806</td></tr>
+        <tr class="warn"><td>/404.html</td><td>271<small>1,11 %</small></td><td>160</td><td>1,69</td><td>7 s</td><td>591</td></tr>
+        <tr><td>/pieces-detachees-occasion/</td><td>156<small>0,64 %</small></td><td>138</td><td>1,13</td><td>16 s</td><td>368</td></tr>
+        <tr><td>/collecte-de-vehicules/</td><td>153<small>0,63 %</small></td><td>130</td><td>1,18</td><td>20 s</td><td>383</td></tr>
+        <tr class="tot"><td>Total (23 pages)</td><td>24 443</td><td>7 527</td><td>3,25</td><td>36 s</td><td>61 294</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>soluval.fr · Google Analytics 4 · 2026</span><span class="pg">6 / 6</span></footer>
+</section>
+
+<script>
+  // Recadre une zone (x,y,w,h en px source) d'une capture GA4 dans son conteneur.
+  document.querySelectorAll('.crop').forEach(el => {
+    const [x, y, w, h] = el.dataset.c.split(',').map(Number);
+    el.style.aspectRatio = w + '/' + h;
+    const img = new Image();
+    img.src = el.dataset.src;
+    img.onload = () => {
+      img.style.width = (img.naturalWidth / w * 100) + '%';
+      img.style.left = (-x / w * 100) + '%';
+      img.style.top = (-y / h * 100) + '%';
+    };
+    el.appendChild(img);
+  });
+</script>
+</body>
+</html>

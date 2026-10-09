@@ -1,0 +1,152 @@
+.rules-page {
+  padding: 32px 24px 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.rules-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.rules-page__back:hover {
+  color: var(--accent);
+}
+
+.rules-page__header {
+  margin: 20px 0 32px;
+}
+
+.rules-page__header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.rules-page__header p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.rules-page__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 640px;
+  height: 40px;
+  margin: 0 0 32px;
+  padding: 0 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.rules-page__search:focus-within {
+  border-color: var(--accent);
+}
+
+.rules-page__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.rules-page__status {
+  color: var(--text-muted);
+}
+
+.rules-page__section {
+  margin-bottom: 48px;
+}
+
+.rules-page__section-title {
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.45rem;
+}
+
+/* Toutes les règles sur une page : le navigateur ne dessine que les chapitres visibles */
+.rules-page__chapter {
+  margin-bottom: 32px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.rules-page__chapter h3 {
+  position: sticky;
+  top: var(--topbar-h);
+  margin: 0 0 12px;
+  padding: 10px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 1.15rem;
+}
+
+.cr-rule {
+  max-width: 860px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cr-rule p {
+  margin: 0;
+}
+
+.cr-rule strong {
+  color: var(--accent);
+}
+
+.cr-rule--sub {
+  padding-left: 20px;
+}
+
+.cr-rule:target {
+  background: var(--accent-dark);
+}
+
+.cr-rule__example {
+  margin-top: 4px !important;
+  padding: 6px 12px;
+  border-left: 2px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.cr-glossary {
+  max-width: 860px;
+  margin: 0;
+}
+
+.cr-glossary div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cr-glossary dt {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cr-glossary dd {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .rules-page {
+    padding: 24px 16px 48px;
+  }
+}

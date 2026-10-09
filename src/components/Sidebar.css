@@ -1,0 +1,204 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+  transition:
+    transform var(--menu-dur) var(--menu-ease),
+    width var(--menu-dur) var(--menu-ease);
+}
+
+/* Replié (bureau) : barre étroite, seules les icônes restent.
+   Rien ne bascule en display:none : la largeur se réduit, les libellés s'effacent en fondu
+   et les icônes gardent la même position, d'où une transition sans saut. */
+.sidebar--closed {
+  width: var(--sidebar-rail-w);
+}
+
+.sidebar__logo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 16px;
+  font-family: var(--font-logo);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.sidebar__logo-full {
+  display: block;
+  transition: opacity var(--menu-dur) var(--menu-ease);
+}
+
+.sidebar__logo-full span {
+  color: var(--accent);
+}
+
+/* Logo replié : « MTG » sur « EU », centrés dans la barre ; taille réduite pour ne pas
+   toucher le bouton de repli qui déborde de 12px à droite */
+.sidebar__logo-mark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--sidebar-rail-w);
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.8);
+  transition:
+    opacity var(--menu-dur) var(--menu-ease),
+    transform var(--menu-dur) var(--menu-ease);
+  pointer-events: none;
+}
+
+.sidebar__logo-mark span {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  padding-left: 3px; /* compense l'espacement après la dernière lettre */
+  color: var(--accent);
+}
+
+.sidebar--closed .sidebar__logo-full {
+  opacity: 0;
+}
+
+.sidebar--closed .sidebar__logo-mark {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.sidebar__nav {
+  flex: 1;
+  border-top: 1px solid var(--border);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* Icône à 22px du bord dans les deux états : elle reste centrée dans la barre de 64px */
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  font-size: 0.92rem;
+  color: var(--text);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar__link span {
+  transition: opacity var(--menu-dur) var(--menu-ease);
+}
+
+.sidebar--closed .sidebar__link span,
+.sidebar--closed .sidebar__wip,
+.sidebar--closed .sidebar__chevron {
+  opacity: 0;
+}
+
+.sidebar__link svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sidebar__link:hover {
+  background: var(--bg-card);
+  color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.sidebar__link:hover svg,
+.sidebar__link--active svg {
+  color: var(--accent);
+}
+
+.sidebar__link--active {
+  color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.sidebar__chevron {
+  margin-left: auto;
+}
+
+/* Pastille « WIP » (work in progress) des pages pas encore terminées */
+.sidebar__wip {
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: opacity var(--menu-dur) var(--menu-ease);
+}
+
+.sidebar__toggle {
+  position: absolute;
+  top: 34px;
+  right: -12px;
+  width: 24px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-elev);
+  color: var(--accent);
+}
+
+.sidebar__toggle:hover {
+  border-color: var(--accent);
+}
+
+.sidebar__overlay {
+  display: none;
+}
+
+/* Mobile : le menu replié disparaît complètement (bouton menu dans la topbar) */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar__logo-full,
+  .sidebar__logo-mark,
+  .sidebar__link span,
+  .sidebar__wip {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar--closed {
+    width: var(--sidebar-w);
+    transform: translateX(-100%);
+  }
+
+  /* Menu fermé sur mobile : le bouton menu de la topbar suffit, le bouton de repli chevaucherait */
+  .sidebar--closed .sidebar__toggle {
+    display: none;
+  }
+
+  .sidebar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.5);
+    z-index: 25;
+  }
+}

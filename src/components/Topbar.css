@@ -1,0 +1,82 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 20;
+}
+
+.topbar__search {
+  flex: 1;
+  max-width: 554px;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.topbar__search:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.topbar__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.topbar__right {
+  position: absolute;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar__user,
+.topbar__menu {
+  background: none;
+  border: none;
+  display: grid;
+  place-items: center;
+}
+
+.topbar__user:hover,
+.topbar__menu:hover {
+  color: var(--accent);
+}
+
+.topbar__menu {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .topbar {
+    justify-content: flex-start;
+  }
+
+  .topbar__right {
+    position: static;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar__menu {
+    display: grid;
+  }
+}

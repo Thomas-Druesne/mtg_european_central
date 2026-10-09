@@ -1,0 +1,32 @@
+import { Check } from 'lucide-react'
+import { useOwned } from '../data/collection'
+import { useLanguage } from '../i18n/LanguageContext'
+import './SpoilerCard.css'
+
+export default function SpoilerCard({ card, showSet = false, onOpen }) {
+  const { t, locale } = useLanguage()
+  const owned = useOwned()
+  const date = card.previewedAt
+    ? new Date(card.previewedAt).toLocaleDateString(locale, { day: 'numeric', month: 'short' })
+    : ''
+
+  return (
+    <button type="button" className="spoiler-card" onClick={onOpen}>
+      <span className="spoiler-card__image">
+        <img src={card.image} alt={card.name} loading="lazy" />
+        {owned[card.id] && (
+          <span className="spoiler-card__owned" title={t.cardModal.owned}>
+            <Check size={14} strokeWidth={3} />
+          </span>
+        )}
+      </span>
+      <span className="spoiler-card__body">
+        <strong>{card.name}</strong>
+        <small>
+          {showSet && card.setName ? `${card.setName} · ` : ''}
+          {date || (card.number && `#${card.number}`)}
+        </small>
+      </span>
+    </button>
+  )
+}

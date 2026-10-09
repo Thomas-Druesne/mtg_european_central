@@ -1,0 +1,70 @@
+.spoiler-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.spoiler-card:focus-visible .spoiler-card__image {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.spoiler-card:hover {
+  transform: translateY(-4px);
+}
+
+.spoiler-card__image {
+  display: block;
+  position: relative;
+  aspect-ratio: 488 / 680;
+  border-radius: 4.75% / 3.5%;
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.spoiler-card:hover .spoiler-card__image {
+  box-shadow: 0 0 0 2px var(--accent), 0 10px 24px rgb(0 0 0 / 0.45);
+}
+
+.spoiler-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spoiler-card__body strong {
+  display: block;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.spoiler-card__body small {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Carte possédée (cochée dans la fenêtre de carte) */
+.spoiler-card__owned {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #43a047;
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+}

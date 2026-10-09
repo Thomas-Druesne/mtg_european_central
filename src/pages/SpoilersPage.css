@@ -1,0 +1,151 @@
+.spoilers-page {
+  padding: 32px 24px 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.spoilers-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.spoilers-page__back:hover {
+  color: var(--accent);
+}
+
+.spoilers-page__header {
+  margin: 20px 0 24px;
+}
+
+.spoilers-page__header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.spoilers-page__header p,
+.spoilers-page__status {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Les extensions passent à la ligne : pas de barre de défilement horizontale */
+.set-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.set-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.set-tab:hover {
+  border-color: var(--accent);
+}
+
+.set-tab--active {
+  border-color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.set-tab__icon {
+  width: 26px;
+  height: 26px;
+  filter: invert(1);
+}
+
+.set-tab__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.set-tab__text strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.set-tab__text small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.set-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+  background: linear-gradient(120deg, var(--bg-card), var(--bg-elev));
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+.set-banner__icon {
+  width: 48px;
+  height: 48px;
+  filter: invert(1);
+}
+
+.set-banner h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.set-banner p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.spoil-day {
+  margin-bottom: 36px;
+}
+
+.spoil-day__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.spoil-day__title::first-letter {
+  text-transform: uppercase;
+}
+
+.spoil-day__title span {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  .spoilers-page {
+    padding: 24px 16px 48px;
+  }
+
+  .set-banner {
+    flex-wrap: wrap;
+  }
+}

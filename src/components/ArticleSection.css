@@ -1,0 +1,19 @@
+.home-section {
+  padding: 40px 24px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.home-section:last-child {
+  padding-bottom: 64px;
+}
+
+.home-section__status {
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .home-section {
+    padding: 28px 16px 16px;
+  }
+}
