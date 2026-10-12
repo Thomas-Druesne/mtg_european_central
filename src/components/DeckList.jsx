@@ -1,23 +1,82 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Ban } from 'lucide-react'
+import CardMenu from './CardMenu'
 import CardModal from './CardModal'
 import { TYPES, countCards } from '../data/decklist'
+import { FORMATS, isLegalIn } from '../data/formats'
 import { useLanguage } from '../i18n/LanguageContext'
 import './CardModal.css'
 import './DeckModal.css'
 
 /**
- * Decklist rangée par type (puis la réserve), en liste (aperçu au survol) ou en visuel (images des cartes).
+ * Decklist rangée par type (puis la réserve), selon `view` : text, condensed (listes, aperçu au survol), grid, stacks, split (piles par type / par valeur de mana), spoiler (toutes les cartes, sans titres).
  * Clic sur une carte : fenêtre de carte, parcourable dans l'ordre d'affichage.
+ * `onAction(action, carte, réserve ?)` (decks modifiables) : active le clic droit et les raccourcis Alt+1 / Alt+2 / Alt+3.
  */
-export default function DeckList({ list, view = 'list' }) {
+export default function DeckList({ list, view = 'text', format = null, onAction }) {
   const { t } = useLanguage()
   const [preview, setPreview] = useState(null)
   const [open, setOpen] = useState(null)
+  const [menu, setMenu] = useState(null) // { card, x, y }
+  const hovered = useRef(null)
+  const m = t.deckPage.menu
+  const inSide = (c) => list.side.includes(c)
+
+  // Raccourcis : sur la carte du menu ouvert, sinon sur la carte survolée.
+  useEffect(() => {
+    if (!onAction) return
+    const keys = { Digit1: 'add', Digit2: 'remove', Digit3: 'move' }
+    const onKey = (e) => {
+      const action = keys[e.code]
+      const card = menu?.card || hovered.current
+      if (!e.altKey || !action || !card || e.target.closest('input, textarea, dialog')) return
+      e.preventDefault()
+      setMenu(null)
+      onAction(action, card, inSide(card))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  const items = (c) => [
+    { key: 'add', label: m.addOne, shortcut: 'Alt+1' },
+    { key: 'more', label: m.addMore },
+    { key: 'remove', label: m.removeOne, shortcut: 'Alt+2', danger: true },
+    { key: 'removeAll', label: m.removeAll, danger: true },
+    'sep',
+    { key: 'move', label: inSide(c) ? m.toMain : m.toSide, shortcut: 'Alt+3' },
+    { key: 'toDeck', label: m.toDeck },
+    { key: 'collection', label: m.toCollection },
+    { key: 'wish', label: m.toWish },
+  ]
+  // Propriétés communes aux cartes des deux vues : clic droit et survol.
+  const menuProps = (c) => ({
+    onContextMenu: onAction
+      ? (e) => {
+          e.preventDefault()
+          setPreview(null)
+          setMenu({ card: c, x: e.clientX, y: e.clientY })
+        }
+      : undefined,
+    onPointerEnter: () => (hovered.current = c),
+    onPointerLeave: () => (hovered.current = null),
+  })
 
   const groups = [...TYPES, 'other'].map((type) => ({ type, title: t.deck.types[type], cards: list.main.filter((c) => c.type === type) }))
+  if (view === 'split') {
+    // Piles par valeur de mana (7 et plus ensemble) ; les terrains forment leur propre pile.
+    const rest = list.main.filter((c) => c.type !== 'land')
+    groups.length = 0
+    for (let n = 0; n <= 7; n++) groups.push({ type: 'cmc' + n, title: n === 7 ? '7+' : String(n), cards: rest.filter((c) => Math.min(c.cmc || 0, 7) === n) })
+    groups.push({ type: 'land', title: t.deck.types.land, cards: list.main.filter((c) => c.type === 'land') })
+  }
   if (list.side.length) groups.push({ type: 'side', title: t.deck.sideboard, cards: list.side })
   const shown = groups.filter((g) => g.cards.length)
   const browse = shown.flatMap((g) => g.cards)
+  // Carte non légale dans le format du deck : en rouge, avec son statut (bannie, non légale…) au survol.
+  const illegal = (c) => Boolean(format) && !isLegalIn(c.legal, format)
+  const formatName = FORMATS.find(([k]) => k === format)?.[1] || format
+  const why = (c) => (illegal(c) ? `${t.cardModal.status[c.legal[format]] || t.cardModal.status.not_legal} · ${formatName}` : undefined)
   const openCard = (c) => {
     setPreview(null)
     setOpen(browse.indexOf(c))
@@ -27,32 +86,54 @@ export default function DeckList({ list, view = 'list' }) {
   const show = (c) => (e) => c.image && setPreview({ src: c.image, x: e.clientX, y: e.clientY })
   const listItem = (c) => (
     <li key={c.name}>
-      <button type="button" className="deck-card" onMouseEnter={show(c)} onMouseMove={show(c)} onMouseLeave={() => setPreview(null)} onClick={() => openCard(c)}>
+      <button type="button" className={`deck-card${illegal(c) ? ' is-illegal' : ''}`} title={why(c)} onMouseEnter={show(c)} onMouseMove={show(c)} onMouseLeave={() => setPreview(null)} onClick={() => openCard(c)} {...menuProps(c)}>
         <strong>{c.qty}</strong> {c.name}
+        {view === 'text' && c.manaCost && <small>{c.manaCost.replace(/}{/g, ' ').replace(/[{}]/g, '')}</small>}
+        {illegal(c) && <Ban size={13} aria-label={why(c)} />}
       </button>
     </li>
   )
-  const visualItem = (c) => (
-    <li key={c.name}>
-      <button type="button" className="deck-visual__card" onClick={() => openCard(c)} title={c.name}>
+  const visualItem = (c, i = 0) => (
+    <li key={c.name + i}>
+      <button type="button" className={`deck-visual__card${illegal(c) ? ' is-illegal' : ''}`} onClick={() => openCard(c)} title={why(c) ? `${c.name} — ${why(c)}` : c.name} {...menuProps(c)}>
+        {illegal(c) && (
+          <span className="deck-visual__ban" aria-label={why(c)}>
+            <Ban size={16} />
+          </span>
+        )}
         {c.image ? <img src={c.image} alt={c.name} loading="lazy" /> : <span className="deck-visual__missing">{c.name}</span>}
-        {c.qty > 1 && <span className="deck-visual__qty">×{c.qty}</span>}
+        {<span className="deck-visual__qty">×{c.qty}</span>}
       </button>
     </li>
   )
 
-  return (
-    <>
-      <div className={view === 'visual' ? 'deck-visual' : 'deck-modal__columns'}>
-        {shown.map((g) => (
+  const visual = !['text', 'condensed'].includes(view)
+  const stacked = view === 'stacks' || view === 'split'
+  // Vue « spoiler » : une image par exemplaire, sans titres de groupe.
+  const copies = (c) => Array.from({ length: c.qty }, (_, i) => visualItem({ ...c, qty: 1 }, i))
+  // Une zone (deck ou réserve) : le deck principal et la réserve ne sont jamais mélangés, quelle que soit la vue.
+  const section = (gs) =>
+    view === 'spoiler' ? (
+      <>
+        {gs[0]?.type === 'side' && <h3 className="deck-side__title">{gs[0].title} <span>{countCards(gs[0].cards)}</span></h3>}
+        <ul className="deck-visual deck-spoiler">{gs.flatMap((g) => g.cards).flatMap(copies)}</ul>
+      </>
+    ) : (
+      <div className={`${visual ? 'deck-visual' : 'deck-modal__columns'}${stacked ? ' deck-stacks' : ''}${view === 'condensed' ? ' is-condensed' : ''}`}>
+        {gs.map((g) => (
           <section key={g.type} className={`deck-group${g.type === 'side' ? ' deck-group--side' : ''}`}>
             <h3>
               {g.title} <span>{countCards(g.cards)}</span>
             </h3>
-            <ul>{g.cards.map(view === 'visual' ? visualItem : listItem)}</ul>
+            <ul>{g.cards.map(visual ? visualItem : listItem)}</ul>
           </section>
         ))}
       </div>
+    )
+  return (
+    <>
+      {section(shown.filter((g) => g.type !== 'side'))}
+      {shown.some((g) => g.type === 'side') && <div className="deck-side">{section(shown.filter((g) => g.type === 'side'))}</div>}
 
       {preview && (
         <img
@@ -63,6 +144,19 @@ export default function DeckList({ list, view = 'list' }) {
             left: preview.x + 260 > window.innerWidth ? preview.x - 240 : preview.x + 20,
             top: Math.min(preview.y - 40, window.innerHeight - 350),
           }}
+        />
+      )}
+      {menu && (
+        <CardMenu
+          x={menu.x}
+          y={menu.y}
+          items={items(menu.card)}
+          onSelect={(action) => {
+            const { card } = menu
+            setMenu(null)
+            onAction(action, card, inSide(card))
+          }}
+          onClose={() => setMenu(null)}
         />
       )}
       {open !== null && <CardModal cards={browse} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}

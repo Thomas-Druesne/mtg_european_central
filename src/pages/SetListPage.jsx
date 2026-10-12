@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Search } from 'lucide-react'
 import { Link } from '../router/Router'
+import SetIcon from '../components/SetIcon'
 import { COLUMNS, loadSets, matchesWords } from '../data/scryfall'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
@@ -48,7 +49,7 @@ export default function SetListPage() {
                 </h2>
                 {list.map((s) => (
                   <Link key={s.code} to={`/cards/${s.code}`} className="set-item">
-                    <img src={s.icon} alt="" className="set-item__icon" loading="lazy" />
+                    <SetIcon src={s.icon} className="set-item__icon" loading="lazy" />
                     <span className="set-item__text">
                       <strong>{s.name}</strong>
                       <small>

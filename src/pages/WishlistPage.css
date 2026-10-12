@@ -1,0 +1,256 @@
+/* En-tête : titre, puis outils à gauche et recherche à droite ; tout passe à la ligne si la place manque */
+.wish-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 24px;
+}
+
+.wish-head h1 {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.wish-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wish-tools > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wish-tools > button:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--bg-elev);
+}
+
+.wish-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.wish-search {
+  position: relative;
+  flex: 1 1 100%;
+  max-width: 720px;
+}
+
+.wish-search .decks-search {
+  width: 100%;
+  min-width: 0;
+}
+
+.wish-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.wish-summary {
+  position: sticky;
+  top: calc(var(--topbar-h, 64px) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wish-summary strong {
+  font-size: 1.4rem;
+}
+
+.wish-summary span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.wish-summary small {
+  color: var(--text-muted);
+}
+
+.wish-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 6px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wish-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.wish-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wish-qty button,
+.wish-del {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.wish-qty button:hover:not(:disabled),
+.wish-del:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wish-qty button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wish-qty b {
+  min-width: 22px;
+  text-align: center;
+}
+
+.wish-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.wish-name strong,
+.wish-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-name:hover strong {
+  color: var(--accent);
+}
+
+.wish-name small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.wish-price {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .wish-body {
+    grid-template-columns: 1fr;
+  }
+
+  .wish-summary {
+    position: static;
+  }
+}
+
+.wish-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 25;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.4);
+}
+
+.wish-results .add__list {
+  max-height: 360px;
+}
+
+.wish-results .add__empty {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wish-results__plus {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+
+/* Croix de suppression : centrée dans son bouton, et colonne du prix alignée à droite pour que les croix soient sur une même ligne */
+.wish-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 0;
+}
+
+.wish-del svg {
+  display: block;
+}
+
+.wish-price {
+  min-width: 76px;
+  text-align: right;
+}
+
+
+.wish-tools > button.is-danger {
+  color: var(--illegal);
+}
+
+.wish-confirm {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.wish-danger {
+  padding: 0 20px;
+  height: 40px;
+  background: #c62828;
+  border: 1px solid #d3202a;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.wish-danger:hover {
+  background: #d32f2f;
+}

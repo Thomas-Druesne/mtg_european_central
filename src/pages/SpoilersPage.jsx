@@ -5,6 +5,7 @@ import SpoilerGrid from '../components/SpoilerGrid'
 import useSpoilers from '../hooks/useSpoilers'
 import { useLanguage } from '../i18n/LanguageContext'
 import './SpoilersPage.css'
+import SetIcon from '../components/SetIcon'
 
 const dayKey = (iso) => (iso ? iso.slice(0, 10) : 'unknown')
 
@@ -53,7 +54,7 @@ export default function SpoilersPage() {
               className={`set-tab ${set.code === current.code ? 'set-tab--active' : ''}`}
               onClick={() => setSelected(set.code)}
             >
-              {set.icon && <img src={set.icon} alt="" className="set-tab__icon" />}
+              <SetIcon src={set.icon} className="set-tab__icon" />
               <span className="set-tab__text">
                 <strong>{set.name}</strong>
                 <small>{t.cardsRevealed(set.cards.length, set.total)}</small>
@@ -66,7 +67,7 @@ export default function SpoilersPage() {
       {current && (
         <>
           <div className="set-banner">
-            {current.icon && <img src={current.icon} alt="" className="set-banner__icon" />}
+            <SetIcon src={current.icon} className="set-banner__icon" />
             <div>
               <h2>{current.name}</h2>
               <p>

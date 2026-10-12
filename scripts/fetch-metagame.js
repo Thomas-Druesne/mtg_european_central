@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { SCHEDULE, lastRefreshSlot } from './feeds.js'
+import { SCHEDULE, lastSlot } from './feeds.js'
 import { metagameFormats } from '../src/data/metagame.js'
 
 // Metagame de chaque format couvert par MTGTop8 (pas de robots.txt restrictif), construit à partir des decks classés.
@@ -150,7 +150,7 @@ async function fetchFormat({ name: formatName, slug, top8 }, force) {
   const current = await loadJson(OUTPUT)
   // Fichier d'avant l'ajout des joueurs et tournois (events = [id, nom, joueurs]) : toute l'année est reprise une fois.
   const migrated = Array.isArray(current?.events?.[0])
-  if (!force && migrated && new Date(current.updatedAt) >= lastRefreshSlot(SCHEDULE.metagame)) return
+  if (!force && migrated && new Date(current.updatedAt) >= lastSlot(SCHEDULE.metagame)) return
 
   // Reprend les decks connus, ne retélécharge que les derniers jours.
   const known = new Map()

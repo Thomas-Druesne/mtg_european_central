@@ -41,8 +41,8 @@ const columns = (t) => [
       ['MTGTop8', 'https://www.mtgtop8.com'],
       ['Scryfall', 'https://scryfall.com'],
       ['MTGGoldfish', 'https://www.mtggoldfish.com'],
+      ['MTGDecks', 'https://mtgdecks.net'],
       ['EDHREC', 'https://edhrec.com'],
-      ['Star City Games', 'https://articles.starcitygames.com'],
     ],
   },
 ]
@@ -63,7 +63,6 @@ export default function Footer() {
             CENTRAL
           </Link>
           <p>{t.footer.baseline}</p>
-          <p className="footer__note">{t.footer.updated}</p>
         </div>
 
         {columns(t).map((col) => (

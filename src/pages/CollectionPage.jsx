@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownWideNarrow, Coins, ArrowLeft, ArrowUpNarrowWide, Download, LayoutGrid, List, PlusCircle, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowDownWideNarrow, Coins, ArrowLeft, ArrowUpNarrowWide, FolderPlus, Folder, LayoutGrid, List, MoreVertical, PlusCircle, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Link } from '../router/Router'
 import SpoilerGrid from '../components/SpoilerGrid'
 import CardModal from '../components/CardModal'
+import AddToCollection from '../components/AddToCollection'
+import Collapse from '../components/Collapse'
+import Dialog from '../components/Dialog'
+import Dropdown from '../components/Dropdown'
 import ManaSymbols from '../components/ManaSymbols'
-import { refreshOwned, useOwned } from '../data/collection'
+import { addOwned, clearCollection, createCollFolder, deleteCollFolder, moveToFolder, qtyOf, refreshOwned, removeOwned, useCollFolders, useOwned } from '../data/collection'
+import { csvEntries, toCsv } from '../data/collectionCsv'
+import { lookupCards, findCard } from '../data/scryfall'
 import { EMPTY_FILTER, TYPE_KEYS, matchesFilter } from '../data/cardFilter'
-import { FORMATS } from '../data/formats'
+import { FORMATS, SCRYFALL_FORMATS } from '../data/formats'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
 import './CollectionPage.css'
@@ -28,6 +34,14 @@ export default function CollectionPage() {
   const [view, setView] = useState('grid')
   const [open, setOpen] = useState(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [adding, setAdding] = useState(false)
+  const folders = Object.values(useCollFolders()).sort((a, b) => a.name.localeCompare(b.name))
+  const [shelf, setShelf] = useState('all') // all | id de dossier
+  const [folderOpen, setFolderOpen] = useState(false)
+  const [selecting, setSelecting] = useState(false)
+  const [selected, setSelected] = useState(() => new Set())
+  const [notice, setNotice] = useState('')
+  const x = t.collectionTools
 
   // Fiches d'avant l'ajout du coût, du texte, de la force… : complétées une fois depuis Scryfall.
   useEffect(() => {
@@ -38,7 +52,9 @@ export default function CollectionPage() {
   const toggle = (key, value) => setF((prev) => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter((v) => v !== value) : [...prev[key], value] }))
   const setRange = (key, part, value) => setF((prev) => ({ ...prev, [key]: { ...prev[key], [part]: value } }))
 
-  const cards = Object.values(owned)
+  const all = Object.values(owned)
+  // Dossier affiché ; les totaux en bas de page portent toujours sur toute la collection.
+  const cards = shelf === 'all' ? all : all.filter((c) => c.folder === shelf)
   // Suggestions des barres de recherche, tirées des cartes possédées.
   const suggest = {
     set: sorted(cards.map((c) => c.setName)),
@@ -50,14 +66,68 @@ export default function CollectionPage() {
   const ownedSets = [...new Map(cards.map((c) => [c.set, c])).values()].sort((a, b) => b.released.localeCompare(a.released))
   // Filtres avancés actifs (hors recherche, set et couleurs, déjà visibles dans la barre).
   const active = Object.keys(EMPTY_FILTER).filter((k) => !['name', 'setCode', 'colors'].includes(k) && JSON.stringify(f[k]) !== JSON.stringify(EMPTY_FILTER[k])).length
-  // Liste texte téléchargeable (« 1 Nom (SET) numéro »), importable dans la plupart des sites de decks.
-  const exportList = () => {
-    const text = cards.map((c) => `1 ${c.name} (${c.set.toUpperCase()}) ${c.number}`).join('\n')
+  const folderName = (id) => folders.find((f) => f.id === id)?.name || ''
+  const exportCsv = () => {
     const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
-    a.download = 'collection.txt'
+    a.href = URL.createObjectURL(new Blob([toCsv(all, folderName)], { type: 'text/csv' }))
+    a.download = 'collection.csv'
     a.click()
     URL.revokeObjectURL(a.href)
+  }
+  // Import : éditions retrouvées par « extension + numéro » (sinon par nom) ; les dossiers du fichier sont créés au besoin.
+  const importCsv = async (file) => {
+    setNotice('')
+    try {
+      const entries = csvEntries(await file.text())
+      if (!entries.length) return setNotice(x.importError)
+      const found = await lookupCards(entries.map((e) => (e.set && e.number ? { set: e.set, collector_number: e.number } : { name: e.name })))
+      const ids = Object.fromEntries(folders.map((f) => [f.name.toLowerCase(), f.id]))
+      let done = 0
+      for (const e of entries) {
+        const card = found.get(e.set + '/' + e.number) || findCard(found, e.name)
+        if (!card) continue
+        if (e.folder && !ids[e.folder.toLowerCase()]) ids[e.folder.toLowerCase()] = createCollFolder(e.folder)
+        const finish = card.finishes?.find((f) => e.finish.includes(f === 'nonfoil' ? 'non' : f)) || (e.finish === 'foil' && card.finishes?.includes('foil') ? 'foil' : card.finishes?.[0] || 'nonfoil')
+        addOwned(card, {
+          qty: e.qty,
+          condition: ['M', 'NM', 'LP', 'MP', 'HP', 'DMG'].includes(e.condition) ? e.condition : 'NM',
+          lang: e.lang || 'en',
+          finish,
+          paid: Number.isFinite(e.paid) ? e.paid : null,
+          place: 'paper',
+          notes: e.notes,
+          alter: false,
+          playtest: false,
+          folder: ids[e.folder.toLowerCase()] || '',
+        })
+        done++
+      }
+      setNotice(x.imported(done, entries.length - done))
+    } catch {
+      setNotice(x.importError)
+    }
+  }
+  const act = (value) => {
+    if (value === 'import') document.getElementById('coll-import').click()
+    else if (value === 'export') exportCsv()
+    else if (value === 'multi') {
+      setSelecting(true)
+      setSelected(new Set())
+    } else if (value === 'clear' && window.confirm(x.clearConfirm)) {
+      clearCollection()
+      setShelf('all')
+    }
+  }
+  const toggleSelect = (card) =>
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(card.id)) next.add(card.id)
+      return next
+    })
+  const leaveSelection = () => (setSelecting(false), setSelected(new Set()))
+  const removeFolder = (folder) => {
+    if (shelf === folder.id) setShelf('all')
+    deleteCollFolder(folder.id)
   }
 
   const visible = cards
@@ -128,17 +198,68 @@ export default function CollectionPage() {
         <div>
           <h1>{t.nav.collection}</h1>
           <span className="decks-new-row">
-            <Link to="/cards" className="decks-new">
+            <button type="button" className="decks-new" onClick={() => setAdding(true)}>
               <PlusCircle size={16} /> {t.collection.addCards}
-            </Link>
-            {cards.length > 0 && (
-              <button type="button" className="decks-new" onClick={exportList}>
-                <Download size={16} /> {t.collection.export}
-              </button>
-            )}
+            </button>
+            <button type="button" className="decks-new" onClick={() => setFolderOpen(true)}>
+              <FolderPlus size={16} /> {x.newFolder}
+            </button>
+            <Dropdown
+              className="coll-more"
+              label={x.more}
+              value=""
+              onChange={act}
+              options={[
+                { value: 'import', label: x.importCsv },
+                { value: 'export', label: x.exportCsv },
+                { value: 'multi', label: x.multi },
+                { value: 'clear', label: x.clearAll },
+              ]}
+            >
+              <MoreVertical size={16} /> {x.more}
+            </Dropdown>
+            <input
+              id="coll-import"
+              type="file"
+              accept=".csv,text/csv"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files[0]
+                e.target.value = ''
+                if (file) importCsv(file)
+              }}
+            />
           </span>
         </div>
       </header>
+
+      {(all.length > 0 || folders.length > 0) && (
+        <nav className="decks-shelves" aria-label={x.folder}>
+          {[['all', x.allFolders, all.length], ...folders.map((f) => [f.id, f.name, all.filter((c) => c.folder === f.id).length])].map(([id, label, n]) => {
+            const folder = folders.find((f) => f.id === id)
+            return (
+              <span key={id} className={`decks-shelf${shelf === id ? ' is-on' : ''}`}>
+                <button type="button" onClick={() => setShelf(id)} aria-pressed={shelf === id}>
+                  {folder && <Folder size={14} />} {label} <small>{n}</small>
+                </button>
+                {folder && (
+                  <button type="button" className="decks-shelf__del" onClick={() => removeFolder(folder)} aria-label={x.deleteFolder} title={x.deleteFolder}>
+                    <X size={13} />
+                  </button>
+                )}
+              </span>
+            )
+          })}
+        </nav>
+      )}
+      {notice && (
+        <p className="decks-warning" role="status">
+          {notice}
+          <button type="button" onClick={() => setNotice('')} aria-label={t.cardModal.close}>
+            <X size={14} />
+          </button>
+        </p>
+      )}
 
       <div className="coll-toolbar">
         <select className="decks-tool" value={f.setCode} onChange={(e) => set('setCode', e.target.value)} aria-label={l.set}>
@@ -161,7 +282,7 @@ export default function CollectionPage() {
       </div>
 
       {/* Filtres avancés derrière le bouton « Filtres » : 3 étages repliables */}
-      {filtersOpen && (
+      <Collapse open={filtersOpen}>
       <div className="coll-filters">
       <details className="coll-row" open>
         <summary>
@@ -258,7 +379,7 @@ export default function CollectionPage() {
           ))}
           {panel(l.formats, true, (
             <div className="coll-chips">
-              {FORMATS.map(([key, label]) => (
+              {FORMATS.filter(([key]) => SCRYFALL_FORMATS.has(key)).map(([key, label]) => (
                 <button key={key} type="button" className={`coll-chip coll-chip--text ${f.formats.includes(key) ? 'is-on' : ''}`} onClick={() => toggle('formats', key)} aria-pressed={f.formats.includes(key)}>
                   {label}
                 </button>
@@ -268,9 +389,35 @@ export default function CollectionPage() {
         </div>
       </details>
       </div>
+      </Collapse>
+
+      {selecting && (
+        <div className="coll-select" role="toolbar">
+          <strong>{x.selected(selected.size)}</strong>
+          <button type="button" onClick={() => setSelected(new Set(visible.map((c) => c.id)))}>
+            {x.selectAll}
+          </button>
+          <Dropdown
+            className="coll-select__move"
+            label={x.moveTo}
+            value=""
+            onChange={(folder) => (moveToFolder([...selected], folder === '-' ? '' : folder), leaveSelection())}
+            options={[{ value: '-', label: x.noFolder }, ...folders.map((f) => ({ value: f.id, label: f.name }))]}
+            disabled={!selected.size}
+            up
+          >
+            <Folder size={15} /> {x.moveTo}
+          </Dropdown>
+          <button type="button" className="is-danger" disabled={!selected.size} onClick={() => (removeOwned([...selected]), leaveSelection())}>
+            {x.removeSel}
+          </button>
+          <button type="button" onClick={leaveSelection}>
+            {x.multiOff}
+          </button>
+        </div>
       )}
 
-      {cards.length > 0 && (
+      {all.length > 0 && (
       <div className="coll-bar">
         <span>{t.collection.cardCount(visible.length)}</span>
         <button type="button" onClick={() => setView(view === 'grid' ? 'list' : 'grid')}>
@@ -287,7 +434,7 @@ export default function CollectionPage() {
       </div>
       )}
 
-      {!cards.length && (
+      {!all.length && (
         <div className="decks-empty">
           <div className="decks-empty__ghosts coll-ghosts" aria-hidden="true">
             {Array.from({ length: 8 }, (_, i) => (
@@ -298,16 +445,16 @@ export default function CollectionPage() {
             <img src={EMPTY_ART} alt="" />
             <h2>{t.collection.emptyTitle}</h2>
             <p>{t.collection.emptyMine}</p>
-            <Link to="/cards" className="decks-cta">
+            <button type="button" className="decks-cta" onClick={() => setAdding(true)}>
               {t.collection.addCards}
-            </Link>
+            </button>
           </div>
         </div>
       )}
-      {cards.length > 0 && !visible.length && <p className="articles-page__status">{t.collection.noMatch}</p>}
+      {all.length > 0 && !visible.length && <p className="articles-page__status">{t.collection.noMatch}</p>}
 
       {view === 'grid' ? (
-        <SpoilerGrid cards={visible} showSet />
+        <SpoilerGrid cards={visible} showSet selecting={selecting} selected={selected} onToggle={toggleSelect} />
       ) : (
         visible.length > 0 && (
           <div className="coll-table-wrap">
@@ -323,7 +470,7 @@ export default function CollectionPage() {
               </thead>
               <tbody>
                 {visible.map((c, i) => (
-                  <tr key={c.id} onClick={() => setOpen({ list: visible, index: i })} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen({ list: visible, index: i })}>
+                  <tr key={c.id} className={selected.has(c.id) ? 'is-selected' : ''} onClick={() => (selecting ? toggleSelect(c) : setOpen({ list: visible, index: i }))} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && (selecting ? toggleSelect(c) : setOpen({ list: visible, index: i }))}>
                     <td>
                       <strong>{c.name}</strong>
                     </td>
@@ -347,14 +494,42 @@ export default function CollectionPage() {
           <sup>*</sup> :
         </strong>
         <span>
-          <Coins size={16} /> {cards.reduce((sum, c) => sum + (c.eur || 0), 0).toLocaleString(locale, { style: 'currency', currency: 'EUR' })}
+          <Coins size={16} /> {all.reduce((sum, c) => sum + (c.eur || 0) * qtyOf(c), 0).toLocaleString(locale, { style: 'currency', currency: 'EUR' })}
         </span>
-        <span>{t.collection.cardCount(cards.length)}</span>
+        <span>{t.collection.cardCount(all.reduce((n, c) => n + qtyOf(c), 0))}</span>
         {RARITIES.map((r) => (
-          <span key={r}>{t.collection.rarityCount[r](cards.filter((c) => c.rarity === r).length)}</span>
+          <span key={r}>{t.collection.rarityCount[r](all.filter((c) => c.rarity === r).reduce((n, c) => n + qtyOf(c), 0))}</span>
         ))}
         <small>* {t.collection.totalsNote}</small>
       </footer>
+
+      {adding && <AddToCollection onClose={() => setAdding(false)} defaultFolder={shelf === 'all' ? '' : shelf} />}
+
+      {folderOpen && (
+        <Dialog title={x.newFolder} onClose={() => setFolderOpen(false)} closeLabel={t.cardModal.close}>
+          <form
+            className="decks-form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              setShelf(createCollFolder(e.currentTarget.elements.folderName.value))
+              e.currentTarget.closest('dialog')?.close()
+            }}
+          >
+            <label>
+              <span>{x.folderName}</span>
+              <input name="folderName" type="text" required maxLength={40} autoFocus />
+            </label>
+            <footer className="decks-form__foot">
+              <button type="button" className="decks-ghost" onClick={(e) => e.currentTarget.closest('dialog')?.close()}>
+                {x.cancel}
+              </button>
+              <button type="submit" className="decks-cta">
+                {x.create}
+              </button>
+            </footer>
+          </form>
+        </Dialog>
+      )}
 
       {open && <CardModal cards={open.list} index={open.index} onChange={(index) => setOpen({ ...open, index })} onClose={() => setOpen(null)} />}
     </section>

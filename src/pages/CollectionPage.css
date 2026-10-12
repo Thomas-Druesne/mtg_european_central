@@ -544,3 +544,78 @@
   font-size: 0.78rem;
   color: var(--text-muted);
 }
+
+/* Menu « Plus » de l'en-tête (même allure que les boutons voisins) */
+.coll-more .dd__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+}
+
+.coll-more .dd__chevron {
+  display: none;
+}
+
+.coll-more .dd__list {
+  min-width: 240px;
+}
+
+/* Barre de la sélection multiple : collée en bas de l'écran */
+.coll-select {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+
+.coll-select strong {
+  margin-right: auto;
+}
+
+.coll-select > button,
+.coll-select .dd__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.coll-select > button:hover:not(:disabled),
+.coll-select .dd__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.coll-select .is-danger {
+  color: var(--illegal);
+}
+
+.coll-select button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.coll-table tr.is-selected {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}

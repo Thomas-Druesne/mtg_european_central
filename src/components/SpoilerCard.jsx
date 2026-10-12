@@ -3,7 +3,7 @@ import { useOwned } from '../data/collection'
 import { useLanguage } from '../i18n/LanguageContext'
 import './SpoilerCard.css'
 
-export default function SpoilerCard({ card, showSet = false, onOpen }) {
+export default function SpoilerCard({ card, showSet = false, selected, onOpen }) {
   const { t, locale } = useLanguage()
   const owned = useOwned()
   const date = card.previewedAt
@@ -11,10 +11,11 @@ export default function SpoilerCard({ card, showSet = false, onOpen }) {
     : ''
 
   return (
-    <button type="button" className="spoiler-card" onClick={onOpen}>
+    <button type="button" className={`spoiler-card${selected ? ' is-selected' : ''}`} onClick={onOpen} aria-pressed={selected}>
       <span className="spoiler-card__image">
         <img src={card.image} alt={card.name} loading="lazy" />
-        {owned[card.id] && (
+        {selected !== undefined && <span className={`spoiler-card__pick${selected ? ' is-on' : ''}`}>{selected && <Check size={14} strokeWidth={3} />}</span>}
+        {selected === undefined && owned[card.id] && (
           <span className="spoiler-card__owned" title={t.cardModal.owned}>
             <Check size={14} strokeWidth={3} />
           </span>

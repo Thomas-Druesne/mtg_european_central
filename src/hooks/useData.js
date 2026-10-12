@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 
-const REFRESH_MS = 60 * 60 * 1000
+// Les données sont mises à jour côté serveur toutes les heures : on revérifie souvent (fichiers statiques légers)
+// et au retour sur l'onglet, pour que la page d'accueil affiche la mise à jour sans rechargement.
+const REFRESH_MS = 5 * 60 * 1000
 
 export default function useData(path, empty) {
   const [state, setState] = useState({ data: empty, loading: true, error: null })
@@ -18,7 +20,12 @@ export default function useData(path, empty) {
 
     load()
     const id = setInterval(load, REFRESH_MS)
-    return () => clearInterval(id)
+    const onVisible = () => document.visibilityState === 'visible' && load()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [path])
 
   return state

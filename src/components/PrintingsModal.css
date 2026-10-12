@@ -1,0 +1,202 @@
+/* Fenêtre « Changer la version » : bandeau d'éditions à défilement horizontal */
+.printings-box {
+  width: min(1000px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.printings-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px 0;
+}
+
+.printings-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 260px;
+  max-width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.printings-filter:focus-within {
+  border-color: var(--accent);
+}
+
+.printings-filter input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.printings-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.printings-arrows button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.printings-arrows button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.printings-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin: 0;
+  padding: 18px 22px 24px;
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+/* Pendant un glissement : pas d'aimantation, et les images ne se « détachent » pas */
+.printings-strip.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.printings-strip img {
+  -webkit-user-drag: none;
+}
+
+.printing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 220px;
+}
+
+.printing__art {
+  position: relative;
+  display: block;
+  padding: 0;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 4.75% / 3.5%;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.printing__art:hover,
+.printing__art:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.printing__art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 488 / 680;
+  border-radius: 4.75% / 3.5%;
+  background: var(--bg-card);
+}
+
+.printing__check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4.75% / 3.5%;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6));
+}
+
+.printing__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.printing__info strong {
+  min-height: 2.6em;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.printing__year {
+  align-self: flex-start;
+  padding: 1px 9px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.printing__price {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.printing__price em {
+  font-style: normal;
+  background: linear-gradient(90deg, #f5d76e, #b8e0ff, #e5a9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.printing__select {
+  margin-top: auto;
+  padding: 8px 12px;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.printing__select:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.printing__select:disabled {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .printing {
+    flex-basis: 180px;
+  }
+}
+
+.printing__art {
+  flex-shrink: 0;
+}

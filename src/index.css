@@ -1,7 +1,7 @@
-/* Modern Machine (Darrell Flood) : gratuite en usage perso, 20 $ pour un usage commercial */
+/* Vampire Wars (logo), de Darrell Flood : gratuite en usage perso, 20 $ pour un usage commercial */
 @font-face {
-  font-family: 'Modern Machine';
-  src: url('/fonts/ModernMachine.ttf') format('truetype');
+  font-family: 'Vampire Wars';
+  src: url('/fonts/VampireWars.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -16,6 +16,8 @@
   --accent-hover: #ff6440;
   --accent-dark: #3a1a1a;
   --on-accent: #ffffff;
+  /* Rouge « non légal » (cartes interdites dans le format du deck) */
+  --illegal: #ff5a5a;
   color-scheme: dark;
   --sidebar-w: 266px;
   --sidebar-rail-w: 64px;
@@ -23,8 +25,8 @@
   --menu-dur: 0.3s;
   --menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --topbar-h: 72px;
-  --font-title: 'Quicksand', system-ui, sans-serif;
-  --font-logo: 'Modern Machine', var(--font-title);
+  --font-title: 'TASA Explorer', 'Quicksand', system-ui, sans-serif;
+  --font-logo: 'Vampire Wars', 'TASA Explorer', system-ui, sans-serif;
   font-family: 'Montserrat', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -41,6 +43,7 @@
   --accent: #0013e9;
   --accent-hover: #000fb8;
   --accent-dark: #e3e6ff;
+  --illegal: #d3202a;
   color-scheme: light;
 }
 
@@ -65,6 +68,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-title);
+  font-weight: 800; /* TASA Explorer ExtraBold */
 }
 
 button {
@@ -78,4 +82,14 @@ button {
 ::view-transition-new(root) {
   animation-duration: 0.45s;
   animation-timing-function: ease;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -1,0 +1,111 @@
+/* Menu déroulant : la liste glisse et se fond à l'ouverture et à la fermeture */
+.dd {
+  position: relative;
+  display: inline-block;
+}
+
+.dd__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.dd__chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dd__button[aria-expanded='true'] .dd__chevron {
+  transform: rotate(180deg);
+}
+
+.dd__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.03);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  /* fermé : invisible, ne capte rien ; la visibilité bascule à la fin du fondu */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top left;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 0.2s;
+}
+
+.dd__list--end {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+
+.dd__list--up {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform: translateY(6px) scale(0.97);
+  transform-origin: bottom left;
+}
+
+.dd__list--up.dd__list--end {
+  transform-origin: bottom right;
+}
+
+.dd__list.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.dd__option {
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, padding-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dd__option.is-active {
+  padding-left: 16px;
+}
+
+.dd__option.is-active {
+  background: var(--bg-card);
+}
+
+.dd__option.is-selected {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd__list,
+  .dd__chevron {
+    transition: none;
+  }
+}

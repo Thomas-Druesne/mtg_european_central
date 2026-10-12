@@ -18,9 +18,10 @@ export default function Sidebar({ open, onToggle, onNavigate }) {
           </span>
           <span className="sidebar__logo-mark" aria-hidden="true">
             MTG
-            <span>EU</span>
+            <span>EC</span>
           </span>
         </Link>
+        <p className="sidebar__baseline">{t.footer.baseline}</p>
 
         <nav className="sidebar__nav">
           {navItems.map(({ key, icon: Icon, hasSub, to, wip }) => (

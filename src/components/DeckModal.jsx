@@ -10,7 +10,7 @@ import './DeckModal.css'
 const CLOSE_MS = 200
 
 /** Decklist d'un deck classé : cartes rangées par type avec leur nombre, puis la réserve. */
-export default function DeckModal({ deck, onClose }) {
+export default function DeckModal({ deck, onClose, children }) {
   const { t } = useLanguage()
   const dialog = useRef(null)
   const [state, setState] = useState({ deck: null, error: false })
@@ -50,6 +50,7 @@ export default function DeckModal({ deck, onClose }) {
               {list.side.length > 0 && ` — ${t.deck.sideboard} · ${t.deck.cards(countCards(list.side))}`}
             </p>
             <DeckList list={list} />
+            {children}
           </div>
         )}
       </div>

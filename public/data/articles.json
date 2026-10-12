@@ -1,6 +1,822 @@
 {
-  "updatedAt": "2026-10-09T07:35:57.972Z",
+  "updatedAt": "2026-10-12T08:35:00.938Z",
   "articles": [
+    {
+      "id": "https://www.mtggoldfish.com/articles/weekly-update-oct-11-marvel-darkhold-destiny-spoilers",
+      "title": {
+        "original": "Weekly Update (Oct 11): Marvel Darkhold Destiny Spoilers",
+        "fr": "Mise à jour hebdomadaire (11 octobre) : Spoilers de Marvel Darkhold Destiny",
+        "en": "Weekly Update (Oct 11): Marvel Darkhold Destiny Spoilers",
+        "it": "Aggiornamento settimanale (11 ottobre): spoiler di Marvel Darkhold Destiny",
+        "de": "Wöchentliches Update (11. Oktober): Spoiler zu Marvel Darkhold Destiny",
+        "es": "Actualización semanal (11 de octubre): Spoilers de Marvel Darkhold Destiny"
+      },
+      "link": "https://www.mtggoldfish.com/articles/weekly-update-oct-11-marvel-darkhold-destiny-spoilers",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "mtggoldfish",
+      "date": "2026-10-12T03:00:01.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11700/weekly-update-featured_featured.webp"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/2-hour-of-reality-fracture-draft-to-fall-asleep-to-backseat-drafting",
+      "title": {
+        "original": "2+ Hour of Reality Fracture Draft to Fall Asleep To | Backseat Drafting",
+        "fr": "Plus de 2 heures de projet de fracture de la réalité pour s'endormir | Rédaction de la banquette arrière",
+        "en": "2+ Hour of Reality Fracture Draft to Fall Asleep To | Backseat Drafting",
+        "it": "2+ ore di progetto di frattura della realtà per addormentarsi | Redazione del sedile posteriore",
+        "de": "2+ Stunden Reality Fracture Draft zum Einschlafen | Backseat Drafting",
+        "es": "Más de 2 horas de borrador de fractura de realidad para conciliar el sueño | Redacción del asiento trasero"
+      },
+      "link": "https://www.mtggoldfish.com/articles/2-hour-of-reality-fracture-draft-to-fall-asleep-to-backseat-drafting",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "SaffronOlive",
+      "date": "2026-10-11T15:00:02.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11698/FRA_Thumb_featured.webp"
+    },
+    {
+      "id": "https://draftsim.com/?p=245211",
+      "title": {
+        "original": "All 5 Final Fantasy Crystals in Magic Ranked",
+        "fr": "Les 5 cristaux Final Fantasy dans Magic classés",
+        "en": "All 5 Final Fantasy Crystals in Magic Ranked",
+        "it": "Tutti e 5 i cristalli di Final Fantasy nella classifica Magic",
+        "de": "Alle 5 Final Fantasy-Kristalle in der Magic-Rangliste",
+        "es": "Los 5 cristales de Final Fantasy en Magic clasificados"
+      },
+      "link": "https://draftsim.com/mtg-final-fantasy-crystals/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Timothy Zaccagnino",
+      "date": "2026-10-11T09:14:00.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2025/06/Draftsim-News-Thumbnail-1024x512.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=191971",
+      "title": {
+        "original": "All 30 Backgrounds in Magic Ranked",
+        "fr": "All 30 Backgrounds in Magic Ranked",
+        "en": "All 30 Backgrounds in Magic Ranked",
+        "it": "All 30 Backgrounds in Magic Ranked",
+        "de": "All 30 Backgrounds in Magic Ranked",
+        "es": "All 30 Backgrounds in Magic Ranked"
+      },
+      "link": "https://draftsim.com/best-backgrounds-mtg/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Kendra Snead",
+      "date": "2026-10-11T09:07:00.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2024/05/Cultist-of-the-Absolute-Illustration-by-Artur-Treffner-1024x529.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=48526",
+      "title": {
+        "original": "MTG Bond Lands: What Are They and Where Can You Find Them?",
+        "fr": "Terrains MTG Bond : que sont-ils et où pouvez-vous les trouver ?",
+        "en": "MTG Bond Lands: What Are They and Where Can You Find Them?",
+        "it": "MTG Bond Lands: cosa sono e dove trovarli?",
+        "de": "MTG Bond Lands: Was sind sie und wo kann man sie finden?",
+        "es": "MTG Bond Lands: ¿Qué son y dónde encontrarlos?"
+      },
+      "link": "https://draftsim.com/mtg-battlebond-lands/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Alex Barker",
+      "date": "2026-10-11T08:47:27.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2020/12/main-img-5-1024x570.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=61138",
+      "title": {
+        "original": "The 16 Most Expensive and Rare Cards in Magic",
+        "fr": "Les 16 cartes les plus chères et les plus rares de Magic",
+        "en": "The 16 Most Expensive and Rare Cards in Magic",
+        "it": "Le 16 carte più costose e rare di Magic",
+        "de": "Die 16 teuersten und seltensten Karten in der Magie",
+        "es": "Las 16 cartas más caras y raras de Magic"
+      },
+      "link": "https://draftsim.com/mtg-rare-cards/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "A.L. Walser",
+      "date": "2026-10-11T08:33:00.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2021/06/1996-World-Champion-Illustration-by-Christopher-Rush-1024x529.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=102436",
+      "title": {
+        "original": "All 8 Urza Lands in MTG, Plus How They Work",
+        "fr": "All 8 Urza Lands in MTG, Plus How They Work",
+        "en": "All 8 Urza Lands in MTG, Plus How They Work",
+        "it": "All 8 Urza Lands in MTG, Plus How They Work",
+        "de": "All 8 Urza Lands in MTG, Plus How They Work",
+        "es": "All 8 Urza Lands in MTG, Plus How They Work"
+      },
+      "link": "https://draftsim.com/mtg-urza-lands/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Jake Henderson",
+      "date": "2026-10-11T08:22:00.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2022/07/Urzas-Power-Plant-Illustration-by-Brian-Snoddy-1024x529.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=325634",
+      "title": {
+        "original": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027",
+        "fr": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027",
+        "en": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027",
+        "it": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027",
+        "de": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027",
+        "es": "Magic: The Gathering Announces Marvel: Darkhold Destiny for April 2027"
+      },
+      "link": "https://draftsim.com/mtg-darkhold-destiny-set-announcement/",
+      "source": "Draftsim",
+      "category": {
+        "original": "MTG News",
+        "fr": "Actualités MTG",
+        "en": "MTG News",
+        "it": "Notizie MTG",
+        "de": "MTG-Nachrichten",
+        "es": "Noticias MTG"
+      },
+      "author": "Timothy Zaccagnino",
+      "date": "2026-10-10T16:44:49.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2026/10/Illustration-by-Loles-Romero.png"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/single-scoop-winning-through-scrying-and-surveiling",
+      "title": {
+        "original": "Single Scoop: Winning through Scrying and Surveiling",
+        "fr": "Scoop unique : gagner grâce à la divination et à la surveillance",
+        "en": "Single Scoop: Winning through Scrying and Surveiling",
+        "it": "Scoop singolo: vincere tramite divinazione e sorveglianza",
+        "de": "Single Scoop: Gewinnen durch Wahrsagerei und Überwachung",
+        "es": "Única primicia: ganar mediante la adivinación y la vigilancia"
+      },
+      "link": "https://www.mtggoldfish.com/articles/single-scoop-winning-through-scrying-and-surveiling",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "TheAsianAvenger",
+      "date": "2026-10-10T15:00:00.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11690/scrying_and_surveiling_featured.webp"
+    },
+    {
+      "id": "https://draftsim.com/?p=131087",
+      "title": {
+        "original": "The 46 Best Tappers in Magic Ranked",
+        "fr": "Les 46 meilleurs Tappers de Magic classés",
+        "en": "The 46 Best Tappers in Magic Ranked",
+        "it": "I 46 migliori Tapper nella classifica di Magic",
+        "de": "Die 46 besten Tapper in der Magic-Rangliste",
+        "es": "Los 46 mejores tappers de magia clasificados"
+      },
+      "link": "https://draftsim.com/mtg-tapper/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "A.L. Walser",
+      "date": "2026-10-10T13:21:51.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2023/02/T.A.P.P.E.R.-Illustration-by-David-Sladek-1024x529.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=256724",
+      "title": {
+        "original": "The 49 Best Counter-Removing Cards in Magic Ranked",
+        "fr": "The 49 Best Counter-Removing Cards in Magic Ranked",
+        "en": "The 49 Best Counter-Removing Cards in Magic Ranked",
+        "it": "The 49 Best Counter-Removing Cards in Magic Ranked",
+        "de": "The 49 Best Counter-Removing Cards in Magic Ranked",
+        "es": "The 49 Best Counter-Removing Cards in Magic Ranked"
+      },
+      "link": "https://draftsim.com/mtg-remove-counters/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "David Royale",
+      "date": "2026-10-10T11:44:38.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2025/09/Suncleanser-Illustration-by-Mark-Zug-1024x512.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=190457",
+      "title": {
+        "original": "The 6 Cheapest Places to Get MTG Proxies",
+        "fr": "Les 6 endroits les moins chers pour obtenir des proxys MTG",
+        "en": "The 6 Cheapest Places to Get MTG Proxies",
+        "it": "I 6 posti più economici per ottenere proxy MTG",
+        "de": "Die 6 günstigsten Orte, um MTG-Proxys zu erhalten",
+        "es": "Los 6 lugares más baratos para obtener proxies MTG"
+      },
+      "link": "https://draftsim.com/cheap-mtg-proxies/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Jeff Dunn",
+      "date": "2026-10-10T11:27:50.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2024/05/Screenshot-from-MPC-1024x529.png"
+    },
+    {
+      "id": "https://draftsim.com/?p=204776",
+      "title": {
+        "original": "The 48 Best Bant Cards in Magic Ranked",
+        "fr": "Les 48 meilleures cartes Bant de Magic classées",
+        "en": "The 48 Best Bant Cards in Magic Ranked",
+        "it": "Le 48 migliori carte Bant nella classifica Magic",
+        "de": "Die 48 besten Bant-Karten in der Magic-Rangliste",
+        "es": "Las 48 mejores cartas Bant de Magic clasificadas"
+      },
+      "link": "https://draftsim.com/mtg-bant-cards/",
+      "source": "Draftsim",
+      "category": {
+        "original": "Collecting",
+        "fr": "Collecte",
+        "en": "Collecting",
+        "it": "Collezionare",
+        "de": "Sammeln",
+        "es": "Coleccionando"
+      },
+      "author": "Timothy Zaccagnino",
+      "date": "2026-10-10T08:52:00.000Z",
+      "image": "https://draftsim.com/wp-content/uploads/2024/08/Derevi-Empyrial-Tactician-Illustration-by-Nathaniel-Himawan-1024x529.png"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194767",
+      "title": {
+        "original": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026",
+        "fr": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026",
+        "en": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026",
+        "it": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026",
+        "de": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026",
+        "es": "Marvel: Darkhold Destiny Revealed at New York Comic-Con 2026"
+      },
+      "link": "https://edhrec.com/articles/marvel-darkhold-destiny-revealed-at-new-york-comic-con-2026/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Josh Nelson",
+      "date": "2026-10-10T00:49:29.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/Featured-Image-Darkhold-Destiny-NYCC26-150x150.jpg"
+    },
+    {
+      "id": "https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027",
+      "title": {
+        "original": "Magic: The Gathering® | Marvel: Darkhold Destiny Emerges April 2027",
+        "fr": "Magie : Le Rassemblement® | Marvel : Darkhold Destiny émerge en avril 2027",
+        "en": "Magic: The Gathering® | Marvel: Darkhold Destiny Emerges April 2027",
+        "it": "Magia: The Gathering® | Marvel: Darkhold Destiny uscirà nell'aprile 2027",
+        "de": "Magic: The Gathering® | Marvel: Darkhold Destiny erscheint im April 2027",
+        "es": "Magia: The Gathering® | Marvel: Darkhold Destiny emerge en abril de 2027"
+      },
+      "link": "https://magic.wizards.com/en/news/announcements/marvel-darkhold-destiny-emerges-april-2027",
+      "source": "Wizards of the Coast",
+      "category": {
+        "original": "Announcements",
+        "fr": "Annonces",
+        "en": "Announcements",
+        "it": "Annunci",
+        "de": "Ankündigungen",
+        "es": "Anuncios"
+      },
+      "author": "Wizards of the Coast",
+      "date": "2026-10-10T00:30:07.939Z",
+      "image": "https://images.ctfassets.net/s5n2t79q9icq/7hYwNoVwzmTW73ermmaBwU/a12a326b635adcac28faabf6f46222fa/MDD-8007_UYTGHGFVG_1920x1080_04.jpg"
+    },
+    {
+      "id": "https://magic.wizards.com/en/news/mtg-arena/announcements-august-17-2026",
+      "title": {
+        "original": "MTG Arena Announcements – August 17, 2026",
+        "fr": "Annonces de MTG Arena – 17 août 2026",
+        "en": "MTG Arena Announcements – August 17, 2026",
+        "it": "Annunci di MTG Arena – 17 agosto 2026",
+        "de": "MTG Arena-Ankündigungen – 17. August 2026",
+        "es": "Anuncios de MTG Arena – 17 de agosto de 2026"
+      },
+      "link": "https://magic.wizards.com/en/news/mtg-arena/announcements-august-17-2026",
+      "source": "Wizards of the Coast",
+      "category": {
+        "original": "MTG Arena",
+        "fr": "Arène MTG",
+        "en": "MTG Arena",
+        "it": "MTG Arena",
+        "de": "MTG-Arena",
+        "es": "Arena MTG"
+      },
+      "author": "Wizards of the Coast",
+      "date": "2026-10-09T22:06:00.264Z",
+      "image": "https://images.ctfassets.net/s5n2t79q9icq/1qqHUJ9cKYenQosEqhXIPD/968f0dfadd6c9b3841beb7a93058e210/en_articles_archive_magic-digital_mtg-arena-announcements-september-14-2022-meta-image.jpeg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194355",
+      "title": {
+        "original": "An Interview with the EDHREC Dev Team on Lift Scores",
+        "fr": "Une entrevue avec l'équipe de développement EDHREC sur les scores d'ascenseur",
+        "en": "An Interview with the EDHREC Dev Team on Lift Scores",
+        "it": "Un'intervista con il team di sviluppo EDHREC sui punteggi di sollevamento",
+        "de": "Ein Interview mit dem EDHREC-Entwicklerteam zu Lift Scores",
+        "es": "Una entrevista con el equipo de desarrollo de EDHREC sobre Lift Scores"
+      },
+      "link": "https://edhrec.com/articles/an-interview-with-the-edhrec-dev-team-on-lift-scores/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Morgan Sanchez",
+      "date": "2026-10-09T18:00:09.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/loreholder-150x150.png"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194383",
+      "title": {
+        "original": "Introducing Commander Spellbook's Salt Score",
+        "fr": "Introducing Commander Spellbook's Salt Score",
+        "en": "Introducing Commander Spellbook's Salt Score",
+        "it": "Introducing Commander Spellbook's Salt Score",
+        "de": "Introducing Commander Spellbook's Salt Score",
+        "es": "Introducing Commander Spellbook's Salt Score"
+      },
+      "link": "https://edhrec.com/articles/introducing-commander-spellbooks-salt-score/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Ethan Coover",
+      "date": "2026-10-09T16:30:50.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/saltCStsaltheader-150x150.png"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194471",
+      "title": {
+        "original": "A Letter to the Fans of Bulk | Reacting to Wizards' Change to Booster Packs in 2027",
+        "fr": "Une lettre aux fans du vrac | Réagir au changement apporté par Wizards aux boosters en 2027",
+        "en": "A Letter to the Fans of Bulk | Reacting to Wizards' Change to Booster Packs in 2027",
+        "it": "Una lettera ai fan del Bulk | Reazione al cambiamento di Wizards verso le buste nel 2027",
+        "de": "Ein Brief an die Fans von Bulk | Reaktion auf Wizards‘ Änderung der Booster-Packs im Jahr 2027",
+        "es": "Una carta a los fans del Bulk | Reaccionando al cambio de Wizards a los paquetes de refuerzo en 2027"
+      },
+      "link": "https://edhrec.com/articles/a-letter-to-the-fans-of-bulk-reacting-to-wizards-change-to-booster-packs-in-2027/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Tyler Bucks",
+      "date": "2026-10-09T16:00:07.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/Copy-of-EDHREC-DECK-TECH-150x150.png"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/commander-but-you-can-only-play-1-card-from-each-set-commander-clash-s20-e21",
+      "title": {
+        "original": "Commander, But You Can Only Play 1 Card From Each Set | Commander Clash S20 E21",
+        "fr": "Commander, mais vous ne pouvez jouer qu'une seule carte de chaque ensemble | Commandant Clash S20 E21",
+        "en": "Commander, But You Can Only Play 1 Card From Each Set | Commander Clash S20 E21",
+        "it": "Comandante, ma puoi giocare solo 1 carta per ogni set | Comandante Clash S20 E21",
+        "de": "Commander, aber Sie können nur 1 Karte aus jedem Set spielen | Commander Clash S20 E21",
+        "es": "Commander, pero solo puedes jugar 1 carta de cada conjunto | Choque de comandante T20 E21"
+      },
+      "link": "https://www.mtggoldfish.com/articles/commander-but-you-can-only-play-1-card-from-each-set-commander-clash-s20-e21",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "Tomer Abramovici",
+      "date": "2026-10-09T15:00:10.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11691/1_Card_per_Set_featured.webp"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/much-abrew-mono-green-emrakul-reality-fracture-standard",
+      "title": {
+        "original": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)",
+        "fr": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)",
+        "en": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)",
+        "it": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)",
+        "de": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)",
+        "es": "Much Abrew: Mono-Green Emrakul (Reality Fracture Standard)"
+      },
+      "link": "https://www.mtggoldfish.com/articles/much-abrew-mono-green-emrakul-reality-fracture-standard",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "SaffronOlive",
+      "date": "2026-10-09T15:00:02.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11682/emrakul__1__featured.webp"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/the-power-of-pauper-is-pauper-on-fire-yet",
+      "title": {
+        "original": "The Power of Pauper: Is Pauper on Fire Yet?",
+        "fr": "The Power of Pauper: Is Pauper on Fire Yet?",
+        "en": "The Power of Pauper: Is Pauper on Fire Yet?",
+        "it": "The Power of Pauper: Is Pauper on Fire Yet?",
+        "de": "The Power of Pauper: Is Pauper on Fire Yet?",
+        "es": "The Power of Pauper: Is Pauper on Fire Yet?"
+      },
+      "link": "https://www.mtggoldfish.com/articles/the-power-of-pauper-is-pauper-on-fire-yet",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "Joe Dyer",
+      "date": "2026-10-09T15:00:01.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11687/is_pauper_on_fire_yet_featured.webp"
+    },
+    {
+      "id": "https://blog.cardkingdom.com/?p=46531",
+      "title": {
+        "original": "Foundations Commander Tramplesaurus Rex Deck Budget Upgrade Guide",
+        "fr": "Guide de mise à niveau du budget du deck Foundations Commander Tramplesaurus Rex",
+        "en": "Foundations Commander Tramplesaurus Rex Deck Budget Upgrade Guide",
+        "it": "Guida all'aggiornamento del budget del mazzo Foundations Commander Tramplesaurus Rex",
+        "de": "Foundations Commander Tramplesaurus Rex Deck-Budget-Upgrade-Leitfaden",
+        "es": "Guía de actualización del presupuesto de la baraja Foundations Commander Tramplesaurus Rex"
+      },
+      "link": "https://blog.cardkingdom.com/foundations-commander-tramplesaurus-rex-deck-budget-upgrade/",
+      "source": "Card Kingdom",
+      "category": {
+        "original": "Commander",
+        "fr": "Commandant",
+        "en": "Commander",
+        "it": "Comandante",
+        "de": "Kommandant",
+        "es": "Comandante"
+      },
+      "author": "Kristen Gregory",
+      "date": "2026-10-09T15:00:00.000Z",
+      "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/10/Tramplesaurus_Header-1200x675-1-100x56.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=193765",
+      "title": {
+        "original": "Plunder the Graves | Precon Remastered",
+        "fr": "Pillez les tombes | Précon remasterisé",
+        "en": "Plunder the Graves | Precon Remastered",
+        "it": "Plunder the Graves | Precon Remastered",
+        "de": "Plunder the Graves | Precon Remastered",
+        "es": "Plunder the Graves | Precon Remastered"
+      },
+      "link": "https://edhrec.com/articles/plunder-the-graves-precon-remastered/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Owain Roberts",
+      "date": "2026-10-09T10:30:57.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/09/tdc-297-meren-of-clan-nel-toth-150x150.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=193936",
+      "title": {
+        "original": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?",
+        "fr": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?",
+        "en": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?",
+        "it": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?",
+        "de": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?",
+        "es": "Fire and Ice: Which Cards Are Hot and Cold for Tergrid, God of Fright?"
+      },
+      "link": "https://edhrec.com/articles/fire-and-ice-which-cards-are-hot-and-cold-for-tergrid-god-of-fright/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Julia Maddalena",
+      "date": "2026-10-09T10:30:43.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2025/07/khm-112-tergrid-god-of-fright-150x150.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194013",
+      "title": {
+        "original": "Top 10 Worst Salty Cards",
+        "fr": "Top 10 des pires cartes salées",
+        "en": "Top 10 Worst Salty Cards",
+        "it": "Le 10 peggiori carte salate",
+        "de": "Top 10 der schlechtesten Salzkarten",
+        "es": "Las 10 peores cartas saladas"
+      },
+      "link": "https://edhrec.com/articles/top-10-worst-salty-cards/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "DougY",
+      "date": "2026-10-09T10:30:13.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/2487.hq_-150x150.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194410",
+      "title": {
+        "original": "What's the Saltiest Creature Type?",
+        "fr": "Quel est le type de créature le plus salé ?",
+        "en": "What's the Saltiest Creature Type?",
+        "it": "Qual è il tipo di creatura più salata?",
+        "de": "Was ist der salzigste Lebewesentyp?",
+        "es": "¿Cuál es el tipo de criatura más salada?"
+      },
+      "link": "https://edhrec.com/articles/whats-the-saltiest-creature-type/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Jeremy Rowe",
+      "date": "2026-10-09T10:30:11.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/typaltsaltheader-150x150.png"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/vintage-101-the-hunt-for-the-october-metagame",
+      "title": {
+        "original": "Vintage 101: The Hunt for the October Metagame",
+        "fr": "Vintage 101 : La chasse au Metagame d'octobre",
+        "en": "Vintage 101: The Hunt for the October Metagame",
+        "it": "Vintage 101: La caccia al metagioco di ottobre",
+        "de": "Vintage 101: Die Jagd nach dem Oktober-Metaspiel",
+        "es": "Vintage 101: La búsqueda del metajuego de octubre"
+      },
+      "link": "https://www.mtggoldfish.com/articles/vintage-101-the-hunt-for-the-october-metagame",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "Joe Dyer",
+      "date": "2026-10-08T15:00:03.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11686/the_hunt_for_the_october_metagame_featured.webp"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/single-scoop-did-stingerquill-make-jasper-flint-a-real-card",
+      "title": {
+        "original": "Single Scoop: Did Stingerquill Make Jasper Flint a Real Card?",
+        "fr": "Scoop unique : Stingerquill a-t-il fait de Jasper Flint une vraie carte ?",
+        "en": "Single Scoop: Did Stingerquill Make Jasper Flint a Real Card?",
+        "it": "Scoop singolo: Stingerquill ha reso Jasper Flint una vera carta?",
+        "de": "Single Scoop: Hat Stingerquill Jasper Flint zu einer echten Karte gemacht?",
+        "es": "Primicia única: ¿Stingerquill convirtió a Jasper Flint en una carta real?"
+      },
+      "link": "https://www.mtggoldfish.com/articles/single-scoop-did-stingerquill-make-jasper-flint-a-real-card",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "TheAsianAvenger",
+      "date": "2026-10-08T15:00:03.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11683/lizards_featured.webp"
+    },
+    {
+      "id": "https://blog.cardkingdom.com/?p=46466",
+      "title": {
+        "original": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide",
+        "fr": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide",
+        "en": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide",
+        "it": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide",
+        "de": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide",
+        "es": "Foundations Commander Wretched Ranks Deck Budget Upgrade Guide"
+      },
+      "link": "https://blog.cardkingdom.com/foundations-commander-wretched-ranks-commander-deck-upgrade-guide/",
+      "source": "Card Kingdom",
+      "category": {
+        "original": "Uncategorized",
+        "fr": "Uncategorized",
+        "en": "Uncategorized",
+        "it": "Uncategorized",
+        "de": "Uncategorized",
+        "es": "Uncategorized"
+      },
+      "author": "Tom Anderson",
+      "date": "2026-10-08T15:00:00.000Z",
+      "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/10/Wretched-Ranks_Header-1200x675-1-100x56.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194398",
+      "title": {
+        "original": "Raising the Nine Hells With Avacyn, Angel of Horror",
+        "fr": "Élever les neuf enfers avec Avacyn, l'ange de l'horreur",
+        "en": "Raising the Nine Hells With Avacyn, Angel of Horror",
+        "it": "Elevare i Nove Inferni con Avacyn, Angelo dell'Orrore",
+        "de": "Mit Avacyn, dem Engel des Grauens, die Neun Höllen erwecken",
+        "es": "Levantando los nueve infiernos con Avacyn, el ángel del terror"
+      },
+      "link": "https://edhrec.com/articles/raising-the-nine-hells-with-avacyn-angel-of-horror/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Josh Nelson",
+      "date": "2026-10-08T10:30:57.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/frc-7-avacyn-angel-of-horror-150x150.jpg"
+    },
+    {
+      "id": "https://edhrec.com/articles/?p=194052",
+      "title": {
+        "original": "Mass Land Denial Is Fun, Actually",
+        "fr": "Le refus massif des terres est amusant, en fait",
+        "en": "Mass Land Denial Is Fun, Actually",
+        "it": "La negazione della terra in massa è divertente, in realtà",
+        "de": "Massenhafte Landverweigerung macht eigentlich Spaß",
+        "es": "La negación masiva de tierras es realmente divertida"
+      },
+      "link": "https://edhrec.com/articles/mass-land-denial-is-fun-actually/",
+      "source": "EDHREC",
+      "category": {
+        "original": "Articles",
+        "fr": "Articles",
+        "en": "Articles",
+        "it": "Articoli",
+        "de": "Artikel",
+        "es": "Artículos"
+      },
+      "author": "Kara Blinebry",
+      "date": "2026-10-08T10:30:29.000Z",
+      "image": "https://cloudflare.edhrec.com/articles/wp-content/uploads/2026/10/winter-orb-crop-150x150.png"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/when-every-card-you-mill-is-actually-card-draw-against-the-odds",
+      "title": {
+        "original": "When Every Card You Mill Is Actually Card Draw | Against the Odds",
+        "fr": "Quand chaque carte que vous fraisez est en fait une carte tirée | Contre toute attente",
+        "en": "When Every Card You Mill Is Actually Card Draw | Against the Odds",
+        "it": "Quando ogni carta che macini è in realtà una pesca | Contro le probabilità",
+        "de": "Wenn jede Karte, die Sie mahlen, tatsächlich eine Karte ist, die gezogen wird | Gegen alle Chancen",
+        "es": "Cuando cada carta que mueles es en realidad un robo de cartas | Contra las probabilidades"
+      },
+      "link": "https://www.mtggoldfish.com/articles/when-every-card-you-mill-is-actually-card-draw-against-the-odds",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "SaffronOlive",
+      "date": "2026-10-07T15:00:03.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11681/cruel_tutelage_featured.webp"
+    },
+    {
+      "id": "https://www.mtggoldfish.com/articles/this-week-in-legacy-spooky-season-metagame-checkup",
+      "title": {
+        "original": "This Week in Legacy: Spooky Season Metagame Checkup",
+        "fr": "Cette semaine dans Legacy : Bilan du méta-jeu de la saison effrayante",
+        "en": "This Week in Legacy: Spooky Season Metagame Checkup",
+        "it": "Questa settimana in Legacy: Spooky Season Metagame Checkup",
+        "de": "Diese Woche in Legacy: Spooky Season Metagame Checkup",
+        "es": "Esta semana en Legacy: revisión del metajuego de la temporada espeluznante"
+      },
+      "link": "https://www.mtggoldfish.com/articles/this-week-in-legacy-spooky-season-metagame-checkup",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "Joe Dyer",
+      "date": "2026-10-07T15:00:02.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11685/spooky_season_metagame(2)_featured.webp"
+    },
     {
       "id": "https://draftsim.com/?p=139554",
       "title": {
@@ -50,54 +866,6 @@
       "image": "https://draftsim.com/wp-content/uploads/2023/08/Tidechannel-Pathway-Illustration-by-Grady-Frederick-1024x529.png"
     },
     {
-      "id": "https://articles.starcitygames.com/?p=201161",
-      "title": {
-        "original": "The Spike Feeders: Reality Fracture Last Chance Qualifier",
-        "fr": "The Spike Feeders : qualification de la dernière chance pour Reality Fracture",
-        "en": "The Spike Feeders: Reality Fracture Last Chance Qualifier",
-        "it": "Gli Spike Feeders: Qualificazione dell'Ultima Chance per la Frattura della Realtà",
-        "de": "The Spike Feeders: Reality Fracture Last Chance Qualifier",
-        "es": "The Spike Feeders: Clasificatorio de última oportunidad de fractura de realidad"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/the-spike-feeders-reality-fracture-last-chance-qualifier/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "The Spike Feeders",
-      "date": "2026-10-06T20:04:40.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/09/aa9c179f-image.png"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=201142",
-      "title": {
-        "original": "Tabletop Magic, D&D Teams Intend To Join Union",
-        "fr": "Tabletop Magic, D&D Teams Intend To Join Union",
-        "en": "Tabletop Magic, D&D Teams Intend To Join Union",
-        "it": "Tabletop Magic, D&D Teams Intend To Join Union",
-        "de": "Tabletop Magic, D&D Teams Intend To Join Union",
-        "es": "Tabletop Magic, D&D Teams Intend To Join Union"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/tabletop-magic-dd-teams-intend-to-join-union/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Nick Miller",
-      "date": "2026-10-06T17:57:26.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/10/dde5ecf8-demands.png"
-    },
-    {
       "id": "https://draftsim.com/?p=325308",
       "title": {
         "original": "Wizards Gameplay Engineer Makes Unexpected Announcement About Reality Fracture Limited",
@@ -124,50 +892,26 @@
     {
       "id": "https://blog.cardkingdom.com/?p=46423",
       "title": {
-        "original": "Calling All Angels Foundations Commander Deck Budget Upgrade",
-        "fr": "Calling All Angels Foundations Commander Deck Budget Upgrade",
-        "en": "Calling All Angels Foundations Commander Deck Budget Upgrade",
-        "it": "Calling All Angels Foundations Commander Deck Budget Upgrade",
-        "de": "Calling All Angels Foundations Commander Deck Budget Upgrade",
-        "es": "Calling All Angels Foundations Commander Deck Budget Upgrade"
+        "original": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide",
+        "fr": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide",
+        "en": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide",
+        "it": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide",
+        "de": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide",
+        "es": "Foundations Commander Calling All Angels Deck Budget Upgrade Guide"
       },
       "link": "https://blog.cardkingdom.com/calling-all-angels-foundations-commander-deck-budget-upgrade/",
       "source": "Card Kingdom",
       "category": {
         "original": "Commander",
-        "fr": "Commander",
+        "fr": "Commandant",
         "en": "Commander",
         "it": "Comandante",
-        "de": "Commander",
-        "es": "Commander"
+        "de": "Kommandant",
+        "es": "Comandante"
       },
       "author": "Kristen Gregory",
       "date": "2026-10-06T17:11:27.000Z",
       "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/10/Calling-All-Angels_Header-1200x675-1-100x56.jpg"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=201131",
-      "title": {
-        "original": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed",
-        "fr": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed",
-        "en": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed",
-        "it": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed",
-        "de": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed",
-        "es": "Magic Promos For Upcoming Regional Championships And Qualifiers Revealed"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/magic-promos-for-upcoming-regional-championships-and-qualifiers-revealed/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "John Hall",
-      "date": "2026-10-06T16:56:38.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/10/4ffc0aff-en_mljca1wevd-733x1024.webp"
     },
     {
       "id": "https://draftsim.com/?p=325300",
@@ -221,11 +965,11 @@
       "id": "https://www.mtggoldfish.com/articles/commander-clash-podcast-272-commander-deckbuilding-traps",
       "title": {
         "original": "Commander Clash Podcast 272: Commander Deckbuilding Traps",
-        "fr": "Commander Clash Podcast 272: Commander Deckbuilding Traps",
+        "fr": "Podcast Commander Clash 272 : Pièges de construction de deck Commander",
         "en": "Commander Clash Podcast 272: Commander Deckbuilding Traps",
-        "it": "Commander Clash Podcast 272: Commander Deckbuilding Traps",
-        "de": "Commander Clash Podcast 272: Commander Deckbuilding Traps",
-        "es": "Commander Clash Podcast 272: Commander Deckbuilding Traps"
+        "it": "Podcast di Commander Clash 272: Trappole per la costruzione del mazzo di Commander",
+        "de": "Commander Clash Podcast 272: Commander-Deckbuilding-Fallen",
+        "es": "Podcast de Commander Clash 272: Trampas para la construcción de mazos de Commander"
       },
       "link": "https://www.mtggoldfish.com/articles/commander-clash-podcast-272-commander-deckbuilding-traps",
       "source": "MTGGoldfish",
@@ -239,7 +983,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-10-06T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11689/Deckbuilding_Traps_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/single-scoop-tarmogoyf-s-home-could-be-aggro-and-not-midrange",
@@ -263,7 +1007,7 @@
       },
       "author": "TheAsianAvenger",
       "date": "2026-10-06T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11677/delirium_featured.webp"
     },
     {
       "id": "https://draftsim.com/?p=325144",
@@ -599,7 +1343,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-10-05T22:00:59.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11688/Podcast_Thumb_608_featured.webp"
     },
     {
       "id": "https://draftsim.com/?p=112451",
@@ -624,30 +1368,6 @@
       "author": "Jake Henderson",
       "date": "2026-10-05T19:49:40.000Z",
       "image": "https://draftsim.com/wp-content/uploads/2022/09/Acornelia-Fashionable-Filcher-Illustration-by-Bram-Sels.png"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=201084",
-      "title": {
-        "original": "Contents Of MagicCon: Atlanta 2026 Festival In A Box Revealed",
-        "fr": "Le contenu de MagicCon : le festival d'Atlanta 2026 dans une boîte révélé",
-        "en": "Contents Of MagicCon: Atlanta 2026 Festival In A Box Revealed",
-        "it": "Rivelati i contenuti di MagicCon: Atlanta 2026 Festival In A Box",
-        "de": "Inhalt der MagicCon: Atlanta 2026 Festival In A Box enthüllt",
-        "es": "Se revela el contenido de MagicCon: Atlanta 2026 Festival In A Box"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/contents-of-magiccon-atlanta-2026-festival-in-a-box-revealed/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "John Hall",
-      "date": "2026-10-05T18:08:35.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/10/bdb19f43-en_gatdfmtwuf-733x1024.webp"
     },
     {
       "id": "https://draftsim.com/?p=141230",
@@ -818,30 +1538,6 @@
       "image": "https://draftsim.com/wp-content/uploads/2026/10/AjaniUnrelenting-IllustrationbyTylerJacobson-1-1200x675.jpg"
     },
     {
-      "id": "https://articles.starcitygames.com/?p=201067",
-      "title": {
-        "original": "MTG Booster Pack Updates Coming In 2027 Will Include God Packs",
-        "fr": "Les mises à jour du MTG Booster Pack à venir en 2027 incluront des packs divins",
-        "en": "MTG Booster Pack Updates Coming In 2027 Will Include God Packs",
-        "it": "Gli aggiornamenti del Booster Pack di MTG in arrivo nel 2027 includeranno i God Pack",
-        "de": "Die im Jahr 2027 kommenden MTG-Boosterpaket-Updates werden Gottpakete enthalten",
-        "es": "Las actualizaciones de MTG Booster Pack que llegarán en 2027 incluirán paquetes de Dios"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/mtg-booster-pack-updates-coming-in-2027-will-include-god-packs/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Nick Miller",
-      "date": "2026-10-05T16:05:22.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/10/8e3719fe-god-booster-packs.png"
-    },
-    {
       "id": "https://magic.wizards.com/en/news/announcements/secret-lair-heads-south-with-festival-in-a-box-atlanta-2026-and-mystery-booster-commander-edition",
       "title": {
         "original": "Secret Lair Heads South with Festival in a Box: Atlanta 2026 and Mystery Booster Commander Edition",
@@ -1007,51 +1703,27 @@
       },
       "author": "SaffronOlive",
       "date": "2026-10-05T15:00:03.000Z",
-      "image": null
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200505",
-      "title": {
-        "original": "SCG CON Los Angeles To Host MTG Regional Championship",
-        "fr": "SCG CON Los Angeles accueillera le championnat régional MTG",
-        "en": "SCG CON Los Angeles To Host MTG Regional Championship",
-        "it": "SCG CON Los Angeles ospiterà il campionato regionale MTG",
-        "de": "SCG CON Los Angeles ist Gastgeber der MTG-Regionalmeisterschaft",
-        "es": "SCG CON Los Ángeles será sede del Campeonato Regional MTG"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/scg-con-los-angeles-to-host-mtg-regional-championship/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Nick Miller",
-      "date": "2026-10-05T15:00:00.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/09/ebfe3332-social-square-1080x1080-scgcon-la-2026-commentators-1024x1024.png"
+      "image": "https://images1.mtggoldfish.com/featured_images/11667/E37_-_Faeries_Vs_Blue_Devotion_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46367",
       "title": {
-        "original": "Foundations Commander Reign of Dragons Deck Upgrade",
-        "fr": "Mise à niveau du deck Commander Reign of Dragons des Fondations",
-        "en": "Foundations Commander Reign of Dragons Deck Upgrade",
-        "it": "Aggiornamento del mazzo Foundations Commander Reign of Dragons",
-        "de": "Foundations Commander Reign of Dragons Deck-Upgrade",
-        "es": "Actualización de mazo Foundations Commander Reign of Dragons"
+        "original": "Foundations Commander Reign of Dragons Deck Budget Upgrade Guide",
+        "fr": "Guide de mise à niveau du budget du Deck Commander Reign of Dragons des Fondations",
+        "en": "Foundations Commander Reign of Dragons Deck Budget Upgrade Guide",
+        "it": "Guida all'aggiornamento del budget del mazzo Foundations Commander Reign of Dragons",
+        "de": "Foundations Commander Reign of Dragons Deck-Budget-Upgrade-Leitfaden",
+        "es": "Guía de actualización del presupuesto del mazo de Foundations Commander Reign of Dragons"
       },
       "link": "https://blog.cardkingdom.com/foundations-commander-reign-of-dragons-deck-upgrade/",
       "source": "Card Kingdom",
       "category": {
         "original": "Commander",
-        "fr": "Commander",
+        "fr": "Commandant",
         "en": "Commander",
         "it": "Comandante",
-        "de": "Commander",
-        "es": "Commander"
+        "de": "Kommandant",
+        "es": "Comandante"
       },
       "author": "Jacob Lackner",
       "date": "2026-10-05T15:00:00.000Z",
@@ -1175,7 +1847,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-10-05T03:00:01.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11684/weekly-update-featured_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/two-boomers-four-tarmogoyfs-one-dream",
@@ -1199,7 +1871,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-10-04T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11680/Boomer_Jund_featured.webp"
     },
     {
       "id": "https://mtgazone.com/?p=264778",
@@ -1223,7 +1895,7 @@
       },
       "author": "Aneurin",
       "date": "2026-10-03T18:43:54.000Z",
-      "image": null
+      "image": "https://mtgazone.com/wp-content/uploads/2026/10/phoenix169.jpeg"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/single-scoop-the-pioneer-uw-fliers-package-is-hilariously-disruptive",
@@ -1247,31 +1919,7 @@
       },
       "author": "TheAsianAvenger",
       "date": "2026-10-03T15:25:15.000Z",
-      "image": null
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=201012",
-      "title": {
-        "original": "Magic Announces Special Secret Lair Drop For New York Comic Con",
-        "fr": "Magic annonce une sortie spéciale de Secret Lair pour le New York Comic Con",
-        "en": "Magic Announces Special Secret Lair Drop For New York Comic Con",
-        "it": "Magic annuncia uno speciale lancio di Secret Lair per il Comic Con di New York",
-        "de": "Magic kündigt besonderen Secret Lair Drop für die New York Comic Con an",
-        "es": "Magic anuncia lanzamiento especial de Secret Lair para la Comic Con de Nueva York"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/magic-announces-special-secret-lair-drop-for-new-york-comic-con/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "John Hall",
-      "date": "2026-10-02T19:02:12.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/10/dca7debe-1000011163-733x1024.webp"
+      "image": "https://images1.mtggoldfish.com/featured_images/11653/Flyers_featured.webp"
     },
     {
       "id": "https://magic.wizards.com/en/news/mtg-arena/wizards-play-network-integration",
@@ -1319,31 +1967,7 @@
       },
       "author": "The MTG Hero",
       "date": "2026-10-02T17:27:56.000Z",
-      "image": null
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200993",
-      "title": {
-        "original": "Upcoming Magic Panels To Reveal Marvel Product, Nauctis Previews",
-        "fr": "Panneaux magiques à venir pour révéler le produit Marvel, aperçus Nauctis",
-        "en": "Upcoming Magic Panels To Reveal Marvel Product, Nauctis Previews",
-        "it": "Prossimi pannelli magici per rivelare il prodotto Marvel, anteprime di Nauctis",
-        "de": "Kommende Magic Panels enthüllen Marvel-Produkt, Nauctis Previews",
-        "es": "Próximos paneles mágicos para revelar el producto Marvel y avances de Nauctis"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/upcoming-magic-panels-to-reveal-marvel-product-nauctis-previews/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Nick Miller",
-      "date": "2026-10-02T16:12:28.000Z",
-      "image": "https://cdn11.bigcommerce.com/s-3b5vpig99v/images/stencil/original/image-manager/sponsored-article-graphic.png?t=1791232569"
+      "image": "https://mtgazone.com/wp-content/uploads/2026/09/170550.hq_-1.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/much-abrew-fighting-fools-in-reality-fracture-standard",
@@ -1367,7 +1991,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-10-02T15:00:04.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11669/fight_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/reality-fracture-legends-but-partners-commander-clash-s20-e20",
@@ -1391,7 +2015,7 @@
       },
       "author": "Tomer Abramovici",
       "date": "2026-10-02T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11676/Reality_Fracture_Partners_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/the-power-of-pauper-jace-in-pauper",
@@ -1415,7 +2039,7 @@
       },
       "author": "Joe Dyer",
       "date": "2026-10-02T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11673/jace_in_pauper_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46316",
@@ -1440,30 +2064,6 @@
       "author": "Kristen Gregory",
       "date": "2026-10-02T15:00:00.000Z",
       "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/10/Best-Removal-Board-Wipe-2026_Header-Twitter-Size-1200x675-px-100x56.jpg"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200961",
-      "title": {
-        "original": "The Spike Feeders: Commander Brews From The Echoverse",
-        "fr": "The Spike Feeders : Commander Brews From The Echoverse",
-        "en": "The Spike Feeders: Commander Brews From The Echoverse",
-        "it": "Gli Spike Feeders: Commander Brews From The Echoverse",
-        "de": "The Spike Feeders: Commander Brews From The Echoverse",
-        "es": "The Spike Feeders: Commander Brews del Echoverse"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/the-spike-feeders-commander-brews-from-the-echoverse/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "The Spike Feeders",
-      "date": "2026-10-01T20:06:56.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/09/aa9c179f-image.png"
     },
     {
       "id": "https://magic.wizards.com/en/news/announcements/an-update-on-the-zeta-set-sale",
@@ -1511,7 +2111,7 @@
       },
       "author": "TheAsianAvenger",
       "date": "2026-10-01T15:00:02.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11662/jace_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/vintage-101-reality-is-doomed",
@@ -1535,7 +2135,7 @@
       },
       "author": "Joe Dyer",
       "date": "2026-10-01T15:00:01.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11672/reality_if_doomed_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46186",
@@ -1599,39 +2199,15 @@
       "source": "Card Kingdom",
       "category": {
         "original": "Commander",
-        "fr": "Commander",
+        "fr": "Commandant",
         "en": "Commander",
         "it": "Comandante",
-        "de": "Commander",
-        "es": "Commander"
+        "de": "Kommandant",
+        "es": "Comandante"
       },
       "author": "Kristen Gregory",
       "date": "2026-09-30T23:21:26.000Z",
       "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/09/5-Coolest-FRA_Header-Twitter-Size-1200x675-px-100x56.jpg"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200742",
-      "title": {
-        "original": "Commander VS #509: Reality Fracture Legends",
-        "fr": "Commander VS #509 : Légendes de la fracture de la réalité",
-        "en": "Commander VS #509: Reality Fracture Legends",
-        "it": "Comandante VS #509: Leggende sulla frattura della realtà",
-        "de": "Commander VS #509: Reality Fracture Legends",
-        "es": "Commander VS #509: Leyendas de fracturas de realidad"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/commander-vs-509-reality-fracture-legends/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Commander VS",
-      "date": "2026-09-30T18:07:38.000Z",
-      "image": "https://cdn11.bigcommerce.com/s-3b5vpig99v/images/stencil/original/image-manager/sponsored-article-graphic.png?t=1791232569"
     },
     {
       "id": "https://magic.wizards.com/en/news/mtg-arena/ranked-season",
@@ -1656,30 +2232,6 @@
       "author": "Wizards of the Coast",
       "date": "2026-09-30T17:00:11.522Z",
       "image": "https://images.ctfassets.net/s5n2t79q9icq/1zpLSUs3lRATxpi7PKtzS0/c852c5e91c353f620ae564ffe6882118/1920x1080-Ranked-Play-Logo-Blue.jpg"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200869",
-      "title": {
-        "original": "Labyrinth, KPop Demon Hunters Headline Magic’s Secret Lair: Corn Maze Superdrop",
-        "fr": "Labyrinthe, KPop Demon Hunters en tête d'affiche de Magic's Secret Lair: Corn Maze Superdrop",
-        "en": "Labyrinth, KPop Demon Hunters Headline Magic’s Secret Lair: Corn Maze Superdrop",
-        "it": "Labyrinth, KPop Demon Hunters è il titolo di Magic's Secret Lair: Corn Maze Superdrop",
-        "de": "Labyrinth, KPop Demon Hunters Schlagzeile Magic’s Secret Lair: Corn Maze Superdrop",
-        "es": "Labyrinth y KPop Demon Hunters encabezan la guarida secreta de Magic: Corn Maze Superdrop"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/labyrinth-kpop-demon-hunters-headline-magics-secret-lair-corn-maze-superdrop/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "John Hall",
-      "date": "2026-09-30T16:49:40.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/09/af1c0aab-en_3atincnpyp-733x1024.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46177",
@@ -1727,7 +2279,7 @@
       },
       "author": "Tomer Abramovici",
       "date": "2026-09-30T15:00:12.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11678/5_reality_fracture_decks_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/against-the-odds-40-jaces-reality-fracture-standard",
@@ -1751,7 +2303,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-09-30T15:00:01.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11668/40_jaces_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/i-opened-2-900-of-reality-fracture-collector-boosters",
@@ -1775,31 +2327,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-09-30T15:00:01.000Z",
-      "image": null
-    },
-    {
-      "id": "https://www.mtggoldfish.com/articles/this-week-in-legacy-fractured",
-      "title": {
-        "original": "This Week in Legacy: Fractured",
-        "fr": "Cette semaine dans Legacy : Fractured",
-        "en": "This Week in Legacy: Fractured",
-        "it": "Questa settimana in Legacy: Fractured",
-        "de": "Diese Woche in Legacy: Fractured",
-        "es": "Esta semana en Legacy: Fracturado"
-      },
-      "link": "https://www.mtggoldfish.com/articles/this-week-in-legacy-fractured",
-      "source": "MTGGoldfish",
-      "category": {
-        "original": "News",
-        "fr": "Nouvelles",
-        "en": "News",
-        "it": "Notizia",
-        "de": "Nachricht",
-        "es": "Noticias"
-      },
-      "author": "Joe Dyer",
-      "date": "2026-09-30T15:00:00.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11666/RF_Box_Opening_Thumb_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46121",
@@ -1826,6 +2354,30 @@
       "image": "https://blog.cardkingdom.com/wp-content/uploads/2026/09/Tarmogoyfs-Return_Header-Twitter-Size-1200x675-px-100x56.jpg"
     },
     {
+      "id": "https://www.mtggoldfish.com/articles/this-week-in-legacy-fractured",
+      "title": {
+        "original": "This Week in Legacy: Fractured",
+        "fr": "Cette semaine dans Legacy : Fractured",
+        "en": "This Week in Legacy: Fractured",
+        "it": "Questa settimana in Legacy: Fractured",
+        "de": "Diese Woche in Legacy: Fractured",
+        "es": "Esta semana en Legacy: Fracturado"
+      },
+      "link": "https://www.mtggoldfish.com/articles/this-week-in-legacy-fractured",
+      "source": "MTGGoldfish",
+      "category": {
+        "original": "News",
+        "fr": "Nouvelles",
+        "en": "News",
+        "it": "Notizia",
+        "de": "Nachricht",
+        "es": "Noticias"
+      },
+      "author": "Joe Dyer",
+      "date": "2026-09-30T15:00:00.000Z",
+      "image": "https://images1.mtggoldfish.com/featured_images/11671/fractured_featured.webp"
+    },
+    {
       "id": "https://magic.wizards.com/en/news/mtg-arena/qualifier-play-ins-and-qualifier-weekend-information",
       "title": {
         "original": "Qualifier Play-Ins and Qualifier Weekend Information",
@@ -1848,30 +2400,6 @@
       "author": "Wizards of the Coast",
       "date": "2026-09-29T21:43:16.259Z",
       "image": "https://images.ctfassets.net/s5n2t79q9icq/7hbWejWTdYRBfPfJkE3Pvg/ec20d8f64c96db93408ee225d386e733/MTGA2019_News_icon.jpg"
-    },
-    {
-      "id": "https://articles.starcitygames.com/?p=200748",
-      "title": {
-        "original": "Magic: The Gathering Secret Lair Corn Maze Superdrop Coming In October",
-        "fr": "Magic : The Gathering Secret Lair Corn Maze Superdrop disponible en octobre",
-        "en": "Magic: The Gathering Secret Lair Corn Maze Superdrop Coming In October",
-        "it": "Magic: The Gathering Secret Lair Corn Maze Superdrop in arrivo a ottobre",
-        "de": "Magic: The Gathering Secret Lair Corn Maze Superdrop erscheint im Oktober",
-        "es": "Magic: The Gathering Secret Lair Corn Maze Superdrop llegará en octubre"
-      },
-      "link": "https://articles.starcitygames.com/magic-the-gathering/magic-the-gathering-secret-lair-corn-maze-superdrop-coming-in-october/",
-      "source": "Star City Games",
-      "category": {
-        "original": "Magic The Gathering",
-        "fr": "Magie le rassemblement",
-        "en": "Magic The Gathering",
-        "it": "Magico raduno",
-        "de": "Magic The Gathering",
-        "es": "Magia El Encuentro"
-      },
-      "author": "Nick Miller",
-      "date": "2026-09-29T20:46:03.000Z",
-      "image": "https://scg-static.starcitygames.com/articles/2026/09/042f609a-corn-maze-1024x572.jpg"
     },
     {
       "id": "https://magic.wizards.com/en/news/announcements/foundations-commander-decklists",
@@ -1919,7 +2447,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-09-29T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11675/Reality_Fracture_Podcast_Thumb_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/single-scoop-dimir-darklight-chicken",
@@ -1943,7 +2471,7 @@
       },
       "author": "TheAsianAvenger",
       "date": "2026-09-29T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11663/darklight_phoenix_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=46043",
@@ -1959,11 +2487,11 @@
       "source": "Card Kingdom",
       "category": {
         "original": "Commander",
-        "fr": "Commander",
+        "fr": "Commandant",
         "en": "Commander",
         "it": "Comandante",
-        "de": "Commander",
-        "es": "Commander"
+        "de": "Kommandant",
+        "es": "Comandante"
       },
       "author": "Kristen Gregory",
       "date": "2026-09-29T15:00:00.000Z",
@@ -1991,7 +2519,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-09-28T20:11:09.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11674/Podcast_Thumb_607_featured.webp"
     },
     {
       "id": "https://magic.wizards.com/en/news/announcements/reality-fracture-delays-in-select-regions",
@@ -2159,7 +2687,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-09-28T15:00:02.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11645/E36_-_Academy_Vs_Dragonstorm_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/weekly-update-sep-27-we-play-reality-fracture",
@@ -2183,7 +2711,7 @@
       },
       "author": "mtggoldfish",
       "date": "2026-09-28T03:00:01.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11670/weekly-update-featured_featured.webp"
     },
     {
       "id": "https://magic.wizards.com/en/news/announcements/secret-lair-commander-deck-odds-and-ends-decklist",
@@ -2231,7 +2759,7 @@
       },
       "author": "Brewer's Kitchen",
       "date": "2026-09-27T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11660/Thumb_1_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/quick-and-cheap-upgrades-for-the-foundations-commander-precons",
@@ -2255,7 +2783,7 @@
       },
       "author": "Tomer Abramovici",
       "date": "2026-09-27T15:00:01.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11659/thumb_foundation_upgrades_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/single-scoop-first-reality-fracture-deck-has-to-be-boomer-jund",
@@ -2279,7 +2807,7 @@
       },
       "author": "TheAsianAvenger",
       "date": "2026-09-26T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11661/tarmogoyf_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/the-power-of-pauper-zeta-legal-on-mtgo",
@@ -2303,7 +2831,7 @@
       },
       "author": "Joe Dyer",
       "date": "2026-09-26T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11657/zeta_legal_mtgo_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/25-casual-reality-fracture-decks-around-25",
@@ -2327,7 +2855,7 @@
       },
       "author": "SaffronOlive",
       "date": "2026-09-26T15:00:03.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11647/reality_fracture_featured.webp"
     },
     {
       "id": "https://www.mtggoldfish.com/articles/we-play-reality-fracture-commander-clash-s20-e19",
@@ -2351,7 +2879,7 @@
       },
       "author": "Tomer Abramovici",
       "date": "2026-09-25T15:00:04.000Z",
-      "image": null
+      "image": "https://images1.mtggoldfish.com/featured_images/11658/Reality_Fracture_featured.webp"
     },
     {
       "id": "https://blog.cardkingdom.com/?p=45854",
@@ -2591,7 +3119,7 @@
       },
       "author": "Aneurin",
       "date": "2026-09-19T15:30:39.000Z",
-      "image": null
+      "image": "https://mtgazone.com/wp-content/uploads/2026/09/tourach169.jpg"
     },
     {
       "id": "https://magic.wizards.com/en/news/announcements/where-to-find-reality-fracture-previews",
@@ -2831,7 +3359,7 @@
       },
       "author": "The MTG Hero",
       "date": "2026-09-16T21:05:30.000Z",
-      "image": null
+      "image": "https://mtgazone.com/wp-content/uploads/2025/11/Kaito-Bane-of-Nightmares-MTG-Featured-Image.jpg"
     },
     {
       "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-8-keep-your-lids-open",
@@ -2879,7 +3407,7 @@
       },
       "author": "Aneurin",
       "date": "2026-09-15T16:23:14.000Z",
-      "image": null
+      "image": "https://mtgazone.com/wp-content/uploads/2026/09/fightrigging169.jpg"
     },
     {
       "id": "https://magic.wizards.com/en/news/feature/enter-the-echoverse-with-reality-fracture-design",
@@ -3023,247 +3551,7 @@
       },
       "author": "The MTG Hero",
       "date": "2026-09-12T14:44:57.000Z",
-      "image": null
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-9-unafraid",
-      "title": {
-        "original": "Reality Fracture | Episode 9: Unafraid",
-        "fr": "Fracture de la réalité | Épisode 9 : Sans peur",
-        "en": "Reality Fracture | Episode 9: Unafraid",
-        "it": "Frattura della realtà | Episodio 9: Senza paura",
-        "de": "Realitätsbruch | Folge 9: Keine Angst",
-        "es": "Fractura de la realidad | Episodio 9: Sin miedo"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-9-unafraid",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:11:06.699Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/315y7tqXsww9v6YzqfykSo/34a722aa459d8641f1a4044172dbbea5/FRA_Episode_9_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-10-happy-birthday",
-      "title": {
-        "original": "Reality Fracture | Episode 10: Happy Birthday",
-        "fr": "Fracture de la réalité | Épisode 10 : Joyeux anniversaire",
-        "en": "Reality Fracture | Episode 10: Happy Birthday",
-        "it": "Frattura della realtà | Episodio 10: Buon compleanno",
-        "de": "Realitätsbruch | Folge 10: Alles Gute zum Geburtstag",
-        "es": "Fractura de la realidad | Episodio 10: Feliz cumpleaños"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-10-happy-birthday",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:10:44.558Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/4whxFVfYBHfUdLMrBiPzz6/3999e1f23140d27a5b67607369a51138/FRA_Episode_10_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-1-tam-alive",
-      "title": {
-        "original": "Reality Fracture | Episode 1: Tam, Alive",
-        "fr": "Fracture de la réalité | Épisode 1 : Tam, vivant",
-        "en": "Reality Fracture | Episode 1: Tam, Alive",
-        "it": "Frattura della realtà | Episodio 1: Tam, vivo",
-        "de": "Realitätsbruch | Folge 1: Tam, Alive",
-        "es": "Fractura de la realidad | Episodio 1: Tam, vivo"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-1-tam-alive",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.570Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/4FTdRxX8HD1p4WvyBhETc3/51a1f4406db45f685aef96c24016ce80/FRA_Episode_1_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-3-i-can-be-both",
-      "title": {
-        "original": "Reality Fracture | Episode 3: I Can Be Both",
-        "fr": "Fracture de la réalité | Épisode 3 : Je peux être les deux",
-        "en": "Reality Fracture | Episode 3: I Can Be Both",
-        "it": "Frattura della realtà | Episodio 3: Posso essere entrambi",
-        "de": "Realitätsbruch | Folge 3: Ich kann beides sein",
-        "es": "Fractura de la realidad | Episodio 3: Puedo ser ambos"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-3-i-can-be-both",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.520Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/3RMzMWuditiRAzuenMqDKL/c6f39c3c2a7bd0d621ad878da511e2d6/FRA_Episode_3_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-4-oh-sweetie",
-      "title": {
-        "original": "Reality Fracture | Episode 4: Oh, Sweetie",
-        "fr": "Fracture de la réalité | Épisode 4 : Oh, chérie",
-        "en": "Reality Fracture | Episode 4: Oh, Sweetie",
-        "it": "Frattura della realtà | Episodio 4: Oh, tesoro",
-        "de": "Realitätsbruch | Folge 4: Oh, Süße",
-        "es": "Fractura de la realidad | Episodio 4: Oh, cariño"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-4-oh-sweetie",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.494Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/6ugNDIxASnuOt1VjGynlH/57b75864ec5c9c4da6d430df3c299112/FRA_Episode_4_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-5-i-dont-need-to-convince-you",
-      "title": {
-        "original": "Reality Fracture | Episode 5: I Don’t Need to Convince You",
-        "fr": "Fracture de la réalité | Épisode 5 : Je n’ai pas besoin de vous convaincre",
-        "en": "Reality Fracture | Episode 5: I Don’t Need to Convince You",
-        "it": "Frattura della realtà | Episodio 5: Non ho bisogno di convincerti",
-        "de": "Realitätsbruch | Folge 5: Ich muss Sie nicht überzeugen",
-        "es": "Fractura de la realidad | Episodio 5: No necesito convencerte"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-5-i-dont-need-to-convince-you",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.471Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/1daFlNBQIz18FHzddLVBOy/f5cceb4b9bd55de6c34bfdcd4f940b70/FRA_Episode_5_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-6-the-man-who-kills-his-own-ambition",
-      "title": {
-        "original": "Reality Fracture | Episode 6: The Man Who Kills His Own Ambition",
-        "fr": "Fracture de la réalité | Épisode 6 : L'homme qui tue sa propre ambition",
-        "en": "Reality Fracture | Episode 6: The Man Who Kills His Own Ambition",
-        "it": "Frattura della realtà | Episodio 6: L'uomo che uccide la propria ambizione",
-        "de": "Realitätsbruch | Folge 6: Der Mann, der seinen eigenen Ehrgeiz tötet",
-        "es": "Fractura de la realidad | Episodio 6: El hombre que acaba con su propia ambición"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-6-the-man-who-kills-his-own-ambition",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.446Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/7jyZ13jhW5izrT8PzmvdN9/d3bf2bbf891ed05cb9093e90fadd237d/FRA_Episode_6_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-7-pick-up-the-pieces",
-      "title": {
-        "original": "Reality Fracture | Episode 7: Pick Up the Pieces",
-        "fr": "Fracture de la réalité | Épisode 7 : Ramasser les morceaux",
-        "en": "Reality Fracture | Episode 7: Pick Up the Pieces",
-        "it": "Frattura della realtà | Episodio 7: Raccogli i pezzi",
-        "de": "Realitätsbruch | Folge 7: Sammle die Teile ein",
-        "es": "Fractura de la realidad | Episodio 7: Recoge los pedazos"
-      },
-      "link": "https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-7-pick-up-the-pieces",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Magic Story",
-        "fr": "Histoire magique",
-        "en": "Magic Story",
-        "it": "Storia magica",
-        "de": "Magische Geschichte",
-        "es": "Historia mágica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-10T16:08:55.423Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/25Art8WhiJef6Wp7WpVI5K/10773cac06cc9620f042b24b6d353778/FRA_Memory_Trap_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/feature/where-to-play-reality-fracture",
-      "title": {
-        "original": "Where to Play Reality Fracture",
-        "fr": "Où jouer à Reality Fracture",
-        "en": "Where to Play Reality Fracture",
-        "it": "Dove giocare a Frattura della realtà",
-        "de": "Wo kann man Reality Fracture spielen?",
-        "es": "Dónde jugar Fractura de la realidad"
-      },
-      "link": "https://magic.wizards.com/en/news/feature/where-to-play-reality-fracture",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Feature",
-        "fr": "Fonctionnalité",
-        "en": "Feature",
-        "it": "Caratteristica",
-        "de": "Besonderheit",
-        "es": "Característica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-09T23:45:16.437Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/1qLX2afLyos39BJlzygg7A/a5ad8805971c20346e211c62df8759af/FRA_Karn__Argent_Defender_960x540.jpg"
-    },
-    {
-      "id": "https://magic.wizards.com/en/news/feature/collecting-reality-fracture",
-      "title": {
-        "original": "Collecting Reality Fracture",
-        "fr": "Collecter la fracture de la réalité",
-        "en": "Collecting Reality Fracture",
-        "it": "Collezionare la frattura della realtà",
-        "de": "Sammeln von Realitätsbrüchen",
-        "es": "Fractura de la realidad coleccionadora"
-      },
-      "link": "https://magic.wizards.com/en/news/feature/collecting-reality-fracture",
-      "source": "Wizards of the Coast",
-      "category": {
-        "original": "Feature",
-        "fr": "Fonctionnalité",
-        "en": "Feature",
-        "it": "Caratteristica",
-        "de": "Besonderheit",
-        "es": "Característica"
-      },
-      "author": "Wizards of the Coast",
-      "date": "2026-09-09T15:38:33.096Z",
-      "image": "https://images.ctfassets.net/s5n2t79q9icq/1dQnj1H9MICej73LzXygjn/e2736e3996e8515ac69400d5cf4900c5/FRA_The_Theorist__Jace_Beleren_960x540.jpg"
+      "image": "https://mtgazone.com/wp-content/uploads/2026/09/184621.hq_.webp"
     }
   ]
 }

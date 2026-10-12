@@ -1,0 +1,197 @@
+/* Grande carte « Autour de moi » de la page Tournois : texte à gauche, actions à droite, mentions en bas */
+.locator {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 28px;
+  margin: 0 0 32px;
+  padding: 26px 28px 20px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 14%, var(--bg-elev)), var(--bg-elev) 55%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.locator__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.locator__main h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.locator__main p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.locator__main .locator__status {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.locator__status.is-error {
+  color: var(--illegal);
+}
+
+.locator__status a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.locator__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 300px;
+}
+
+.locator__locate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: background 0.15s;
+}
+
+.locator__locate:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.locator__locate:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.locator__spin {
+  animation: locator-spin 0.9s linear infinite;
+}
+
+@keyframes locator-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.locator__or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.locator__or::before,
+.locator__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.locator__form {
+  display: flex;
+}
+
+.locator__form input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.locator__form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.locator__form button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0 6px 6px 0;
+  color: var(--text);
+}
+
+.locator__form button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.locator__form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.locator__legal {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.locator__legal a {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .locator {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .locator__actions {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .locator {
+    grid-template-columns: 1fr;
+    padding: 20px 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locator__spin {
+    animation: none;
+  }
+}

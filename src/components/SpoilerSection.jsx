@@ -12,7 +12,7 @@ export default function SpoilerSection() {
 
   return (
     <section className="home-section">
-      <SectionHeader title={t.latestSpoilers} updatedAt={updatedAt} to="/spoilers" />
+      <SectionHeader title={t.latestSpoilers} updatedAt={updatedAt} note={t.everyHour} to="/spoilers" />
 
       {loading && <p className="home-section__status">{t.loading}</p>}
       {!loading && (error || !latest.length) && <p className="home-section__status">{t.spoilersEmpty}</p>}

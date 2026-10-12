@@ -14,8 +14,10 @@ import FormatMetaPage from './pages/FormatMetaPage'
 import TopicPage from './pages/TopicPage'
 import SetListPage from './pages/SetListPage'
 import CollectionPage from './pages/CollectionPage'
+import WishlistPage from './pages/WishlistPage'
 import AccountPage from './pages/AccountPage'
 import DecksPage from './pages/DecksPage'
+import ExplorePage from './pages/ExplorePage'
 import DeckPage from './pages/DeckPage'
 import SetPage from './pages/SetPage'
 import { metagameFormats } from './data/metagame'
@@ -28,10 +30,13 @@ const pages = {
   '/metagame': <MetagamePage />,
   '/rules': <RulesPage />,
   '/collection': <CollectionPage />,
+  '/wishlist': <WishlistPage />,
   '/account': <AccountPage />,
-  '/decks': <DecksPage />,
+  '/decks': <ExplorePage />,
+  '/deckbuilding': <DecksPage />,
   '/edh': <TopicPage key="edh" topic="edh" />,
   '/draft-sealed': <TopicPage key="limited" topic="limited" />,
+  '/tournaments': <TopicPage key="tournaments" topic="tournaments" />,
 }
 
 // /metagame/<format>[/<archétype>] : même composant pour les deux vues (key = format), les filtres sont conservés.

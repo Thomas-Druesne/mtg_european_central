@@ -68,3 +68,27 @@
   color: #fff;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
 }
+
+/* Sélection multiple : case en haut à gauche, carte entourée quand elle est choisie */
+.spoiler-card__pick {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: rgb(0 0 0 / 0.55);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: var(--on-accent);
+}
+
+.spoiler-card__pick.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.spoiler-card.is-selected .spoiler-card__image {
+  box-shadow: 0 0 0 3px var(--accent), 0 10px 24px rgb(0 0 0 / 0.45);
+}

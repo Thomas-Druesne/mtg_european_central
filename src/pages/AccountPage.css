@@ -1,7 +1,20 @@
 .auth-page {
   display: grid;
-  place-items: start center;
-  padding: 48px 16px 64px;
+  justify-items: center;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.auth-page > .profile {
+  justify-self: stretch;
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    padding: 24px 16px 48px;
+  }
 }
 
 .auth-card {

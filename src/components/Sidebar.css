@@ -41,7 +41,7 @@
   color: var(--accent);
 }
 
-/* Logo replié : « MTG » sur « EU », centrés dans la barre ; taille réduite pour ne pas
+/* Logo replié : « MTG » sur « EC », centrés dans la barre ; taille réduite pour ne pas
    toucher le bouton de repli qui déborde de 12px à droite */
 .sidebar__logo-mark {
   position: absolute;
@@ -64,10 +64,7 @@
 }
 
 .sidebar__logo-mark span {
-  margin-top: 4px;
-  font-size: 0.8rem;
-  letter-spacing: 3px;
-  padding-left: 3px; /* compense l'espacement après la dernière lettre */
+  margin-top: 3px;
   color: var(--accent);
 }
 
@@ -200,5 +197,33 @@
     inset: 0;
     background: rgb(0 0 0 / 0.5);
     z-index: 25;
+  }
+}
+
+/* Baseline du site sous le logo : disparaît en fondu (et ne prend plus de place) quand le menu est replié */
+.sidebar__baseline {
+  max-height: 140px;
+  margin: 0;
+  padding: 0 16px 16px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  transition:
+    opacity var(--menu-dur) var(--menu-ease),
+    max-height var(--menu-dur) var(--menu-ease),
+    padding var(--menu-dur) var(--menu-ease);
+}
+
+.sidebar--closed .sidebar__baseline {
+  max-height: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__baseline {
+    transition: none;
   }
 }

@@ -1,0 +1,497 @@
+/* Page « Decks » : explorer, filtrer, aimer et commenter les decks */
+.xp-head h1 {
+  margin: 0 0 4px;
+}
+
+.xp-head p {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+}
+
+.xp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.xp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.xp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.xp-tabs button:hover {
+  color: var(--text);
+}
+
+.xp-tabs button.is-on {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-elev));
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.xp-tabs small {
+  padding: 0 7px;
+  background: var(--bg-card);
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.xp-tools {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 280px;
+}
+
+.xp-search {
+  flex: 1;
+  width: auto;
+  min-width: 220px;
+  max-width: 520px;
+}
+
+.xp-sort .dd__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.xp-sort .dd__button:hover {
+  border-color: var(--accent);
+}
+
+.xp-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 20px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.xp-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  color: var(--on-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.xp-cta {
+  display: inline-flex;
+  margin-bottom: 20px;
+}
+
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 26px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Vignette : illustration plein cadre sous un voile sombre, titre et format en haut, couleurs en bas à gauche */
+.xp-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  flex: 1;
+  min-height: 250px;
+  padding: 16px 16px 44px;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.78)),
+    var(--art, none) center 30% / cover,
+    var(--bg-card);
+  border: none;
+  border-radius: 0;
+  color: #fff;
+  text-align: left;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.xp-tile:hover,
+.xp-tile:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.4);
+  outline: none;
+}
+
+.xp-tile strong {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.7);
+}
+
+.xp-tile em {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.9rem;
+}
+
+.xp-tile__new {
+  padding: 1px 10px;
+  background: #7a1fa2;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.xp-tile__colors {
+  position: absolute;
+  bottom: 56px;
+  left: 14px;
+  display: flex;
+  gap: 4px;
+}
+
+.xp-tile__colors img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+
+/* Compteurs en bas à droite de la vignette : commentaires, j'aime (cliquable), vues */
+.xp-stats {
+  position: absolute;
+  bottom: 56px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.xp-stats > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+}
+
+.xp-stats button:hover {
+  color: #fff;
+}
+
+.xp-stats button.is-on {
+  color: #ff5a73;
+}
+
+.xp-creator {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.xp-creator span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.xp-creator img {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  background: var(--bg-card);
+  border-radius: 50%;
+}
+
+.xp-creator time {
+  color: rgb(255 255 255 / 0.8);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.xp-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.xp-like:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.xp-like.is-on {
+  color: #e8344e;
+}
+
+.xp-more {
+  display: block;
+  margin: 28px auto 0;
+}
+
+/* Filtres */
+.xp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.xp-dd,
+.xp-dd .dd__button {
+  width: 100%;
+}
+
+.xp-dd {
+  display: block;
+}
+
+.xp-dd .dd__button {
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.xp-dd .dd__button:hover {
+  border-color: var(--accent);
+}
+
+.xp-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-colors > button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--bg-card);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.xp-colors > button.is-on {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.xp-colors img {
+  width: 22px;
+  height: 22px;
+}
+
+.xp-dd--small {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* J'aime et commentaires sous la decklist */
+.xp-community {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.xp-community__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.xp-community__head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  font-size: 1.05rem;
+}
+
+.xp-community__head h3 span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.xp-community__edit {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.xp-community__form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.xp-community__form textarea {
+  flex: 1;
+  min-height: 56px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.xp-community__form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.xp-community__empty {
+  margin: 16px 0 0;
+  color: var(--text-muted);
+}
+
+.xp-community__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-community__list li {
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.xp-community__list header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.xp-community__list time {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.xp-community__list header button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.xp-community__list header button:hover {
+  color: var(--illegal);
+}
+
+.xp-community__list p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Barre de recherche : toute la largeur disponible, sur sa propre ligne si les onglets prennent trop de place */
+.xp-tools {
+  flex: 1 1 560px;
+}
+
+.xp-search {
+  min-width: 300px;
+  max-width: none;
+}

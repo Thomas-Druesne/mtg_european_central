@@ -1,0 +1,34 @@
+/* Repli / dépli animé : la hauteur passe de 0 à sa taille réelle, le contenu se fond */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.collapse__chevron {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[aria-expanded='true'] > .collapse__chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .collapse__chevron {
+    transition: none;
+  }
+}

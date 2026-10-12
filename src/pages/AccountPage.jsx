@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ProfileCard from '../components/ProfileCard'
 import { useLanguage } from '../i18n/LanguageContext'
 import './AccountPage.css'
 
@@ -32,6 +33,7 @@ export default function AccountPage() {
 
   return (
     <section className="auth-page">
+      <ProfileCard />
       <div className="auth-card">
         <div className="auth-tabs" role="tablist">
           {['signin', 'signup'].map((m) => (

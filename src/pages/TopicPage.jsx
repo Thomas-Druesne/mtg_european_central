@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { Link } from '../router/Router'
+import EventLocator from '../components/EventLocator'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
 import './MetagamePage.css'
@@ -21,6 +22,12 @@ const topics = {
     { key: 'seventeenLands', name: '17Lands', url: 'https://www.17lands.com/', logo: '/images/sites/17lands.png' },
     { key: 'cubeCobra', name: 'Cube Cobra', url: 'https://cubecobra.com/', logo: '/images/sites/cubecobra.png' },
   ],
+  tournaments: [
+    { key: 'melee', name: 'MTGMelee', url: 'https://melee.gg/', logo: '/images/sites/melee.png' },
+    { key: 'fanfinity', name: 'Fanfinity', url: 'https://www.fanfinity.gg/', logo: '/images/sites/fanfinity.jpg', bg: '#e5f4b3', fill: true },
+    // fill : image carrée qui remplit toute la zone (son fond est celui de la carte) ; bg : fond du logo (celui de GetPaird est sombre, il lui faut un fond clair)
+    { key: 'paird', name: 'GetPaird', url: 'https://getpaird.io/', logo: '/images/sites/paird.png', bg: '#fff' },
+  ],
 }
 
 export default function TopicPage({ topic }) {
@@ -38,13 +45,15 @@ export default function TopicPage({ topic }) {
         <p>{text.subtitle}</p>
       </header>
 
+      {topic === 'tournaments' && <EventLocator />}
+
       <div className="metagame-group">
         <h2 className="metagame-group__title">{t.topics.tools}</h2>
         <div className="metagame-grid metagame-grid--home">
           {topics[topic].map((s) => (
             <a key={s.key} href={s.url} target="_blank" rel="noreferrer" className="format-card">
-              <div className="format-card__art format-card__art--logo">
-                <img src={s.logo} alt={s.name} loading="lazy" />
+              <div className="format-card__art format-card__art--logo" style={s.bg ? { background: s.bg } : undefined}>
+                <img src={s.logo} alt={s.name} loading="lazy" style={s.fill ? { objectFit: 'cover', padding: 0 } : undefined} />
               </div>
               <div className="format-card__body">
                 <h3>{s.name}</h3>

@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { CalendarDays } from 'lucide-react'
+import { fallbackArt } from '../data/fallbackArt'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticleCard.css'
 
@@ -9,6 +11,9 @@ export default function ArticleCard({ article }) {
   const { author, date, image, link } = article
   const title = pick(article.title, lang)
   const category = pick(article.category, lang)
+  // Image absente ou qui ne charge pas : une illustration de carte choisie d'après l'article, pour qu'il y en ait toujours une.
+  const [broken, setBroken] = useState(false)
+  const src = image && !broken ? image : fallbackArt(article.id || link)
 
   const formatDate = (iso) =>
     iso ? new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
@@ -16,7 +21,7 @@ export default function ArticleCard({ article }) {
   return (
     <a href={link} target="_blank" rel="noopener noreferrer" className="article-card">
       <div className="article-card__image">
-        {image && <img src={image} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}
+        <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} />
       </div>
       <div className="article-card__body">
         <span className="article-card__tag">{category}</span>

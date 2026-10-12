@@ -12,7 +12,7 @@ export default function ArticleSection() {
 
   return (
     <section className="home-section">
-      <SectionHeader title={t.latestArticles} updatedAt={updatedAt} to="/articles" />
+      <SectionHeader title={t.latestArticles} updatedAt={updatedAt} note={t.everyHour} to="/articles" />
 
       {loading && <p className="home-section__status">{t.loading}</p>}
       {!loading && (error || !articles.length) && <p className="home-section__status">{t.empty}</p>}

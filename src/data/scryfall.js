@@ -18,7 +18,7 @@ export const loadSets = () => once('/data/sets.json').then((d) => d.sets)
 export const loadSetCards = (code) => once(`/data/sets/${code}.json`)
 
 // Cartes Scryfall complètes, 75 par appel. Entrées : noms ou identifiants ({ id } / { name }).
-// Clés de la Map : id, nom en minuscules et nom de la face avant (« fire » pour « Fire // Ice »).
+// Clés de la Map : id, « set/numéro », nom en minuscules et nom de la face avant (« fire » pour « Fire // Ice »).
 export async function lookupCards(items) {
   const ids = items.map((x) => (typeof x === 'string' ? { name: x } : x))
   const found = new Map()
@@ -31,6 +31,7 @@ export async function lookupCards(items) {
     if (!res.ok) continue
     for (const c of (await res.json()).data) {
       found.set(c.id, c)
+      found.set(`${c.set}/${c.collector_number}`, c)
       found.set(c.name.toLowerCase(), c)
       found.set(c.name.split(' // ')[0].toLowerCase(), c)
     }

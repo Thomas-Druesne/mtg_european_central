@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, Ban, ChevronDown, ClipboardPaste, FilePlus2, Folder, FolderPlus, Globe, Link2, Lock, Pencil, Search, SlidersHorizontal, Star, Trash2, Upload, X } from 'lucide-react'
 import { Link } from '../router/Router'
 import Dialog from '../components/Dialog'
-import { buildDeck, createFolder, deleteDeck, deleteFolder, saveDeck, toggleFavorite, useDecks, useFolders } from '../data/decks'
-import { FORMATS } from '../data/formats'
+import { createFolder, deleteDeck, deleteFolder, toggleFavorite, trySaveDeck, useDecks, useFolders } from '../data/decks'
+import { COMMANDER_FORMATS, FORMATS, SCRYFALL_FORMATS } from '../data/formats'
 import { matchesWords } from '../data/scryfall'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
@@ -16,7 +16,6 @@ const EMPTY_FILTER = { name: '', format: '', commander: '', companion: '', card:
 const EMPTY_FORM = { name: '', format: 'commander', commander: '', companion: '', bracket: '', text: '', folder: '', visibility: 'public' }
 const VISIBILITY = { public: Globe, unlisted: Link2, private: Lock }
 // Formats joués avec un commandant (et des brackets) : le bloc Commandant n'apparaît que pour eux.
-const COMMANDER_FORMATS = ['commander', 'duel', 'brawl']
 const LIST_MODES = { none: Ban, paste: ClipboardPaste, file: Upload }
 const SORTS = {
   updated: (a, b) => b.updated.localeCompare(a.updated),
@@ -51,7 +50,7 @@ function useCommanderSuggestions(query, format, legalOnly) {
     if (q.length < 2) return
     const ctrl = new AbortController()
     const timer = setTimeout(() => {
-      const legal = legalOnly && FORMATS.some(([k]) => k === format) ? ` legal:${format}` : ''
+      const legal = legalOnly && SCRYFALL_FORMATS.has(format) ? ` legal:${format}` : ''
       fetch(`https://api.scryfall.com/cards/search?order=edhrec&q=${encodeURIComponent(`is:commander${legal} name:"${q}"`)}`, { signal: ctrl.signal })
         .then((r) => (r.ok ? r.json() : { data: [] }))
         .then((r) => setNames(r.data.slice(0, 12).map((c) => c.name)))
@@ -63,7 +62,7 @@ function useCommanderSuggestions(query, format, legalOnly) {
 }
 
 // Fenêtre de création / modification d'un deck.
-function DeckForm({ initial, folders, saving, onSubmit, d }) {
+function DeckForm({ initial, folders, saving, onSubmit, d, refused }) {
   const [form, setFormState] = useState(initial)
   const [legalOnly, setLegalOnly] = useState(true)
   const [listMode, setListMode] = useState(initial.text ? 'paste' : 'none')
@@ -189,6 +188,12 @@ function DeckForm({ initial, folders, saving, onSubmit, d }) {
         </label>
       )}
 
+      {refused && (
+        <p className="decks-error" role="alert">
+          {refused}
+        </p>
+      )}
+
       <footer className="decks-form__foot">
         <button type="button" className="decks-ghost" onClick={(e) => closeDialog(e.currentTarget)}>
           {d.cancel}
@@ -237,8 +242,12 @@ export default function DecksPage() {
     const form = e.currentTarget
     setSaving(true)
     try {
-      const { deck, unknown: missing } = await buildDeck(values, editing.deck)
-      saveDeck(deck)
+      const { deck, unknown: missing, illegal, saved } = await trySaveDeck(values, editing.deck)
+      if (!saved) {
+        // Rien n'est enregistré : la fenêtre reste ouverte et liste les cartes à retirer.
+        setEditing((prev) => ({ ...prev, illegal, illegalFormat: values.format }))
+        return
+      }
       setUnknown(missing.length ? { name: deck.name, cards: missing } : null)
       closeDialog(form)
     } catch {
@@ -486,7 +495,7 @@ export default function DecksPage() {
 
       {editing && (
         <Dialog title={editing.deck ? d.editTitle : d.newDeck} onClose={() => setEditing(null)} closeLabel={t.cardModal.close}>
-          <DeckForm initial={editing.form} folders={folders} saving={saving} onSubmit={submit} d={d} />
+          <DeckForm initial={editing.form} folders={folders} saving={saving} onSubmit={submit} d={d} refused={editing.illegal?.length ? t.deckPage.refused(formatName(editing.illegalFormat) || d.casual, editing.illegal.join(', ')) : null} />
         </Dialog>
       )}
 

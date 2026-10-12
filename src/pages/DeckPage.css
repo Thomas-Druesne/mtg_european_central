@@ -1,8 +1,8 @@
 /* Bannière : illustration du deck à droite, fondue dans un dégradé de la couleur du site */
 .deck-banner {
   position: relative;
+  z-index: 16; /* au-dessus de la barre fixe : les menus ouverts la recouvrent */
   isolation: isolate;
-  overflow: hidden;
   color: #fff;
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, #0b0b12), color-mix(in srgb, var(--accent) 30%, #0b0b12));
 }
@@ -158,28 +158,31 @@
   color: #ffd25a;
 }
 
+/* Illustration : bouton à droite, liste ouverte vers le haut */
 .deck-banner__art-pick {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   margin-left: auto;
 }
 
-.deck-banner__art-pick select {
-  max-width: 240px;
-  padding: 6px 10px;
+.deck-banner__art-pick .dd__button {
+  max-width: 260px;
+  padding: 6px 12px;
   border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 6px;
   background: rgb(0 0 0 / 0.35);
-  color: #fff;
-  font: inherit;
   font-size: 0.85rem;
-  font-style: italic;
+  transition: border-color 0.15s, background 0.15s;
 }
 
-.deck-banner__art-pick option {
-  color: initial;
-  font-style: normal;
+.deck-banner__art-pick .dd__button em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-banner__art-pick .dd__button:hover,
+.deck-banner__art-pick .dd__button[aria-expanded='true'] {
+  border-color: #fff;
+  background: rgb(0 0 0 / 0.5);
 }
 
 /* Outils au-dessus de la decklist */
@@ -205,6 +208,19 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 22px;
+}
+
+.deck-toolbar__view {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.deck-toolbar__view .dd {
+  min-width: 210px;
 }
 
 .deck-toolbar__views {
@@ -263,4 +279,211 @@
   .deck-toolbar__add .decks-search {
     width: 100%;
   }
+}
+
+/* Barre fixe : reste collée sous le menu pendant tout le défilement de la page */
+.deck-bar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 15;
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 62%, #0b0b12);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+
+.deck-bar__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 11px 24px;
+  font-size: 0.92rem;
+}
+
+.deck-bar__count i {
+  margin: 0 8px;
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.deck-bar__format,
+.deck-bar__price,
+.deck-bar__types li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.deck-bar__illegal {
+  padding: 1px 9px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #d3202a;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.deck-bar__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-bar__types svg {
+  opacity: 0.75;
+}
+
+/* Format du deck : étiquette qui ouvre la liste de tous les formats */
+.deck-banner__format .dd__button {
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.deck-banner__format .dd__button:hover,
+.deck-banner__format .dd__button[aria-expanded='true'],
+.deck-banner__format.is-pending .dd__button {
+  border-color: #fff;
+}
+
+.deck-banner__format .dd__button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Messages de légalité sous la barre d'outils */
+.deck-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--illegal) 14%, var(--bg-elev));
+  border: 1px solid var(--illegal);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.deck-notice > svg {
+  flex-shrink: 0;
+  color: var(--illegal);
+}
+
+.deck-notice p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.deck-notice__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.deck-notice .decks-cta,
+.deck-notice .decks-ghost {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.deck-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 150;
+  max-width: min(520px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--bg-elev);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.deck-pick__hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.deck-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.deck-pick button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  text-align: left;
+}
+
+.deck-pick button:hover {
+  border-color: var(--accent);
+}
+
+.deck-pick small {
+  color: var(--text-muted);
+}
+
+.deck-toolbar__copy .dd__button {
+  gap: 8px;
+}
+
+/* Menus de la barre d'outils : pastilles à la couleur du site */
+.deck-toolbar__view .dd__button,
+.deck-toolbar__copy .dd__button {
+  height: 38px;
+  padding: 0 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.deck-toolbar__view .dd__button:hover,
+.deck-toolbar__copy .dd__button:hover,
+.deck-toolbar__view .dd__button[aria-expanded='true'],
+.deck-toolbar__copy .dd__button[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.deck-toolbar__view .dd__chevron,
+.deck-toolbar__copy .dd__chevron {
+  color: var(--text-muted);
 }

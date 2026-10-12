@@ -3,7 +3,7 @@ import { Link } from '../router/Router'
 import { useLanguage } from '../i18n/LanguageContext'
 import './SectionHeader.css'
 
-export default function SectionHeader({ title, updatedAt, to }) {
+export default function SectionHeader({ title, updatedAt, note, to }) {
   const { t, locale } = useLanguage()
 
   const formatTime = (iso) =>
@@ -16,6 +16,7 @@ export default function SectionHeader({ title, updatedAt, to }) {
         {updatedAt && (
           <p className="section-header__updated">
             <RefreshCw size={12} /> {t.updatedAt} {formatTime(updatedAt)}
+            {note && ` · ${note}`}
           </p>
         )}
       </div>

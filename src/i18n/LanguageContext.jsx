@@ -1,6 +1,13 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { languages, translations } from './translations'
+import { languages, translations as core } from './translations'
+import extra from './extra'
 
+// Complète récursivement `target` avec les clés qui lui manquent dans `fallback`.
+const fill = (target, fallback) =>
+  Object.fromEntries(
+    Object.entries(fallback).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? fill(target?.[k] || {}, v) : target?.[k] ?? v]),
+  )
+const translations = { ...core, ...Object.fromEntries(Object.entries(extra).map(([code, texts]) => [code, fill(texts, core.en)])) }
 const STORAGE_KEY = 'mtg-lang'
 const LanguageContext = createContext(null)
 

@@ -1,4 +1,5 @@
-import { countCards, parseDecklist } from './decklist'
+import { countCards, parseDecklist, serializeDecklist } from './decklist'
+import { COMMANDER_FORMATS, isLegalIn } from './formats'
 import { createStore } from './localStore'
 import { findCard, lookupCards } from './scryfall'
 
@@ -18,6 +19,18 @@ export async function buildDeck(form, previous) {
   const extra = [form.commander, form.companion].map((n) => n.trim()).filter(Boolean)
   const found = await lookupCards([...new Set([...main, ...side].map((c) => c.name).concat(extra))])
   const unknown = [...main, ...side].map((c) => c.name).concat(extra).filter((n) => !findCard(found, n))
+
+  // Cartes (commandant et compagnon compris) non légales dans le format choisi.
+  const illegal = [
+    ...new Set(
+      [...main, ...side]
+        .map((c) => c.name)
+        .concat(extra)
+        .map((n) => findCard(found, n))
+        .filter((card) => card && !isLegalIn(card.legalities, form.format))
+        .map((card) => card.name),
+    ),
+  ]
 
   const commander = form.commander.trim() && findCard(found, form.commander.trim())
   const spells = main
@@ -55,7 +68,79 @@ export async function buildDeck(form, previous) {
       sideNames: side.map((c) => findCard(found, c.name)?.name || c.name),
     },
     unknown: [...new Set(unknown)],
+    illegal,
   }
+}
+
+/**
+ * Construit puis enregistre le deck, sauf si une carte n'est pas légale dans son format : rien n'est alors enregistré.
+ * Toutes les modifications de format ou de liste passent par ici.
+ */
+export async function trySaveDeck(form, previous) {
+  const result = await buildDeck(form, previous)
+  const saved = !result.illegal.length
+  if (saved) {
+    const { deck } = result
+    // Historique : chaque changement de liste ou de format garde l'état précédent (pour l'annuler) et la liste des cartes touchées.
+    if (previous && (previous.text !== form.text || previous.format !== form.format)) {
+      const entry = { ts: Date.now(), text: previous.text, format: previous.format, commander: previous.commander || '', bracket: previous.bracket || '', changes: diffText(previous.text, form.text) }
+      if (previous.format !== form.format) entry.formatTo = form.format
+      deck.history = [entry, ...(previous.history || [])].slice(0, HISTORY_MAX)
+    }
+    saveDeck(deck)
+  }
+  return { ...result, saved }
+}
+
+const HISTORY_MAX = 50
+
+// Cartes ajoutées (+) ou retirées (−) entre deux listes : [variation, nom, réserve ?].
+export function diffText(before, after) {
+  const counts = (text) => {
+    const [main = [], side = []] = parseDecklist(text || '')
+    return new Map([...main.map((c) => ['m' + c.name, c.qty]), ...side.map((c) => ['s' + c.name, c.qty])])
+  }
+  const a = counts(before)
+  const b = counts(after)
+  return [...new Set([...a.keys(), ...b.keys()])]
+    .map((k) => [(b.get(k) || 0) - (a.get(k) || 0), k.slice(1), k[0] === 's'])
+    .filter(([delta]) => delta)
+}
+
+// Formulaire complet d'un deck existant avec une nouvelle liste / un nouveau format (le commandant n'a de sens qu'en format à commandant).
+export const deckForm = (deck, text, format, extra = {}) => {
+  const withCommander = COMMANDER_FORMATS.includes(format)
+  return {
+    ...deck,
+    folder: deck.folder || '',
+    visibility: deck.visibility || 'public',
+    companion: deck.companion || '',
+    text,
+    format,
+    commander: withCommander ? deck.commander || '' : '',
+    bracket: withCommander ? deck.bracket : '',
+    ...extra,
+  }
+}
+export const rebuildDeck = (deck, text, format = deck.format) => trySaveDeck(deckForm(deck, text, format), deck)
+
+// Annule la dernière modification : liste, format et commandant reviennent à l'état gardé dans l'historique.
+export async function undoDeck(id) {
+  const deck = store.get()[id]
+  const [last, ...rest] = deck?.history || []
+  if (!last) return false
+  const { deck: restored } = await buildDeck(deckForm(deck, last.text, last.format, { commander: last.commander, bracket: last.bracket }), deck)
+  saveDeck({ ...restored, history: rest })
+  return true
+}
+
+// Ajoute des exemplaires d'une carte à un deck (menu « Ajouter à un autre deck »).
+export function addCardToDeck(id, name, qty = 1) {
+  const deck = store.get()[id]
+  const [main = [], side = []] = parseDecklist(deck.text || '')
+  const found = main.find((c) => c.name.toLowerCase() === name.toLowerCase())
+  const next = found ? main.map((c) => (c === found ? { ...c, qty: c.qty + qty } : c)) : [...main, { qty, name }]
+  return rebuildDeck(deck, serializeDecklist(next, side))
 }
 
 export const saveDeck = (deck) => store.set({ ...store.get(), [deck.id]: deck })

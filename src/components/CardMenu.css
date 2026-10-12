@@ -1,0 +1,74 @@
+/* Menu contextuel des cartes d'un deck */
+.card-menu {
+  position: fixed;
+  z-index: 200;
+  min-width: 260px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  animation: card-menu-in 0.14s ease-out;
+}
+
+@keyframes card-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.card-menu li[role='separator'] {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--border);
+}
+
+.card-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.card-menu button:hover,
+.card-menu button:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.card-menu button.is-danger {
+  color: var(--illegal);
+}
+
+.card-menu__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-menu kbd {
+  padding: 1px 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-menu {
+    animation: none;
+  }
+}

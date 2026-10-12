@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Plus, Search, ShoppingCart, X } from 'lucide-react'
-import { toggleOwned, useOwned } from '../data/collection'
+import { ChevronLeft, ChevronRight, Folder, Heart, HeartOff, Layers, Minus, Plus, Search, ShoppingCart, X } from 'lucide-react'
+import { addCopies, moveToFolder, qtyOf, removeCopies, swapOwned, useCollFolders, useOwned } from '../data/collection'
+import Dropdown from './Dropdown'
 import ManaSymbols from './ManaSymbols'
-import { FORMATS, LEGAL } from '../data/formats'
+import PrintingsModal from './PrintingsModal'
+import { addWish, removeWish, useWishlist } from '../data/wishlist'
+import { FORMATS, LEGAL, SCRYFALL_FORMATS } from '../data/formats'
 import { useLanguage } from '../i18n/LanguageContext'
 import './CardModal.css'
 
@@ -25,6 +28,59 @@ async function loadCard({ id, name }) {
   })
 }
 
+// Petit menu sous le bouton de collection : combien d'exemplaires ajouter / retirer.
+function HowMany({ ask, setAsk, max, onConfirm, folders }) {
+  const { t } = useLanguage()
+  const k = t.cardModal
+  const remove = ask.mode === 'remove'
+  const n = Math.min(max, Math.max(1, Number(ask.n) || 1))
+  const set = (v) => setAsk({ ...ask, n: v === '' ? '' : Math.min(max, Math.max(1, Math.floor(Number(v)) || 1)) })
+  const done = () => {
+    onConfirm(n)
+    setAsk(null)
+  }
+  return (
+    <form
+      className="how-many"
+      onSubmit={(e) => {
+        e.preventDefault()
+        done()
+      }}
+      onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), setAsk(null))}
+    >
+      <span>{remove ? k.howManyRemove : k.howMany}</span>
+      <div className="how-many__stepper">
+        <button type="button" onClick={() => set(n - 1)} disabled={n <= 1} aria-label={k.less}>
+          <Minus size={15} />
+        </button>
+        <input type="number" min="1" max={max === Infinity ? undefined : max} value={ask.n} onChange={(e) => set(e.target.value)} onBlur={() => set(n)} onFocus={(e) => e.target.select()} autoFocus aria-label={k.howMany} />
+        <button type="button" onClick={() => set(n + 1)} disabled={n >= max} aria-label={k.more}>
+          <Plus size={15} />
+        </button>
+      </div>
+      {folders.length > 0 && (
+        <Dropdown
+          className="how-many__folder"
+          label={t.collectionTools.folder}
+          value={ask.folder}
+          onChange={(folder) => setAsk({ ...ask, folder })}
+          options={[{ value: '', label: t.collectionTools.noFolder }, ...folders.map((f) => ({ value: f.id, label: f.name }))]}
+        >
+          <Folder size={15} /> {folders.find((f) => f.id === ask.folder)?.name || t.collectionTools.noFolder}
+        </Dropdown>
+      )}
+      <button type="submit" className={remove ? 'is-remove' : 'is-add'}>
+        {remove ? k.confirmRemove : k.confirmAdd}
+      </button>
+      {remove && max > 1 && (
+        <button type="button" className="how-many__all" onClick={() => (onConfirm(max), setAsk(null))}>
+          {k.removeAllN(max)}
+        </button>
+      )}
+    </form>
+  )
+}
+
 const faceOf = (c) => c.card_faces?.[0] || c
 const imageOf = (c, size) => c.image_uris?.[size] || c.card_faces?.[0]?.image_uris?.[size]
 
@@ -34,8 +90,13 @@ const imageOf = (c, size) => c.image_uris?.[size] || c.card_faces?.[0]?.image_ur
 export default function CardModal({ cards, index, onChange, onClose }) {
   const { t, locale } = useLanguage()
   const owned = useOwned()
+  const wished = useWishlist()
+  const folders = Object.values(useCollFolders()).sort((a, b) => a.name.localeCompare(b.name))
   const dialog = useRef(null)
   const zoomDialog = useRef(null)
+  const [printingsOpen, setPrintingsOpen] = useState(false)
+  const [ask, setAsk] = useState(null) // null | { mode: 'add' | 'remove', n, folder }
+  const ownWrap = useRef(null)
   const [state, setState] = useState({ key: null, card: null, error: false })
   const ref = cards[index]
   const { id, name } = ref
@@ -44,6 +105,14 @@ export default function CardModal({ cards, index, onChange, onClose }) {
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
+
+  // Le petit menu « Combien ? » se ferme au clic en dehors de lui (et du bouton qui l'ouvre).
+  useEffect(() => {
+    if (!ask) return
+    const away = (e) => !ownWrap.current?.contains(e.target) && setAsk(null)
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [ask])
 
   useEffect(() => {
     let alive = true
@@ -59,7 +128,7 @@ export default function CardModal({ cards, index, onChange, onClose }) {
   const close = () => dialog.current?.close()
   const go = (step) => onChange((index + step + cards.length) % cards.length)
   const onKey = (e) => {
-    if (e.target.closest('.card-zoom')) return
+    if (e.target.closest('.card-zoom, .card-printings')) return
     if (e.key === 'ArrowLeft') go(-1)
     if (e.key === 'ArrowRight') go(1)
   }
@@ -69,6 +138,13 @@ export default function CardModal({ cards, index, onChange, onClose }) {
   const card = current ? state.card : null
   const error = current && state.error
   const face = card && faceOf(card)
+  // Autre édition choisie : la fenêtre l'affiche à la place ; si la carte était possédée, la possession suit.
+  const pickPrinting = (printing) => {
+    if (owned[card.id]) swapOwned(card.id, printing)
+    cache.set(printing.id, Promise.resolve(printing))
+    setState({ key, card: printing, error: false })
+    setPrintingsOpen(false)
+  }
   const eur = (v) => (v ? Number(v).toLocaleString(locale, { style: 'currency', currency: 'EUR' }) : null)
 
   return (
@@ -100,6 +176,14 @@ export default function CardModal({ cards, index, onChange, onClose }) {
             <div className="card-modal__info">
               <ul className="card-modal__legal" aria-label={t.cardModal.legalities}>
                 {FORMATS.map(([key, label]) => {
+                  // Formats communautaires : Scryfall ne fournit pas leur légalité.
+                  if (!SCRYFALL_FORMATS.has(key)) {
+                    return (
+                      <li key={key} className="is-unchecked" title={t.cardModal.unchecked}>
+                        {label}
+                      </li>
+                    )
+                  }
                   const status = card.legalities?.[key] || 'not_legal'
                   return (
                     <li key={key} className={LEGAL.includes(status) ? 'is-legal' : 'is-illegal'} title={t.cardModal.status[status]}>
@@ -161,15 +245,45 @@ export default function CardModal({ cards, index, onChange, onClose }) {
                   </a>
                 )}
               </div>
-              {/* Collection : carte cochée = affichée dans la page Collection */}
-              <button
-                type="button"
-                className={`card-modal__own ${owned[card.id] ? 'is-owned' : ''}`}
-                onClick={() => toggleOwned(card)}
-                aria-pressed={Boolean(owned[card.id])}
-              >
-                {owned[card.id] ? <Check size={16} /> : <Plus size={16} />}
-                {owned[card.id] ? t.cardModal.owned : t.cardModal.addOwned}
+              {/* Collection : petit menu « Combien ? » avant d'ajouter ou de retirer des exemplaires */}
+              <div className="own-wrap" ref={ownWrap}>
+                <button
+                  type="button"
+                  className={`card-modal__own ${owned[card.id] ? 'is-remove' : 'is-add'}`}
+                  onClick={() => {
+                    const mode = owned[card.id] ? 'remove' : 'add'
+                    // Un seul exemplaire possédé : rien à demander, on le retire directement.
+                    if (mode === 'remove' && qtyOf(owned[card.id]) === 1) return removeCopies(card.id, 1)
+                    setAsk(ask?.mode === mode ? null : { mode, n: 1, folder: '' })
+                  }}
+                  aria-expanded={Boolean(ask)}
+                >
+                  {owned[card.id] ? <Minus size={16} /> : <Plus size={16} />}
+                  {owned[card.id] ? t.cardModal.removeOwned : t.cardModal.addOwned}
+                </button>
+                {ask && <HowMany ask={ask} setAsk={setAsk} max={ask.mode === 'remove' ? qtyOf(owned[card.id]) : Infinity} onConfirm={(n) => (ask.mode === 'add' ? addCopies(card, n, ask.folder) : removeCopies(card.id, n))} folders={ask.mode === 'add' ? folders : []} />}
+              </div>
+              {/* Carte déjà possédée : choix du dossier où elle est rangée */}
+              {owned[card.id] && folders.length > 0 && (
+                <Dropdown
+                  className="own-folder"
+                  label={t.collectionTools.folder}
+                  value={owned[card.id].folder || ''}
+                  onChange={(folder) => moveToFolder([card.id], folder)}
+                  options={[{ value: '', label: t.collectionTools.noFolder }, ...folders.map((f) => ({ value: f.id, label: f.name }))]}
+                  up
+                >
+                  <Folder size={16} /> {folders.find((f) => f.id === owned[card.id].folder)?.name || t.collectionTools.noFolder}
+                </Dropdown>
+              )}
+              {card.prints_search_uri && (
+                <button type="button" className="card-modal__own" onClick={() => setPrintingsOpen(true)}>
+                  <Layers size={16} /> {t.cardModal.switchVersion}
+                </button>
+              )}
+              <button type="button" className={`card-modal__own ${wished[card.id] ? 'is-remove' : 'is-wish'}`} onClick={() => (wished[card.id] ? removeWish(card.id) : addWish(card))} aria-pressed={Boolean(wished[card.id])}>
+                {wished[card.id] ? <HeartOff size={16} /> : <Heart size={16} />}
+                {wished[card.id] ? t.cardModal.removeWish : t.cardModal.addWish}
               </button>
             </aside>
           </div>
@@ -189,6 +303,8 @@ export default function CardModal({ cards, index, onChange, onClose }) {
           </footer>
         )}
       </div>
+
+      {printingsOpen && <PrintingsModal card={card} onPick={pickPrinting} onClose={() => setPrintingsOpen(false)} />}
 
       {card && (
         <dialog ref={zoomDialog} className="card-zoom" onClick={() => zoomDialog.current?.close()}>

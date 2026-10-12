@@ -6,6 +6,7 @@ import { loadSetCards, loadSets, matchesWords } from '../data/scryfall'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
 import './CollectionPage.css'
+import SetIcon from '../components/SetIcon'
 
 // Toutes les cartes d'un set, par numéro de collection ; clic = fenêtre de carte (légalités, prix…).
 export default function SetPage({ code }) {
@@ -29,7 +30,7 @@ export default function SetPage({ code }) {
       </Link>
 
       <header className="set-header">
-        {set && <img src={set.icon} alt="" className="set-header__icon" />}
+        {set && <SetIcon src={set.icon} className="set-header__icon" />}
         <div>
           <h1>{set?.name || code.toUpperCase()}</h1>
           {set && (

@@ -1,7 +1,8 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-export const TARGET_LANGS = ['fr', 'en', 'it', 'de', 'es']
+// Les 10 langues les plus parlées en Europe (menu des langues du site) : les titres d'articles sont traduits dans chacune.
+export const TARGET_LANGS = ['ru', 'de', 'fr', 'en', 'it', 'es', 'pl', 'uk', 'ro', 'nl']
 
 const CACHE_DIR = fileURLToPath(new URL('./.cache/', import.meta.url))
 const CACHE_FILE = `${CACHE_DIR}translations.json`
@@ -47,17 +48,17 @@ async function translateCached(text, target) {
   }
 }
 
-export async function translateAll(text) {
-  const entries = await Promise.all(TARGET_LANGS.map(async (l) => [l, await translateCached(text, l)]))
+export async function translateAll(text, langs = TARGET_LANGS) {
+  const entries = await Promise.all(langs.map(async (l) => [l, await translateCached(text, l)]))
   return { original: text, ...Object.fromEntries(entries) }
 }
 
-export async function translateMany(texts) {
+export async function translateMany(texts, langs = TARGET_LANGS) {
   const unique = [...new Set(texts.filter(Boolean))]
   const results = new Map()
   for (let i = 0; i < unique.length; i += CONCURRENCY) {
     const chunk = unique.slice(i, i + CONCURRENCY)
-    const done = await Promise.all(chunk.map(translateAll))
+    const done = await Promise.all(chunk.map((text) => translateAll(text, langs)))
     chunk.forEach((text, j) => results.set(text, done[j]))
   }
   await saveCache()

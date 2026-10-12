@@ -8,9 +8,7 @@ import { fetchMetagame } from './fetch-metagame.js'
 import { fetchGoldfishMeta } from './fetch-goldfish-meta.js'
 import { fetchSets } from './fetch-sets.js'
 import { fetchHeadlines } from './fetch-headlines.js'
-import { HEADLINES, SCHEDULE, lastRefreshSlot, lastWeeklySlot } from './feeds.js'
-
-const HOUR_MS = 60 * 60 * 1000
+import { SCHEDULE, lastHour, lastSlot, nextHour, nextSlot } from './feeds.js'
 
 const updatedAt = async (file) => {
   try {
@@ -50,43 +48,30 @@ const metagame = job('metagame', async ({ force = false } = {}) => {
   await fetchMetagame({ force })
 })
 
-// Tous les jours à `hour`:00, puis replanifié (setTimeout recalculé : pas de dérive).
-const daily = (hour, run) => {
-  const next = lastRefreshSlot(hour)
-  next.setDate(next.getDate() + 1)
+// Exécute `run` à chaque créneau (voir SCHEDULE dans feeds.js), puis replanifie : le délai est recalculé à chaque fois, sans dérive.
+const at = (next, run) => {
+  const wait = next() - Date.now()
   setTimeout(async () => {
     await run({ force: true })
-    daily(hour, run)
-  }, next - Date.now())
+    at(next, run)
+  }, Math.max(wait, 1000))
 }
 
-// Chaque semaine au créneau HEADLINES, replanifié de la même façon.
-const weekly = ({ day, hour }, run) => {
-  const next = lastWeeklySlot(day, hour)
-  next.setDate(next.getDate() + 7)
-  setTimeout(async () => {
-    await run()
-    weekly({ day, hour }, run)
-  }, next - Date.now())
-}
-
-// Au démarrage : spoilers tout de suite, et rattrapage des créneaux quotidiens manqués (machine éteinte…).
+// Au démarrage : rattrapage des créneaux manqués (machine éteinte…).
 const startup = async () => {
-  await spoilers()
-  if ((await updatedAt('articles.json')) < lastRefreshSlot(SCHEDULE.articles)) await articles()
-  if ((await updatedAt('bans.json')) < lastRefreshSlot(SCHEDULE.bans)) await bans()
-  if ((await updatedAt('headlines.json')) < lastWeeklySlot(HEADLINES.day, HEADLINES.hour)) await headlines()
-  if ((await updatedAt('sets.json')) < lastRefreshSlot(SCHEDULE.sets)) await sets()
+  if ((await updatedAt('spoilers.json')) < lastHour()) await spoilers()
+  if ((await updatedAt('articles.json')) < lastHour()) await articles()
+  if ((await updatedAt('bans.json')) < lastSlot(SCHEDULE.bans)) await bans()
+  if ((await updatedAt('headlines.json')) < lastSlot(SCHEDULE.headlines)) await headlines()
+  if ((await updatedAt('sets.json')) < lastSlot(SCHEDULE.sets)) await sets()
   await metagame() // fetchMetagame vérifie lui-même son créneau, format par format
 }
 
 startup()
-setInterval(spoilers, HOUR_MS)
-daily(SCHEDULE.articles, articles)
-daily(SCHEDULE.bans, bans)
-daily(SCHEDULE.sets, sets)
-daily(SCHEDULE.metagame, metagame)
-weekly(HEADLINES, headlines)
-console.log(
-  `[scheduler] Spoilers toutes les heures, articles à ${SCHEDULE.articles}h, collection à ${SCHEDULE.sets}h, bans à ${SCHEDULE.bans}h, grosses news le lundi à ${HEADLINES.hour}h, metagame à ${SCHEDULE.metagame}h, règles chaque semaine`,
-)
+at(nextHour, spoilers)
+at(nextHour, articles)
+at(() => nextSlot(SCHEDULE.bans), bans)
+at(() => nextSlot(SCHEDULE.headlines), headlines)
+at(() => nextSlot(SCHEDULE.sets), sets)
+at(() => nextSlot(SCHEDULE.metagame), metagame)
+console.log('[scheduler] Heure de Paris : articles et spoilers chaque heure, metagame + decklists + collection chaque jour à 6 h, bans chaque lundi à 17 h 05, grosses news chaque lundi à 7 h, règles chaque semaine')

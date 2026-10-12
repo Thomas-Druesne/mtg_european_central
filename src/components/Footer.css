@@ -33,10 +33,6 @@
   color: var(--text-muted);
 }
 
-.footer__brand .footer__note {
-  font-size: 0.78rem;
-}
-
 .footer__col h3 {
   margin: 0 0 14px;
   font-size: 0.8rem;
