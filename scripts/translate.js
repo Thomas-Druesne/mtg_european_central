@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 // Les 10 langues les plus parlées en Europe (menu des langues du site) : les titres d'articles sont traduits dans chacune.
-export const TARGET_LANGS = ['ru', 'de', 'fr', 'en', 'it', 'es', 'pl', 'uk', 'ro', 'nl']
+export const TARGET_LANGS = ['en', 'fr', 'es', 'de', 'it', 'nl']
 
 const CACHE_DIR = fileURLToPath(new URL('./.cache/', import.meta.url))
 const CACHE_FILE = `${CACHE_DIR}translations.json`

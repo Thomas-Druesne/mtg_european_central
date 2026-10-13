@@ -1,0 +1,532 @@
+/* Hub de paramètres sous le profil */
+.settings-hub {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-self: stretch;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 22px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-card:hover,
+.settings-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+  outline: none;
+}
+
+.settings-card > svg {
+  color: var(--accent);
+}
+
+.settings-card strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+}
+
+.settings-card strong svg {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.settings-card:hover strong svg {
+  transform: translateX(3px);
+}
+
+.settings-card span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Sous-pages */
+.settings-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.settings-page > h1 {
+  margin: 0;
+}
+
+.settings-form {
+  max-width: 820px;
+}
+
+@media (max-width: 900px) {
+  .settings-page {
+    padding: 24px 16px 48px;
+  }
+}
+
+.settings-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.settings-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.settings-sub {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.settings-field legend,
+.settings-label {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.settings-label em {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.settings-field small,
+.settings-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.settings-field input[type='text'],
+.settings-field input[type='url'],
+.settings-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+
+.settings-field input:focus,
+.settings-field textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.settings-field input:disabled {
+  opacity: 0.6;
+}
+
+.settings-field textarea {
+  resize: vertical;
+}
+
+/* Pastilles de choix (vue, regroupement, tri, données en plus) */
+.settings-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-chips label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.settings-chips label::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.settings-chips label:hover {
+  border-color: var(--accent);
+}
+
+.settings-chips label.is-on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-elev));
+}
+
+.settings-chips label.is-on::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--bg-elev);
+}
+
+.settings-chips input,
+.settings-swatches input,
+.settings-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Image du profil : aperçu bannière + emblème, puis choix */
+.settings-preview {
+  position: relative;
+  height: 160px;
+  margin-bottom: 44px;
+  background: var(--image, none) center / cover, linear-gradient(115deg, var(--banner), color-mix(in srgb, var(--banner) 55%, #000));
+  border-radius: 8px;
+}
+
+.settings-preview__tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Petit bouton rond de modification / suppression d'image */
+.settings-pict {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.settings-pict:hover,
+.settings-pict:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.08);
+}
+
+.settings-pict input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.settings-avatar {
+  position: absolute;
+  bottom: -36px;
+  left: 20px;
+  width: 88px;
+  height: 88px;
+}
+
+.settings-avatar .avatar {
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--bg);
+  font-size: 2.2rem;
+}
+
+.settings-avatar__edit {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 28px;
+  height: 28px;
+}
+
+.settings-avatar__remove {
+  position: absolute;
+  right: -4px;
+  bottom: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.settings-btn--ghost {
+  position: relative;
+  background: var(--bg-elev);
+  border-color: var(--border);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.settings-btn--ghost:hover {
+  border-color: var(--accent);
+}
+
+.settings-btn--ghost input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.settings-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-swatches label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.settings-swatches label img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.settings-swatches label:hover {
+  transform: scale(1.08);
+}
+
+.settings-swatches label.is-on {
+  border-color: var(--accent);
+}
+
+.settings-swatches label.is-on img {
+  opacity: 1;
+}
+
+.settings-link {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.settings-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.settings-switch span {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  background: var(--border);
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.settings-switch span::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.settings-switch input:checked + span {
+  background: var(--accent);
+}
+
+.settings-switch input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.settings-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.settings-save,
+.settings-btn {
+  padding: 9px 18px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--on-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.settings-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.settings-btn--danger {
+  background: #d6293e;
+  border-color: #d6293e;
+  color: #fff;
+}
+
+/* Connexion et sécurité */
+.settings-security {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.settings-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-rows li div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.settings-rows strong {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.settings-rows span {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.settings-aside {
+  padding: 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.settings-aside p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .settings-security {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Abonnés / abonnements */
+.settings-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-tabs button {
+  padding: 10px 16px;
+  margin-bottom: -1px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.settings-tabs button:hover {
+  color: var(--text);
+}
+
+.settings-tabs button.is-on {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .settings-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .settings-hub {
+    grid-template-columns: 1fr;
+  }
+}

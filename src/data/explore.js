@@ -23,3 +23,11 @@ export const SORTS = {
   oldest: (a, b) => a.ts - b.ts,
   name: (a, b) => a.title.localeCompare(b.title) || b.ts - a.ts,
 }
+
+/** « il y a 8 minutes » (le mois est la plus grande unité). */
+export function ago(ts, locale, now = Date.now()) {
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
+  const s = (ts - now) / 1000
+  for (const [unit, size] of [['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit)
+  return rtf.format(0, 'minute')
+}

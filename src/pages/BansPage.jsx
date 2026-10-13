@@ -9,14 +9,11 @@ import './BansPage.css'
 
 const EMPTY = { announcements: [] }
 
-// Regroupe les changements d'une annonce par format, dans l'ordre de l'annonce.
-const byFormat = (changes) =>
-  changes.reduce((groups, c) => {
-    const last = groups.at(-1)
-    if (last?.format === c.format) last.cards.push(c)
-    else groups.push({ format: c.format, cards: [c] })
-    return groups
-  }, [])
+// Formats touchés par l'annonce, dans son ordre ; ceux sans changement ne sont pas affichés.
+const byFormat = (a) => {
+  const names = a.formats?.length ? a.formats : [...new Set(a.changes.map((c) => c.format))]
+  return names.map((format) => ({ format, cards: a.changes.filter((c) => c.format === format) })).filter((g) => g.cards.length)
+}
 
 export default function BansPage() {
   const { data, loading } = useData('/data/bans.json', EMPTY)
@@ -61,7 +58,7 @@ export default function BansPage() {
 
             {!a.changes.length && <p className="ban-card__none">{t.bans.noChanges}</p>}
 
-            {byFormat(a.changes).map((g) => (
+            {byFormat(a).map((g) => (
               <div key={g.format} className="ban-card__format">
                 <h3>{g.format}</h3>
                 <ul>

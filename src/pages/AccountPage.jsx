@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import ProfileCard from '../components/ProfileCard'
+import { Link } from '../router/Router'
+import { SettingsHub } from './SettingsPage'
 import { useLanguage } from '../i18n/LanguageContext'
 import './AccountPage.css'
 
@@ -12,9 +14,10 @@ const GoogleIcon = () => (
   </svg>
 )
 
-// Connexion / inscription. ponytail: interface seule, aucun serveur de comptes pour l'instant :
+// Page Compte (profil et paramètres) ; avec `login`, l'interface de connexion / inscription (route /login).
+// ponytail: connexion = interface seule, interface seule, aucun serveur de comptes pour l'instant :
 // l'envoi affiche un message au lieu de créer un compte (à brancher sur l'authentification quand elle existera).
-export default function AccountPage() {
+export default function AccountPage({ login = false }) {
   const { t } = useLanguage()
   const a = t.auth
   const [mode, setMode] = useState('signin')
@@ -32,8 +35,14 @@ export default function AccountPage() {
   }
 
   return (
-    <section className="auth-page">
-      <ProfileCard />
+    <section className={`auth-page${login ? ' auth-page--login' : ''}`}>
+      {!login ? (
+        <>
+          <ProfileCard />
+          <SettingsHub />
+        </>
+      ) : (
+        <>
       <div className="auth-card">
         <div className="auth-tabs" role="tablist">
           {['signin', 'signup'].map((m) => (
@@ -102,6 +111,11 @@ export default function AccountPage() {
           </p>
         )}
       </div>
+          <Link to="/account" className="auth-temp">
+            {t.settings.menu.tempSettings}
+          </Link>
+        </>
+      )}
     </section>
   )
 }

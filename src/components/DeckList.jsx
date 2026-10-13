@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Ban } from 'lucide-react'
 import CardMenu from './CardMenu'
 import CardModal from './CardModal'
-import { TYPES, countCards } from '../data/decklist'
-import { FORMATS, isLegalIn } from '../data/formats'
+import { countCards } from '../data/decklist'
+import { groupCards } from '../data/deckGroups'
+import { usePrefs } from '../data/prefs'
+import { COMMANDER_FORMATS, FORMATS, isLegalIn } from '../data/formats'
 import { useLanguage } from '../i18n/LanguageContext'
 import './CardModal.css'
 import './DeckModal.css'
@@ -13,8 +15,9 @@ import './DeckModal.css'
  * Clic sur une carte : fenêtre de carte, parcourable dans l'ordre d'affichage.
  * `onAction(action, carte, réserve ?)` (decks modifiables) : active le clic droit et les raccourcis Alt+1 / Alt+2 / Alt+3.
  */
-export default function DeckList({ list, view = 'text', format = null, onAction }) {
-  const { t } = useLanguage()
+export default function DeckList({ list, view = 'text', format = null, commander = '', onAction }) {
+  const { t, locale } = useLanguage()
+  const prefs = usePrefs()
   const [preview, setPreview] = useState(null)
   const [open, setOpen] = useState(null)
   const [menu, setMenu] = useState(null) // { card, x, y }
@@ -44,6 +47,7 @@ export default function DeckList({ list, view = 'text', format = null, onAction 
     { key: 'remove', label: m.removeOne, shortcut: 'Alt+2', danger: true },
     { key: 'removeAll', label: m.removeAll, danger: true },
     'sep',
+    ...(COMMANDER_FORMATS.includes(format) && !inSide(c) ? [{ key: 'commander', label: c.name === commander ? m.unsetCommander : m.setCommander }] : []),
     { key: 'move', label: inSide(c) ? m.toMain : m.toSide, shortcut: 'Alt+3' },
     { key: 'toDeck', label: m.toDeck },
     { key: 'collection', label: m.toCollection },
@@ -62,7 +66,26 @@ export default function DeckList({ list, view = 'text', format = null, onAction 
     onPointerLeave: () => (hovered.current = null),
   })
 
-  const groups = [...TYPES, 'other'].map((type) => ({ type, title: t.deck.types[type], cards: list.main.filter((c) => c.type === type) }))
+  // Titre d'un groupe selon le regroupement choisi dans Compte → Préférences d'affichage.
+  const dd = t.settings.display
+  const groupTitle = (key) => {
+    if (!key) return dd.unknown
+    switch (prefs.group) {
+      case 'type':
+        return t.deck.types[key] || t.deck.types.other
+      case 'rarity':
+        return dd.rarities[key] || key
+      case 'color':
+        return dd.colors[key] || key
+      case 'identity':
+        return key.length > 1 ? key.split('').join('/') : dd.colors[key] || key
+      case 'none':
+        return ''
+      default:
+        return key
+    }
+  }
+  const groups = groupCards(list.main, prefs.group, prefs.sort).map((g) => ({ type: g.key || 'unknown', title: groupTitle(g.key), cards: g.cards }))
   if (view === 'split') {
     // Piles par valeur de mana (7 et plus ensemble) ; les terrains forment leur propre pile.
     const rest = list.main.filter((c) => c.type !== 'land')
@@ -70,7 +93,13 @@ export default function DeckList({ list, view = 'text', format = null, onAction 
     for (let n = 0; n <= 7; n++) groups.push({ type: 'cmc' + n, title: n === 7 ? '7+' : String(n), cards: rest.filter((c) => Math.min(c.cmc || 0, 7) === n) })
     groups.push({ type: 'land', title: t.deck.types.land, cards: list.main.filter((c) => c.type === 'land') })
   }
-  if (list.side.length) groups.push({ type: 'side', title: t.deck.sideboard, cards: list.side })
+  if (list.side.length) groups.push({ type: 'side', title: t.deck.sideboard, cards: groupCards(list.side, 'none', prefs.sort)[0].cards })
+  // Le commandant sort de son type pour former un groupe à part, en tête du deck.
+  const cmd = commander && list.main.find((c) => c.name === commander)
+  if (cmd) {
+    groups.forEach((g) => (g.cards = g.cards.filter((c) => c !== cmd)))
+    groups.unshift({ type: 'commander', title: m.commander, cards: [cmd] })
+  }
   const shown = groups.filter((g) => g.cards.length)
   const browse = shown.flatMap((g) => g.cards)
   // Carte non légale dans le format du deck : en rouge, avec son statut (bannie, non légale…) au survol.
@@ -88,7 +117,9 @@ export default function DeckList({ list, view = 'text', format = null, onAction 
     <li key={c.name}>
       <button type="button" className={`deck-card${illegal(c) ? ' is-illegal' : ''}`} title={why(c)} onMouseEnter={show(c)} onMouseMove={show(c)} onMouseLeave={() => setPreview(null)} onClick={() => openCard(c)} {...menuProps(c)}>
         <strong>{c.qty}</strong> {c.name}
-        {view === 'text' && c.manaCost && <small>{c.manaCost.replace(/}{/g, ' ').replace(/[{}]/g, '')}</small>}
+        {prefs.extras.set && c.set && <img className="deck-card__set" src={`https://svgs.scryfall.io/sets/${c.set.toLowerCase()}.svg`} alt={c.set} title={c.setName} loading="lazy" />}
+        {prefs.extras.mana && c.manaCost && <small>{c.manaCost.replace(/}{/g, ' ').replace(/[{}]/g, '')}</small>}
+        {prefs.extras.price && c.eur > 0 && <small>{(c.eur * c.qty).toLocaleString(locale, { style: 'currency', currency: 'EUR' })}</small>}
         {illegal(c) && <Ban size={13} aria-label={why(c)} />}
       </button>
     </li>
@@ -122,9 +153,11 @@ export default function DeckList({ list, view = 'text', format = null, onAction 
       <div className={`${visual ? 'deck-visual' : 'deck-modal__columns'}${stacked ? ' deck-stacks' : ''}${view === 'condensed' ? ' is-condensed' : ''}`}>
         {gs.map((g) => (
           <section key={g.type} className={`deck-group${g.type === 'side' ? ' deck-group--side' : ''}`}>
-            <h3>
-              {g.title} <span>{countCards(g.cards)}</span>
-            </h3>
+            {g.title && (
+              <h3>
+                {g.title} <span>{countCards(g.cards)}</span>
+              </h3>
+            )}
             <ul>{g.cards.map(visual ? visualItem : listItem)}</ul>
           </section>
         ))}

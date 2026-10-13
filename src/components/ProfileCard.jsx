@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { BookCopy, Coins, FolderInput, Heart, Pencil, Share2 } from 'lucide-react'
+import Avatar from './Avatar'
 import Dialog from './Dialog'
 import { qtyOf, useOwned } from '../data/collection'
 import { useDecks } from '../data/decks'
-import { COLORS, EMBLEMS, cleanHandle, ensureJoined, saveProfile, useProfile } from '../data/profile'
+import { COLORS, cleanHandle, ensureJoined, saveProfile, useProfile } from '../data/profile'
 import { useWishlist, wishCount } from '../data/wishlist'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ProfileCard.css'
 
 const bannerOf = (color) => (color === 'accent' || !color ? 'var(--accent)' : color)
-const symbol = (s) => `https://svgs.scryfall.io/card-symbols/${s}.svg`
 const closeDialog = (e) => e.currentTarget.closest('dialog')?.close()
 
 /** Profil pleine largeur : bannière, emblème, nom, pseudo et chiffres de la collection de l'utilisateur. */
@@ -27,7 +27,6 @@ export default function ProfileCard() {
 
   const name = profile.name || p.guest
   const handle = profile.handle || 'invite'
-  const emblem = profile.emblem || 'R'
   const value = owned.reduce((sum, c) => sum + (c.eur || 0) * qtyOf(c), 0)
   const joined = profile.joined ? new Date(profile.joined).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : ''
   const stats = [
@@ -48,15 +47,15 @@ export default function ProfileCard() {
   }
   const submit = (e) => {
     e.preventDefault()
-    saveProfile({ name: editing.name.trim(), handle: cleanHandle(editing.handle), color: editing.color, emblem: editing.emblem })
+    saveProfile({ name: editing.name.trim(), handle: cleanHandle(editing.handle), color: editing.color })
     closeDialog(e)
   }
 
   return (
     <section className="profile" aria-label={name}>
-      <div className="profile__banner" style={{ '--banner': bannerOf(profile.color) }}>
+      <div className="profile__banner" style={{ '--banner': bannerOf(profile.color), ...(profile.bannerImage && { '--image': `url(${profile.bannerImage})` }) }}>
         <div className="profile__actions">
-          <button type="button" onClick={() => setEditing({ name: profile.name || '', handle: profile.handle || '', color: profile.color || 'accent', emblem })}>
+          <button type="button" onClick={() => setEditing({ name: profile.name || '', handle: profile.handle || '', color: profile.color || 'accent' })}>
             <Pencil size={15} /> {p.edit}
           </button>
           <button type="button" onClick={share}>
@@ -66,9 +65,7 @@ export default function ProfileCard() {
       </div>
 
       <div className="profile__body">
-        <span className="profile__avatar" style={{ '--banner': bannerOf(profile.color) }}>
-          <img src={symbol(emblem)} alt="" />
-        </span>
+        <Avatar className="profile__avatar" image={profile.avatarImage} name={name} />
         <div className="profile__id">
           <h1>{name}</h1>
           <p>@{handle}</p>
@@ -101,15 +98,6 @@ export default function ProfileCard() {
               {COLORS.map((c) => (
                 <label key={c} className={editing.color === c ? 'is-on' : ''} style={{ background: bannerOf(c) }}>
                   <input type="radio" name="color" checked={editing.color === c} onChange={() => setEditing({ ...editing, color: c })} />
-                </label>
-              ))}
-            </fieldset>
-            <fieldset className="profile__pick">
-              <legend>{p.avatar}</legend>
-              {EMBLEMS.map((s) => (
-                <label key={s} className={editing.emblem === s ? 'is-on' : ''}>
-                  <input type="radio" name="emblem" checked={editing.emblem === s} onChange={() => setEditing({ ...editing, emblem: s })} />
-                  <img src={symbol(s)} alt={s} />
                 </label>
               ))}
             </fieldset>

@@ -9,7 +9,11 @@ const KEEP_MS = 365 * 24 * 60 * 60 * 1000
 const headers = { 'User-Agent': 'MTG-European-Central/1.0' }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+// Version du lecteur d'annonces : une annonce lue avec une version plus ancienne est relue.
+const PARSER = 3
 const STATUS = [
+  [/is now only banned as a commander/i, 'commanderOnly'],
+  [/is banned as a commander/i, 'commanderBanned'],
   [/is no longer banned|is unbanned/i, 'unbanned'],
   [/is no longer restricted|is unrestricted/i, 'unrestricted'],
   [/is banned/i, 'banned'],
@@ -27,20 +31,26 @@ export function dateFromSlug(link) {
   return m ? new Date(Date.UTC(Number(m[3]), MONTHS.indexOf(m[1]), Number(m[2]))).toISOString() : null
 }
 
-// Résumé en tête d'article : <strong>Format</strong> puis « <auto-card …>Carte</auto-card> is banned. »
+// Résumé en tête d'article : <strong> ou <b>Format</b> puis « <auto-card …>Carte</auto-card> is banned. » (ou « No changes »).
+// Renvoie les changements et la liste de tous les formats cités, dans l'ordre de l'annonce.
 export function parseChanges(html) {
   const body = html.slice(html.indexOf('class="article-body'))
   const summary = body.slice(0, body.search(/<h2/) > 0 ? body.search(/<h2/) : undefined)
   const changes = []
+  const formats = []
   let format = null
-  for (const m of summary.matchAll(/<strong>([^<]+)<\/strong>|<auto-card[^>]*>([^<]+)<\/auto-card>([^<]*)/g)) {
-    if (m[1]) format = decode(m[1]).replace(/:$/, '')
+  for (const m of summary.matchAll(/<(?:strong|b)>([^<]+)<\/(?:strong|b)>|<auto-card[^>]*>([^<]+)<\/auto-card>([^<]*)/g)) {
+    if (m[1]) {
+      format = decode(m[1]).replace(/:$/, '')
+      // Les autres intertitres en gras (date d'effet, sommaire…) ne sont pas des formats.
+      if (!/date|contents/i.test(format)) formats.push(format)
+    }
     else if (format) {
       const status = STATUS.find(([re]) => re.test(m[3]))?.[1]
       if (status) changes.push({ format, card: decode(m[2]), status })
     }
   }
-  return changes
+  return { changes, formats: formats.filter((f, i) => formats.indexOf(f) === i) }
 }
 
 async function loadJson(path) {
@@ -84,7 +94,7 @@ export async function fetchBans() {
   for (const e of entries) {
     const cached = known.get(e.link)
     // Une annonce déjà lue n'est relue que si Wizards l'a modifiée depuis.
-    if (cached && cached.lastmod === e.lastmod) {
+    if (cached && cached.lastmod === e.lastmod && cached.parser === PARSER) {
       announcements.push(cached)
       continue
     }
@@ -92,14 +102,17 @@ export async function fetchBans() {
     const res = await fetch(e.link, { headers, signal: AbortSignal.timeout(20000) }).catch(() => null)
     if (!res?.ok) continue
     const html = await res.text()
+    const { changes, formats } = parseChanges(html)
     announcements.push({
+      parser: PARSER,
       link: e.link,
       lastmod: e.lastmod,
       date: e.date,
       title: decode(meta(html, 'og:title') || ''),
       description: decode(meta(html, 'og:description') || ''),
       author: decode(html.match(/class="css-IqqMm">([^<]+)</)?.[1] || 'Wizards of the Coast'),
-      changes: parseChanges(html),
+      formats,
+      changes,
     })
   }
 

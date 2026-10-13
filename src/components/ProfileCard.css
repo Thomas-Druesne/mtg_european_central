@@ -10,7 +10,7 @@
   position: relative;
   height: 150px;
   border-radius: 9px 9px 0 0;
-  background: linear-gradient(115deg, var(--banner), color-mix(in srgb, var(--banner) 55%, #000));
+  background: var(--image, none) center / cover, linear-gradient(115deg, var(--banner), color-mix(in srgb, var(--banner) 55%, #000));
 }
 
 .profile__actions {
@@ -60,9 +60,8 @@
   box-shadow: 0 0 0 3px var(--banner);
 }
 
-.profile__avatar img {
-  width: 58%;
-  height: 58%;
+.profile__avatar {
+  font-size: 2.8rem;
 }
 
 .profile__id {

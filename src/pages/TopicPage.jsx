@@ -1,6 +1,7 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { Link } from '../router/Router'
 import EventLocator from '../components/EventLocator'
+import TournamentRecap from '../components/TournamentRecap'
 import { useLanguage } from '../i18n/LanguageContext'
 import './ArticlesPage.css'
 import './MetagamePage.css'
@@ -66,6 +67,8 @@ export default function TopicPage({ topic }) {
           ))}
         </div>
       </div>
+
+      {topic === 'tournaments' && <TournamentRecap />}
     </section>
   )
 }

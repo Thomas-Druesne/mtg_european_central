@@ -1,7 +1,7 @@
-// Formats couverts par MTGTop8 (source du metagame), en 2 familles. Descriptions en fr/en, repli sur l'anglais.
+// Formats couverts par MTGTop8 (source du metagame), en 4 familles : compétitifs, old-school, singleton et Arena. Descriptions en fr/en, repli sur l'anglais.
 // `slug` : page /metagame/<slug> et fichier public/data/metagame/<slug>.json. `top8` : code format MTGTop8.
 // `art` : illustration (art_crop) de la carte emblématique, servie par le CDN Scryfall.
-export const metagameGroups = [
+const sources = [
   {
     key: 'classic',
     formats: [
@@ -167,6 +167,17 @@ export const metagameGroups = [
       },
     ],
   },
+]
+
+// Les formats « classiques » de la source sont répartis en trois parties ; Arena reste à part.
+const OLD_SCHOOL = ['legacy', 'vintage', 'premodern']
+const SINGLETON = ['duel-commander', 'cedh']
+const [classic, arena] = sources
+export const metagameGroups = [
+  { key: 'classic', formats: classic.formats.filter((f) => ![...OLD_SCHOOL, ...SINGLETON].includes(f.slug)) },
+  { key: 'oldschool', formats: OLD_SCHOOL.map((slug) => classic.formats.find((f) => f.slug === slug)) },
+  { key: 'singleton', formats: SINGLETON.map((slug) => classic.formats.find((f) => f.slug === slug)) },
+  arena,
 ]
 
 export const metagameFormats = metagameGroups.flatMap((g) => g.formats)

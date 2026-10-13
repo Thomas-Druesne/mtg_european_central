@@ -46,6 +46,7 @@ const toCard = (card) => ({
   rarity: card.rarity,
   image: imageOf(card),
   previewedAt: card.preview?.previewed_at || card.released_at,
+  previewed: Boolean(card.preview?.previewed_at), // faux : carte d'une extension déjà complète, sans annonce datée
   source: card.preview?.source || null,
   sourceUri: card.preview?.source_uri || null,
   url: card.scryfall_uri,

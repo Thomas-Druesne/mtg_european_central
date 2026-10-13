@@ -284,3 +284,11 @@ ul.deck-spoiler {
   right: 6%;
   transform: none;
 }
+
+.deck-card__set {
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  filter: invert(0.75);
+}

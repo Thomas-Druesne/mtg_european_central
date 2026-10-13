@@ -1,7 +1,7 @@
-import { Search, CircleUserRound, Menu } from 'lucide-react'
+import { Search, Menu } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
-import { Link } from '../router/Router'
+import UserMenu from './UserMenu'
 import { useLanguage } from '../i18n/LanguageContext'
 import './Topbar.css'
 
@@ -20,9 +20,7 @@ export default function Topbar({ onMenu }) {
       <div className="topbar__right">
         <ThemeToggle />
         <LanguageSwitcher />
-        <Link to="/account" className="topbar__user" aria-label={t.account} title={t.account}>
-          <CircleUserRound size={24} />
-        </Link>
+        <UserMenu />
       </div>
     </header>
   )

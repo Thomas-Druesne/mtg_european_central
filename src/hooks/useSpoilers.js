@@ -11,7 +11,8 @@ export default function useSpoilers() {
     () =>
       sets
         .flatMap((set) => set.cards.map((card) => ({ ...card, setName: set.name, setCode: set.code, setIcon: set.icon })))
-        .sort((a, b) => new Date(b.previewedAt) - new Date(a.previewedAt)),
+        // Les vraies annonces d'abord (les plus récentes en tête) ; les cartes sans date d'annonce, comme Star Trek, passent après.
+        .sort((a, b) => Boolean(b.previewed) - Boolean(a.previewed) || new Date(b.previewedAt) - new Date(a.previewedAt)),
     [sets],
   )
 

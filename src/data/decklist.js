@@ -55,6 +55,12 @@ async function typed(main, side) {
       type,
       id: card.id,
       set: card.set?.toUpperCase(),
+      setName: card.set_name,
+      artist: card.artist || front.artist,
+      // Sous-types (« Human Ninja » dans « Legendary Creature — Human Ninja »), couleurs et identité pour le regroupement.
+      subtype: (card.card_faces?.[0]?.type_line || card.type_line).split(' — ')[1] || '',
+      colors: card.colors || front.colors || [],
+      identity: card.color_identity || [],
       number: card.collector_number,
       image: card.image_uris?.normal || front.image_uris?.normal,
       // Pour les statistiques du deck (src/data/deckStats.js).

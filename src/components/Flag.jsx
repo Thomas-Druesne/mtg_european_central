@@ -26,37 +26,11 @@ const flags = {
       <rect y="0.5" width="3" height="1" fill="#f1bf00" />
     </>
   ),
-  RU: (
-    <>
-      <rect width="3" height="0.667" fill="#fff" />
-      <rect y="0.667" width="3" height="0.667" fill="#0039a6" />
-      <rect y="1.333" width="3" height="0.667" fill="#d52b1e" />
-    </>
-  ),
   NL: (
     <>
       <rect width="3" height="0.667" fill="#ae1c28" />
       <rect y="0.667" width="3" height="0.667" fill="#fff" />
       <rect y="1.333" width="3" height="0.667" fill="#21468b" />
-    </>
-  ),
-  PL: (
-    <>
-      <rect width="3" height="1" fill="#fff" />
-      <rect y="1" width="3" height="1" fill="#dc143c" />
-    </>
-  ),
-  UA: (
-    <>
-      <rect width="3" height="1" fill="#0057b7" />
-      <rect y="1" width="3" height="1" fill="#ffd700" />
-    </>
-  ),
-  RO: (
-    <>
-      <rect width="1" height="2" fill="#002b7f" />
-      <rect x="1" width="1" height="2" fill="#fcd116" />
-      <rect x="2" width="1" height="2" fill="#ce1126" />
     </>
   ),
   GB: (

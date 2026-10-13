@@ -6,6 +6,7 @@ import { fetchBans } from './fetch-bans.js'
 import { fetchRules } from './fetch-rules.js'
 import { fetchMetagame } from './fetch-metagame.js'
 import { fetchGoldfishMeta } from './fetch-goldfish-meta.js'
+import { fetchTournaments } from './fetch-tournaments.js'
 import { fetchSets } from './fetch-sets.js'
 import { fetchHeadlines } from './fetch-headlines.js'
 import { SCHEDULE, lastHour, lastSlot, nextHour, nextSlot } from './feeds.js'
@@ -46,6 +47,7 @@ const metagame = job('metagame', async ({ force = false } = {}) => {
   await fetchRules().catch((e) => console.error('[rules]', e.message))
   await fetchGoldfishMeta().catch((e) => console.error('[metagame]', e.message))
   await fetchMetagame({ force })
+  await fetchTournaments().catch((e) => console.error('[tournaments]', e.message))
 })
 
 // Exécute `run` à chaque créneau (voir SCHEDULE dans feeds.js), puis replanifie : le délai est recalculé à chaque fois, sans dérive.

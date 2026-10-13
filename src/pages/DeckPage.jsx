@@ -8,6 +8,7 @@ import DeckList from '../components/DeckList'
 import DeckStats from '../components/DeckStats'
 import { DeckHistory, DeckTokens } from '../components/DeckExtras'
 import Dropdown from '../components/Dropdown'
+import { usePrefs } from '../data/prefs'
 import { addOwned } from '../data/collection'
 import { addCardToDeck, rebuildDeck, setDeckArt, toggleFavorite, undoDeck, updateDeck, useDecks } from '../data/decks'
 import { addWish } from '../data/wishlist'
@@ -27,9 +28,10 @@ export default function DeckPage({ id }) {
   const { t, locale } = useLanguage()
   const d = t.decks
   const p = t.deckPage
+  const prefs = usePrefs()
   const decks = useDecks()
   const deck = decks[id]
-  const [view, setView] = useState('grid')
+  const [view, setView] = useState(prefs.view)
   const [state, setState] = useState({ list: null, error: false })
   const [editingText, setEditingText] = useState(false)
   const [description, setDescription] = useState(null) // null = pas en cours d'édition
@@ -102,10 +104,10 @@ export default function DeckPage({ id }) {
 
   // Nouvelle liste ou nouveau format : couleurs, illustration et nombres recalculés comme à la création.
   // Rien n'est enregistré tant qu'une carte n'est pas légale dans le format (voir trySaveDeck).
-  const rebuild = async (nextText, nextFormat = format) => {
+  const rebuild = async (nextText, nextFormat = format, extra) => {
     setBusy(true)
     try {
-      const res = await rebuildDeck(deck, nextText, nextFormat)
+      const res = await rebuildDeck(deck, nextText, nextFormat, extra)
       if (res.saved) {
         setPending(null)
         setRefused(null)
@@ -157,6 +159,11 @@ export default function DeckPage({ id }) {
     if (action === 'remove') return on(-1)
     if (action === 'removeAll') return on(-card.qty)
     if (action === 'move') return edit((m, s) => (side ? [tweak(m, name, card.qty), tweak(s, name, -card.qty)] : [tweak(m, name, -card.qty), tweak(s, name, card.qty)]))
+    // Commandant : défini (ou retiré) sur la carte, les couleurs et l'illustration du deck suivent.
+    if (action === 'commander') {
+      const res = await rebuild(text, format, { commander: deck.commander === name ? '' : name })
+      return res.saved || setRefused({ format, names: res.illegal })
+    }
     if (action === 'more') return setAddMore({ card, side, n: 2 })
     if (action === 'toDeck') return setToDeck(card)
     // Collection / wishlist : la fiche Scryfall complète de cette édition est nécessaire.
@@ -347,7 +354,7 @@ export default function DeckPage({ id }) {
           <p className="articles-page__status">{t.deck.loading}</p>
         ) : (
           <>
-            <DeckList list={list} view={view} format={format} onAction={onAction} />
+            <DeckList list={list} view={view} format={format} commander={COMMANDER_FORMATS.includes(format) ? deck.commander : ''} onAction={onAction} />
             <DeckTokens list={list} />
             <DeckHistory deck={deck} onUndo={undo} busy={busy} />
             <DeckStats list={list} />

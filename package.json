@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "npm install --no-audit --no-fund",
     "dev": "concurrently -n vite,rss -c red,blue \"vite\" \"node scripts/rss-scheduler.js\"",
-    "build": "node scripts/fetch-rss.js && node scripts/fetch-headlines.js && node scripts/fetch-spoilers.js && node scripts/fetch-bans.js && node scripts/fetch-sets.js && node scripts/fetch-rules.js && node scripts/fetch-goldfish-meta.js && node scripts/fetch-metagame.js && vite build",
+    "build": "node scripts/fetch-rss.js && node scripts/fetch-headlines.js && node scripts/fetch-spoilers.js && node scripts/fetch-bans.js && node scripts/fetch-sets.js && node scripts/fetch-rules.js && node scripts/fetch-goldfish-meta.js && node scripts/fetch-metagame.js && node scripts/fetch-tournaments.js && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "rss": "node scripts/fetch-rss.js",
@@ -16,7 +16,8 @@
     "sets": "node scripts/fetch-sets.js",
     "headlines": "node scripts/fetch-headlines.js",
     "rules": "node scripts/fetch-rules.js --force",
-    "metagame": "node scripts/fetch-goldfish-meta.js && node scripts/fetch-metagame.js --force"
+    "metagame": "node scripts/fetch-goldfish-meta.js && node scripts/fetch-metagame.js --force && node scripts/fetch-tournaments.js",
+    "tournaments": "node scripts/fetch-tournaments.js"
   },
   "dependencies": {
     "lucide-react": "^1.52.0",

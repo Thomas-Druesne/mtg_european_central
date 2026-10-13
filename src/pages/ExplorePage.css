@@ -134,6 +134,13 @@
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.xp-card:hover,
+.xp-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.4);
 }
 
 /* Vignette : illustration plein cadre sous un voile sombre, titre et format en haut, couleurs en bas à gauche */
@@ -148,24 +155,32 @@
   min-height: 250px;
   padding: 16px 16px 44px;
   overflow: hidden;
-  background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.78)),
-    var(--art, none) center 30% / cover,
-    var(--bg-card);
+  isolation: isolate;
+  background: var(--bg-card);
   border: none;
   border-radius: 0;
   color: #fff;
   text-align: left;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-.xp-tile:hover,
-.xp-tile:focus-visible {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 0.4);
-  outline: none;
+/* Seule l'image bouge : les textes restent en place */
+.xp-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.78)),
+    var(--art, none) center 30% / cover;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.xp-card:hover .xp-tile::before,
+.xp-tile:focus-visible::before {
+  transform: scale(1.07);
+}
+
+
 
 .xp-tile strong {
   font-family: var(--font-title);
@@ -257,12 +272,12 @@
   font-weight: 600;
 }
 
-.xp-creator img {
-  width: 20px;
-  height: 20px;
-  padding: 3px;
-  background: var(--bg-card);
-  border-radius: 50%;
+.xp-creator .avatar {
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  text-shadow: none;
 }
 
 .xp-creator time {

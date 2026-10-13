@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownUp, Clock, Eye, Heart, ListFilter, MessageCircle, RotateCcw, Search } from 'lucide-react'
 import { Link } from '../router/Router'
+import Avatar from '../components/Avatar'
 import Dialog from '../components/Dialog'
 import DeckModal from '../components/DeckModal'
 import Dropdown from '../components/Dropdown'
 import { addComment, addView, deleteComment, toggleLike, useComments, useLikes, useViews } from '../data/community'
 import { useDecks } from '../data/decks'
-import { EMPTY_FILTER, DAY_MS, NEW_DAYS, SORTS, matchesDeck } from '../data/explore'
+import { EMPTY_FILTER, ago, DAY_MS, NEW_DAYS, SORTS, matchesDeck } from '../data/explore'
 import { FORMATS } from '../data/formats'
 import { matchesWords } from '../data/scryfall'
 import { useProfile } from '../data/profile'
@@ -33,7 +34,7 @@ const entry = (deck, profile, casual) => ({
   art: deck.art,
   colors: deck.colors || [],
   player: profile.name,
-  emblem: profile.emblem || 'R',
+  avatar: profile.avatar,
   formatKey: deck.format,
   format: formatName(deck.format) || casual,
   own: true,
@@ -67,7 +68,7 @@ export default function ExplorePage() {
     return () => clearInterval(id)
   }, [])
 
-  const mine = useMemo(() => Object.values(own).map((d) => entry(d, { name: author, emblem: profile.emblem }, t.decks.casual)), [own, author, profile.emblem, t.decks.casual])
+  const mine = useMemo(() => Object.values(own).map((d) => entry(d, { name: author, avatar: profile.avatarImage }, t.decks.casual)), [own, author, profile.avatarImage, t.decks.casual])
   const pool = tab === 'mine' ? mine : tab === 'liked' ? Object.values(likes).filter((d) => d.ts) : mine.filter((d) => d.isPublic)
 
   const results = useMemo(
@@ -81,12 +82,6 @@ export default function ExplorePage() {
     setDraft(EMPTY_FILTER)
     setQuery('')
     setShown(PAGE)
-  }
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
-  const ago = (ts) => {
-    const s = (ts - now) / 1000
-    for (const [unit, size] of [['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit)
-    return rtf.format(0, 'minute')
   }
   const openDeck = (d) => {
     addView(d.key)
@@ -175,11 +170,11 @@ export default function ExplorePage() {
               </div>
               <div className="xp-creator">
                 <span>
-                  <img src={symbol(d.emblem || 'R')} alt="" />
+                  <Avatar image={d.avatar} name={d.player} />
                   {d.player}
                 </span>
                 <time dateTime={new Date(d.ts).toISOString()} title={new Date(d.ts).toLocaleString()}>
-                  <Clock size={12} /> {ago(d.ts)}
+                  <Clock size={12} /> {ago(d.ts, locale, now)}
                 </time>
               </div>
             </li>

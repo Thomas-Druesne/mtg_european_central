@@ -1,0 +1,102 @@
+.recap__intro,
+.recap__empty {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.recap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recap li + li {
+  margin-top: 2px;
+}
+
+.recap a {
+  display: grid;
+  grid-template-columns: 64px 130px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--bg-elev);
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.recap a:hover,
+.recap a:focus-visible {
+  background: var(--bg-card);
+  color: var(--accent);
+  outline: none;
+}
+
+.recap time {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.recap strong {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recap__format {
+  justify-self: start;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.recap__format--standard { border-color: #c4202f; background: rgb(196 32 47 / 0.15); }
+.recap__format--pioneer { border-color: #1f6fd0; background: rgb(31 111 208 / 0.15); }
+.recap__format--modern { border-color: #1f8a4c; background: rgb(31 138 76 / 0.15); }
+.recap__format--legacy { border-color: #7a4fb0; background: rgb(122 79 176 / 0.15); }
+.recap__format--vintage { border-color: #0b7285; background: rgb(11 114 133 / 0.15); }
+.recap__format--pauper,
+.recap__format--peasant { border-color: #7a8190; background: rgb(122 129 144 / 0.15); }
+.recap__format--premodern { border-color: #1f8a6c; background: rgb(31 138 108 / 0.15); }
+.recap__format--duel-commander,
+.recap__format--cedh { border-color: #d98a1f; background: rgb(217 138 31 / 0.15); }
+
+.recap__players {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .recap a {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .recap__format {
+    grid-column: 2;
+  }
+
+  .recap strong {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+
+  .recap a > svg {
+    display: none;
+  }
+}

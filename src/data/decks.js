@@ -122,7 +122,7 @@ export const deckForm = (deck, text, format, extra = {}) => {
     ...extra,
   }
 }
-export const rebuildDeck = (deck, text, format = deck.format) => trySaveDeck(deckForm(deck, text, format), deck)
+export const rebuildDeck = (deck, text, format = deck.format, extra) => trySaveDeck(deckForm(deck, text, format, extra), deck)
 
 // Annule la dernière modification : liste, format et commandant reviennent à l'état gardé dans l'historique.
 export async function undoDeck(id) {

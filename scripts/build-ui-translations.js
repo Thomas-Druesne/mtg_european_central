@@ -1,12 +1,12 @@
 // Génère src/i18n/extra.js : traduction automatique (Google, comme pour les articles) des textes de l'interface
-// vers les langues ajoutées au menu : node scripts/build-ui-translations.js [ru pl uk ro nl]
+// vers les langues ajoutées au menu : node scripts/build-ui-translations.js [nl]
 // Les textes qui sont des fonctions (pluriels, phrases à trous) restent ceux de l'anglais tant qu'ils ne sont pas traduits à la main.
 import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { translations } from '../src/i18n/translations.js'
 import { translateMany } from './translate.js'
 
-const EXTRA = process.argv.slice(2).length ? process.argv.slice(2) : ['ru', 'pl', 'uk', 'ro', 'nl']
+const EXTRA = process.argv.slice(2).length ? process.argv.slice(2) : ['nl']
 const source = translations.en
 
 const strings = new Set()
