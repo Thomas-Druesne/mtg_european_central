@@ -70,6 +70,12 @@ export const removeCopies = (id, n) => {
   store.set(next)
 }
 
+// Fixe le nombre d'exemplaires d'une carte possédée (au moins 1 : pour la retirer, voir removeCopies).
+export const setCopies = (id, n) => {
+  const next = { ...store.get() }
+  if (next[id]) store.set({ ...next, [id]: { ...next[id], qty: Math.max(1, Math.floor(n)) } })
+}
+
 // Autre édition choisie pour une carte possédée : quantité et détails suivent.
 export const swapOwned = (oldId, card) => {
   const next = { ...store.get() }

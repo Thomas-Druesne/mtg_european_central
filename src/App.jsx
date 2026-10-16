@@ -17,6 +17,8 @@ import CollectionPage from './pages/CollectionPage'
 import WishlistPage from './pages/WishlistPage'
 import AccountPage from './pages/AccountPage'
 import SettingsPage from './pages/SettingsPage'
+import TournamentPage from './pages/TournamentPage'
+import GoldfishPage from './pages/GoldfishPage'
 import DecksPage from './pages/DecksPage'
 import ExplorePage from './pages/ExplorePage'
 import DeckPage from './pages/DeckPage'
@@ -34,6 +36,7 @@ const pages = {
   '/wishlist': <WishlistPage />,
   '/account': <AccountPage />,
   '/login': <AccountPage login />,
+  '/goldfishing': <GoldfishPage />,
   '/decks': <ExplorePage />,
   '/deckbuilding': <DecksPage />,
   '/edh': <TopicPage key="edh" topic="edh" />,
@@ -66,6 +69,8 @@ export default function App() {
         <main>
           {pathname === '/cards' ? (
             <SetListPage />
+          ) : pathname.startsWith('/tournaments/') ? (
+            <TournamentPage key={pathname} id={pathname.split('/')[2]} />
           ) : pathname.startsWith('/account/') ? (
             <SettingsPage key={pathname} section={pathname.split('/')[2]} />
           ) : pathname.startsWith('/decks/') ? (

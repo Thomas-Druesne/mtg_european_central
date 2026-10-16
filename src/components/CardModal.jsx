@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Folder, Heart, HeartOff, Layers, Minus, Plus, Search, ShoppingCart, X } from 'lucide-react'
-import { addCopies, moveToFolder, qtyOf, removeCopies, swapOwned, useCollFolders, useOwned } from '../data/collection'
+import { addCopies, moveToFolder, qtyOf, removeCopies, setCopies, swapOwned, useCollFolders, useOwned } from '../data/collection'
 import Dropdown from './Dropdown'
 import ManaSymbols from './ManaSymbols'
 import PrintingsModal from './PrintingsModal'
@@ -97,6 +97,7 @@ export default function CardModal({ cards, index, onChange, onClose }) {
   const [printingsOpen, setPrintingsOpen] = useState(false)
   const [ask, setAsk] = useState(null) // null | { mode: 'add' | 'remove', n, folder }
   const ownWrap = useRef(null)
+  const wishWrap = useRef(null)
   const [state, setState] = useState({ key: null, card: null, error: false })
   const ref = cards[index]
   const { id, name } = ref
@@ -109,7 +110,7 @@ export default function CardModal({ cards, index, onChange, onClose }) {
   // Le petit menu « Combien ? » se ferme au clic en dehors de lui (et du bouton qui l'ouvre).
   useEffect(() => {
     if (!ask) return
-    const away = (e) => !ownWrap.current?.contains(e.target) && setAsk(null)
+    const away = (e) => !ownWrap.current?.contains(e.target) && !wishWrap.current?.contains(e.target) && setAsk(null)
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
   }, [ask])
@@ -261,7 +262,7 @@ export default function CardModal({ cards, index, onChange, onClose }) {
                   {owned[card.id] ? <Minus size={16} /> : <Plus size={16} />}
                   {owned[card.id] ? t.cardModal.removeOwned : t.cardModal.addOwned}
                 </button>
-                {ask && <HowMany ask={ask} setAsk={setAsk} max={ask.mode === 'remove' ? qtyOf(owned[card.id]) : Infinity} onConfirm={(n) => (ask.mode === 'add' ? addCopies(card, n, ask.folder) : removeCopies(card.id, n))} folders={ask.mode === 'add' ? folders : []} />}
+                {ask && ask.mode !== 'wish' && <HowMany ask={ask} setAsk={setAsk} max={ask.mode === 'remove' ? qtyOf(owned[card.id]) : Infinity} onConfirm={(n) => (ask.mode === 'add' ? addCopies(card, n, ask.folder) : removeCopies(card.id, n))} folders={ask.mode === 'add' ? folders : []} />}
               </div>
               {/* Carte déjà possédée : choix du dossier où elle est rangée */}
               {owned[card.id] && folders.length > 0 && (
@@ -281,10 +282,42 @@ export default function CardModal({ cards, index, onChange, onClose }) {
                   <Layers size={16} /> {t.cardModal.switchVersion}
                 </button>
               )}
-              <button type="button" className={`card-modal__own ${wished[card.id] ? 'is-remove' : 'is-wish'}`} onClick={() => (wished[card.id] ? removeWish(card.id) : addWish(card))} aria-pressed={Boolean(wished[card.id])}>
-                {wished[card.id] ? <HeartOff size={16} /> : <Heart size={16} />}
-                {wished[card.id] ? t.cardModal.removeWish : t.cardModal.addWish}
-              </button>
+              {/* Carte possédée : nombre d'exemplaires, modifiable avec − / + ou en tapant le nombre */}
+              {owned[card.id] && (
+                <div className="own-qty">
+                  <span>{t.cardModal.copies}</span>
+                  <div className="how-many__stepper">
+                    <button type="button" onClick={() => setCopies(card.id, qtyOf(owned[card.id]) - 1)} disabled={qtyOf(owned[card.id]) <= 1} aria-label={t.cardModal.less}>
+                      <Minus size={15} />
+                    </button>
+                    <input
+                      key={qtyOf(owned[card.id])}
+                      type="number"
+                      min="1"
+                      defaultValue={qtyOf(owned[card.id])}
+                      onChange={(e) => Number(e.target.value) >= 1 && setCopies(card.id, Number(e.target.value))}
+                      onFocus={(e) => e.target.select()}
+                      aria-label={t.cardModal.copies}
+                    />
+                    <button type="button" onClick={() => setCopies(card.id, qtyOf(owned[card.id]) + 1)} aria-label={t.cardModal.more}>
+                      <Plus size={15} />
+                    </button>
+                  </div>
+                </div>
+              )}
+              {/* Wishlist : « Combien ? » avant d'ajouter */}
+              <div className="own-wrap" ref={wishWrap}>
+                <button
+                  type="button"
+                  className={`card-modal__own ${wished[card.id] ? 'is-remove' : 'is-wish'}`}
+                  onClick={() => (wished[card.id] ? removeWish(card.id) : setAsk(ask?.mode === 'wish' ? null : { mode: 'wish', n: 1, folder: '' }))}
+                  aria-pressed={Boolean(wished[card.id])}
+                >
+                  {wished[card.id] ? <HeartOff size={16} /> : <Heart size={16} />}
+                  {wished[card.id] ? t.cardModal.removeWish : t.cardModal.addWish}
+                </button>
+                {ask?.mode === 'wish' && <HowMany ask={ask} setAsk={setAsk} max={Infinity} onConfirm={(n) => addWish(card, n)} folders={[]} />}
+              </div>
             </aside>
           </div>
         )}

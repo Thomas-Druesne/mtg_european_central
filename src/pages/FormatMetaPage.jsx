@@ -46,7 +46,7 @@ export default function FormatMetaPage({ format, archetype = null }) {
   const { data, loading } = useData(`/data/metagame/${format.slug}.json`, EMPTY)
   const { t, locale } = useLanguage()
   const [period, setPeriod] = useState(14)
-  const [excludeBanned, setExcludeBanned] = useState(true)
+  const [excludeBanned, setExcludeBanned] = useState(false) // par défaut, les bans ne comptent pas : on analyse tous les decks de la période
   // Recherche propre à chaque vue (archétypes / decks d'un archétype) : vidée en changeant de vue.
   const [search, setSearch] = useState({ archetype, q: '' })
   const query = search.archetype === archetype ? search.q : ''
@@ -180,6 +180,7 @@ export default function FormatMetaPage({ format, archetype = null }) {
       {arch ? (
         <>
           {!archDecks.length && <p className="articles-page__status">{t.deck.none}</p>}
+          {archDecks.length > 0 && <p className="articles-page__status">{t.deck.count(archDecks.length)}</p>}
           <ul className="deck-rows">
             {archDecks.map((d) => (
               <li key={d.id}>
@@ -207,7 +208,7 @@ export default function FormatMetaPage({ format, archetype = null }) {
         </>
       ) : (
         <>
-          {!loading && !visible.length && <p className="articles-page__status">{t.standardMeta.empty}</p>}
+          {!loading && !visible.length && <p className="articles-page__status">{data.updatedAt ? t.standardMeta.emptyPeriod : t.standardMeta.empty}</p>}
           <ol className="std-meta__list">
             {visible.map((r) => {
               const content = (

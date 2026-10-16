@@ -166,15 +166,19 @@ export default function DeckPage({ id }) {
     }
     if (action === 'more') return setAddMore({ card, side, n: 2 })
     if (action === 'toDeck') return setToDeck(card)
-    // Collection / wishlist : la fiche Scryfall complète de cette édition est nécessaire.
+    // Collection / wishlist : on demande d'abord le nombre d'exemplaires.
+    if (action === 'collection' || action === 'wish') return setAddMore({ card, side, n: 1, kind: action })
+  }
+  // Ajoute n exemplaires à la collection ou à la wishlist (la fiche Scryfall complète de cette édition est nécessaire).
+  const addTo = async (kind, card, n) => {
     const full = card.id && (await lookupCards([{ id: card.id }])).get(card.id)
     if (!full) return
-    if (action === 'collection') {
-      addOwned(full, { qty: 1, condition: 'NM', lang: 'en', finish: full.finishes?.[0] || 'nonfoil', paid: null, place: 'paper', notes: '', alter: false, playtest: false, folder: '' })
-      flash(p.menu.done(name, p.menu.inCollection))
-    } else if (action === 'wish') {
-      addWish(full)
-      flash(p.menu.done(name, p.menu.inWish))
+    if (kind === 'collection') {
+      addOwned(full, { qty: n, condition: 'NM', lang: 'en', finish: full.finishes?.[0] || 'nonfoil', paid: null, place: 'paper', notes: '', alter: false, playtest: false, folder: '' })
+      flash(p.menu.done(card.name, p.menu.inCollection))
+    } else {
+      addWish(full, n)
+      flash(p.menu.done(card.name, p.menu.inWish))
     }
   }
   const sendToDeck = async (target) => {
@@ -363,14 +367,15 @@ export default function DeckPage({ id }) {
       </div>
 
       {addMore && (
-        <Dialog title={p.menu.addMore.replace('…', '')} onClose={() => setAddMore(null)} closeLabel={t.cardModal.close}>
+        <Dialog title={(addMore.kind === 'collection' ? p.menu.toCollection : addMore.kind === 'wish' ? p.menu.toWish : p.menu.addMore).replace('…', '')} onClose={() => setAddMore(null)} closeLabel={t.cardModal.close}>
           <form
             className="decks-form"
             onSubmit={(e) => {
               e.preventDefault()
               const n = Math.max(1, Math.floor(Number(e.currentTarget.elements.n.value)) || 1)
               e.currentTarget.closest('dialog')?.close()
-              onAction('add', addMore.card, addMore.side, n)
+              if (addMore.kind) addTo(addMore.kind, addMore.card, n)
+              else onAction('add', addMore.card, addMore.side, n)
             }}
           >
             <label>
@@ -419,7 +424,7 @@ export default function DeckPage({ id }) {
       )}
 
       {editingText && (
-        <Dialog title={p.bulkEdit} onClose={() => (setEditingText(false), setBulkError(null))} closeLabel={t.cardModal.close}>
+        <Dialog title={p.bulkEdit} onClose={() => (setEditingText(false), setBulkError(null))} closeLabel={t.cardModal.close} saveOnDismiss>
           <form
             className="decks-form"
             onSubmit={async (e) => {

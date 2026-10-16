@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { Link } from '../router/Router'
+import { navItems } from '../data/navigation'
 import { useLanguage } from '../i18n/LanguageContext'
 import './Footer.css'
 
@@ -7,24 +8,8 @@ import './Footer.css'
 const columns = (t) => [
   {
     title: t.footer.explore,
-    links: [
-      [t.nav.articles, '/articles'],
-      [t.nav.spoilers, '/spoilers'],
-      [t.nav.bans, '/bans'],
-      [t.nav.meta, '/metagame'],
-      [t.nav.rules, '/rules'],
-    ],
-  },
-  {
-    title: t.footer.formats,
-    links: [
-      ['Standard', '/metagame/standard'],
-      ['Pioneer', '/metagame/pioneer'],
-      ['Modern', '/metagame/modern'],
-      ['Legacy', '/metagame/legacy'],
-      ['Pauper', '/metagame/pauper'],
-      ['Duel Commander', '/metagame/duel-commander'],
-    ],
+    wide: true,
+    links: navItems.filter((item) => item.to).map((item) => [t.nav[item.key], item.to]),
   },
   {
     title: t.footer.resources,
@@ -66,7 +51,7 @@ export default function Footer() {
         </div>
 
         {columns(t).map((col) => (
-          <nav key={col.title} className="footer__col" aria-label={col.title}>
+          <nav key={col.title} className={`footer__col${col.wide ? ' footer__col--wide' : ''}`} aria-label={col.title}>
             <h3>{col.title}</h3>
             <ul>
               {col.links.map(([label, url]) => (

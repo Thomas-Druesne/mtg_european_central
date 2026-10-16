@@ -81,7 +81,7 @@ export default function AddToCollection({ onClose, defaultFolder = '' }) {
   const finishes = card?.finishes?.length ? card.finishes : ['nonfoil']
 
   return (
-    <Dialog title={a.title} onClose={onClose} closeLabel={t.cardModal.close} wide>
+    <Dialog title={a.title} onClose={onClose} closeLabel={t.cardModal.close} wide beforeDismiss={() => card && (save(false), false)}>
       <div ref={root} className="add">
         {!card && (
           <>

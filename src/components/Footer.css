@@ -6,7 +6,7 @@
 
 .footer__main {
   display: grid;
-  grid-template-columns: 1.6fr repeat(4, 1fr);
+  grid-template-columns: 1.6fr 2fr 1fr 1fr;
   gap: 32px;
   max-width: 1280px;
   margin: 0 auto;
@@ -48,6 +48,18 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Colonne « Explorer » : les liens se répartissent sur deux colonnes */
+.footer__col--wide ul {
+  display: block;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.footer__col--wide li {
+  margin-bottom: 10px;
+  break-inside: avoid;
 }
 
 .footer__col a {
@@ -97,7 +109,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .footer__brand {
+  .footer__brand,
+  .footer__col--wide {
     grid-column: 1 / -1;
   }
 }

@@ -53,6 +53,8 @@ async function typed(main, side) {
     const front = card.card_faces?.[0] || card
     return {
       type,
+      // Seules les créatures légendaires peuvent être définies comme commandant.
+      legendary: line.includes('legendary'),
       id: card.id,
       set: card.set?.toUpperCase(),
       setName: card.set_name,

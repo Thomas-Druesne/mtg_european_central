@@ -87,7 +87,7 @@
 .deck-preview {
   position: fixed;
   z-index: 2;
-  width: 220px;
+  width: 320px;
   border-radius: 4.75% / 3.5%;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
   pointer-events: none;
@@ -291,4 +291,12 @@ ul.deck-spoiler {
   margin-left: 6px;
   vertical-align: -2px;
   filter: invert(0.75);
+}
+
+/* Appui long sur mobile : pas de menu ni de sélection de texte du navigateur par-dessus le nôtre */
+.deck-card,
+.deck-visual__card {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }

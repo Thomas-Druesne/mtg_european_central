@@ -506,7 +506,7 @@ export default function CollectionPage() {
       {adding && <AddToCollection onClose={() => setAdding(false)} defaultFolder={shelf === 'all' ? '' : shelf} />}
 
       {folderOpen && (
-        <Dialog title={x.newFolder} onClose={() => setFolderOpen(false)} closeLabel={t.cardModal.close}>
+        <Dialog title={x.newFolder} onClose={() => setFolderOpen(false)} closeLabel={t.cardModal.close} saveOnDismiss>
           <form
             className="decks-form"
             onSubmit={(e) => {

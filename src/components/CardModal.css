@@ -619,3 +619,18 @@
 .own-folder {
   margin-top: 8px;
 }
+
+/* Nombre d'exemplaires d'une carte possédée */
+.own-qty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.own-qty > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}

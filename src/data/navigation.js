@@ -13,7 +13,7 @@ export const navItems = [
   { key: 'wishlist', icon: Heart, to: '/wishlist' },
   { key: 'decks', icon: BookCopy, to: '/decks' },
   { key: 'deckbuilding', icon: PencilRuler, to: '/deckbuilding' },
-  { key: 'goldfishing', icon: Fish, wip: true },
+  { key: 'goldfishing', icon: Fish, to: '/goldfishing' },
   { key: 'meta', icon: Boxes, to: '/metagame' },
   { key: 'edh', icon: Deckbox, to: '/edh' },
   { key: 'limited', icon: Booster, to: '/draft-sealed' },

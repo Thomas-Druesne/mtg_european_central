@@ -494,13 +494,13 @@ export default function DecksPage() {
       )}
 
       {editing && (
-        <Dialog title={editing.deck ? d.editTitle : d.newDeck} onClose={() => setEditing(null)} closeLabel={t.cardModal.close}>
+        <Dialog title={editing.deck ? d.editTitle : d.newDeck} onClose={() => setEditing(null)} closeLabel={t.cardModal.close} saveOnDismiss>
           <DeckForm initial={editing.form} folders={folders} saving={saving} onSubmit={submit} d={d} refused={editing.illegal?.length ? t.deckPage.refused(formatName(editing.illegalFormat) || d.casual, editing.illegal.join(', ')) : null} />
         </Dialog>
       )}
 
       {folderOpen && (
-        <Dialog title={d.newFolder} onClose={() => setFolderOpen(false)} closeLabel={t.cardModal.close}>
+        <Dialog title={d.newFolder} onClose={() => setFolderOpen(false)} closeLabel={t.cardModal.close} saveOnDismiss>
           <form
             className="decks-form"
             onSubmit={(e) => {

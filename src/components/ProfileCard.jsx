@@ -83,7 +83,7 @@ export default function ProfileCard() {
       </div>
 
       {editing && (
-        <Dialog title={p.edit} onClose={() => setEditing(null)} closeLabel={t.cardModal.close}>
+        <Dialog title={p.edit} onClose={() => setEditing(null)} closeLabel={t.cardModal.close} saveOnDismiss>
           <form className="decks-form" onSubmit={submit}>
             <label>
               <span>{p.name}</span>

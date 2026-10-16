@@ -16,12 +16,14 @@ import './DeckModal.css'
  * `onAction(action, carte, réserve ?)` (decks modifiables) : active le clic droit et les raccourcis Alt+1 / Alt+2 / Alt+3.
  */
 export default function DeckList({ list, view = 'text', format = null, commander = '', onAction }) {
-  const { t, locale } = useLanguage()
+  const { t, lang, locale } = useLanguage()
   const prefs = usePrefs()
   const [preview, setPreview] = useState(null)
   const [open, setOpen] = useState(null)
   const [menu, setMenu] = useState(null) // { card, x, y }
   const hovered = useRef(null)
+  const press = useRef(null) // appui long (mobile) en attente
+  const longPressed = useRef(false) // le clic qui suit un appui long ne doit pas ouvrir la carte
   const m = t.deckPage.menu
   const inSide = (c) => list.side.includes(c)
 
@@ -47,11 +49,12 @@ export default function DeckList({ list, view = 'text', format = null, commander
     { key: 'remove', label: m.removeOne, shortcut: 'Alt+2', danger: true },
     { key: 'removeAll', label: m.removeAll, danger: true },
     'sep',
-    ...(COMMANDER_FORMATS.includes(format) && !inSide(c) ? [{ key: 'commander', label: c.name === commander ? m.unsetCommander : m.setCommander }] : []),
+    ...(COMMANDER_FORMATS.includes(format) && !inSide(c) && (c.name === commander || (c.legendary && c.type === 'creature')) ? [{ key: 'commander', label: c.name === commander ? m.unsetCommander : m.setCommander }] : []),
     { key: 'move', label: inSide(c) ? m.toMain : m.toSide, shortcut: 'Alt+3' },
     { key: 'toDeck', label: m.toDeck },
     { key: 'collection', label: m.toCollection },
     { key: 'wish', label: m.toWish },
+    { key: 'buy', label: m.buy },
   ]
   // Propriétés communes aux cartes des deux vues : clic droit et survol.
   const menuProps = (c) => ({
@@ -62,6 +65,21 @@ export default function DeckList({ list, view = 'text', format = null, commander
           setMenu({ card: c, x: e.clientX, y: e.clientY })
         }
       : undefined,
+    // Appui long (mobile) : même menu que le clic droit.
+    onTouchStart: onAction
+      ? (e) => {
+          const { clientX: x, clientY: y } = e.touches[0]
+          clearTimeout(press.current)
+          press.current = setTimeout(() => {
+            longPressed.current = true
+            setPreview(null)
+            setMenu({ card: c, x, y })
+          }, 500)
+        }
+      : undefined,
+    onTouchMove: () => clearTimeout(press.current),
+    onTouchEnd: () => clearTimeout(press.current),
+    onTouchCancel: () => clearTimeout(press.current),
     onPointerEnter: () => (hovered.current = c),
     onPointerLeave: () => (hovered.current = null),
   })
@@ -107,6 +125,7 @@ export default function DeckList({ list, view = 'text', format = null, commander
   const formatName = FORMATS.find(([k]) => k === format)?.[1] || format
   const why = (c) => (illegal(c) ? `${t.cardModal.status[c.legal[format]] || t.cardModal.status.not_legal} · ${formatName}` : undefined)
   const openCard = (c) => {
+    if (longPressed.current) return void (longPressed.current = false)
     setPreview(null)
     setOpen(browse.indexOf(c))
   }
@@ -174,8 +193,8 @@ export default function DeckList({ list, view = 'text', format = null, commander
           alt=""
           className="deck-preview"
           style={{
-            left: preview.x + 260 > window.innerWidth ? preview.x - 240 : preview.x + 20,
-            top: Math.min(preview.y - 40, window.innerHeight - 350),
+            left: preview.x + 360 > window.innerWidth ? preview.x - 340 : preview.x + 20,
+            top: Math.max(8, Math.min(preview.y - 40, window.innerHeight - 460)),
           }}
         />
       )}
@@ -187,6 +206,8 @@ export default function DeckList({ list, view = 'text', format = null, commander
           onSelect={(action) => {
             const { card } = menu
             setMenu(null)
+            // Achat : recherche de la carte sur Cardmarket, dans la langue du site (anglais par défaut).
+            if (action === 'buy') return window.open(`https://www.cardmarket.com/${['fr', 'de', 'es', 'it'].includes(lang) ? lang : 'en'}/Magic/Products/Search?searchString=${encodeURIComponent(card.name)}`, '_blank', 'noopener')
             onAction(action, card, inSide(card))
           }}
           onClose={() => setMenu(null)}

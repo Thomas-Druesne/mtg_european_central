@@ -249,7 +249,7 @@ function Security() {
       </aside>
 
       {editing !== null && (
-        <Dialog title={x.username} onClose={() => setEditing(null)} closeLabel={t.cardModal.close}>
+        <Dialog title={x.username} onClose={() => setEditing(null)} closeLabel={t.cardModal.close} saveOnDismiss>
           <form
             className="decks-form"
             onSubmit={(e) => {

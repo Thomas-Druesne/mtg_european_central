@@ -50,6 +50,14 @@ export function colorsFromName(name) {
   return sortColors(found)
 }
 
+// Noms de format dans les annonces Banned & Restricted de Wizards (bans.json) pour chaque format du site.
+const BAN_NAMES = { 'Duel Commander': ['Commander', 'Duel Commander'], 'Commander (cEDH)': ['Commander'] }
+export function banDateFor(bans, formatName) {
+  const names = BAN_NAMES[formatName] || [formatName]
+  const hit = (bans?.announcements || []).find((a) => a.changes.some((c) => names.includes(c.format)))
+  return hit?.date || null
+}
+
 const fmt = (d) => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`
 
 async function searchPage(format, page, start, end) {
@@ -228,7 +236,7 @@ async function fetchFormat({ name: formatName, slug, top8 }, force) {
     JSON.stringify({
       updatedAt: end.toISOString(),
       source: 'MTGTop8',
-      banDate: bans?.banDate || null,
+      banDate: banDateFor(bans, formatName),
       archetypes,
       events,
       decks: decks.map((d) => [d.day, index.get(d.name), d.id, d.player, eventIndex.get(d.eventId), d.rank]),
