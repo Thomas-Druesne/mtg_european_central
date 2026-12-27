@@ -81,6 +81,9 @@ async function typed(main, side) {
   return { main: withInfo(main), side: withInfo(side) }
 }
 
+let lists
+const embedded = () => (lists ??= fetch('/data/decklists.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})))
+
 // Deck classé (MTGTop8, via le relais /mtgtop8 de vite.config.js) ou deck de l'utilisateur (`text`).
 export function loadDeck({ id, text }) {
   const key = text ?? id
@@ -88,9 +91,13 @@ export function loadDeck({ id, text }) {
     const load = (async () => {
       let raw = text
       if (raw === undefined) {
-        const res = await fetch(`/mtgtop8/mtgo?d=${id}`)
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        raw = await res.text()
+        // Listes embarquées d'abord (scripts/fetch-decklists.js) : en ligne, il n'y a pas de relais.
+        raw = (await embedded())[id]
+        if (!raw) {
+          const res = await fetch(`/mtgtop8/mtgo?d=${id}`)
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          raw = await res.text()
+        }
       }
       const [main = [], side = []] = parseDecklist(raw)
       if (!main.length) throw new Error('empty')

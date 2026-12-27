@@ -1,5 +1,6 @@
-import { Search, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
+import SiteSearch from './SiteSearch'
 import ThemeToggle from './ThemeToggle'
 import UserMenu from './UserMenu'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -13,10 +14,7 @@ export default function Topbar({ onMenu }) {
       <button className="topbar__menu" onClick={onMenu} aria-label={t.openMenu}>
         <Menu size={20} />
       </button>
-      <label className="topbar__search">
-        <input type="search" placeholder={t.searchPlaceholder} />
-        <Search size={16} />
-      </label>
+      <SiteSearch />
       <div className="topbar__right">
         <ThemeToggle />
         <LanguageSwitcher />

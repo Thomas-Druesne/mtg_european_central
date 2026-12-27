@@ -40,7 +40,19 @@ export default function DeckModal({ deck, onClose, children }) {
           </button>
         </header>
 
-        {state.error && <p className="card-modal__status">{t.deck.error}</p>}
+        {state.error && (
+          <p className="card-modal__status">
+            {t.deck.error}
+            {deck.url && (
+              <>
+                <br />
+                <a href={deck.url} target="_blank" rel="noreferrer">
+                  MTGTop8 ↗
+                </a>
+              </>
+            )}
+          </p>
+        )}
         {!list && !state.error && <p className="card-modal__status">{t.deck.loading}</p>}
 
         {list && (

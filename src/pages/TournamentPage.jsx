@@ -45,7 +45,7 @@ export default function TournamentPage({ id }) {
           <ol className="tour__list">
             {data.standings.map((s) => (
               <li key={s.deckId}>
-                <button type="button" onClick={() => setDeck({ id: s.deckId, title: `${s.deck} · ${s.player || '?'}`, subtitle: [data.name, t.deck.rank(s.rank), date].join(' · ') })}>
+                <button type="button" onClick={() => setDeck({ id: s.deckId, url: `https://www.mtgtop8.com/event?e=${id}&d=${s.deckId}`, title: `${s.deck} · ${s.player || '?'}`, subtitle: [data.name, t.deck.rank(s.rank), date].join(' · ') })}>
                   <span className="tour__rank">{s.rank}</span>
                   <strong>{s.deck}</strong>
                   <span className="tour__player">{s.player}</span>

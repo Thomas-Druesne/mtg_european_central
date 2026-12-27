@@ -99,7 +99,8 @@ export default function FormatMetaPage({ format, archetype = null }) {
             // Fichier pas encore ré-indexé : tournoi = simple nom, sans nombre de joueurs.
             const ev = data.events[e]
             const [, event = '', players = null] = Array.isArray(ev) ? ev : [null, ev || '']
-            return { day, id, player, event, players, rank, crown: crownOf(rank, players) }
+            const url = `https://www.mtgtop8.com/event?e=${Array.isArray(ev) ? ev[0] : ''}&d=${id}`
+            return { day, id, url, player, event, players, rank, crown: crownOf(rank, players) }
           })
           .filter((d) => !q || `${d.player} ${d.event}`.toLowerCase().includes(q))
           .sort((x, y) => y.day.localeCompare(x.day))
@@ -187,7 +188,7 @@ export default function FormatMetaPage({ format, archetype = null }) {
                 <button
                   type="button"
                   onClick={() =>
-                    setDeck({ id: d.id, title: `${arch.name} · ${d.player || '?'}`, subtitle: [d.event, d.rank && t.deck.rank(d.rank), fmtDay(d.day)].filter(Boolean).join(' · ') })
+                    setDeck({ id: d.id, url: d.url, title: `${arch.name} · ${d.player || '?'}`, subtitle: [d.event, d.rank && t.deck.rank(d.rank), fmtDay(d.day)].filter(Boolean).join(' · ') })
                   }
                 >
                   <span className="deck-rows__crown">
